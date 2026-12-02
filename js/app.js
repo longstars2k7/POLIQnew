@@ -1401,11 +1401,13 @@
       <div class="textbook-screen">
         ${textbookWavesSvg()}
         <div class="splash-content">
-          <div class="splash-ministry">BỘ GIÁO DỤC VÀ ĐÀO TẠO</div>
-          <div class="splash-emblem">${svgIcon('bank', 42)}</div>
-          <div class="ribbon-tag">POLIQ</div>
-          <h1 class="splash-title">POLIQ — Lý luận Chính trị Số</h1>
-          <p style="margin:0;color:var(--on-surface-muted);font-size:15px;max-width:460px;">Hệ sinh thái học tập &amp; ôn luyện Lý luận Chính trị Số cho bậc Đại học, Cao đẳng và Trung cấp</p>
+          <img src="assets/img/poliq_logo.png?v=3.2.3" alt="POLIQ Logo" style="width:185px;max-width:75vw;height:auto;object-fit:contain;margin-bottom:6px;" />
+          <div class="ribbon-tag">WEBSITE</div>
+          <h1 class="splash-title">POLIQ: Lý luận chính trị - Quảng Ninh</h1>
+          <p style="margin:0;color:var(--on-surface-muted);font-size:15px;max-width:460px;line-height:1.55;">
+            Thấm nhuần lý luận • Vững bước tương lai<br/>
+            Tri thức lý luận - Bản lĩnh Đất Mỏ
+          </p>
           <div class="splash-progress-track"><div class="splash-progress-fill"></div></div>
           <div style="font-weight:700;font-size:13px;color:var(--primary);">Đang mở website...</div>
         </div>
@@ -1419,8 +1421,8 @@
       <div class="textbook-screen">
         ${textbookWavesSvg()}
         <div class="onboarding-wrap">
-          <div class="ribbon-tag">GIÁO TRÌNH CHUẨN • THÔNG TIN</div>
-          <h1 class="h-display" style="font-size:28px;color:var(--title-red);text-align:center;margin:4px 0;">Triết học Mác - Lênin</h1>
+          <div class="ribbon-tag">WEBSITE • THÔNG TIN</div>
+          <h1 class="h-display" style="font-size:26px;color:var(--title-red);text-align:center;margin:4px 0;">POLIQ: Lý luận chính trị - Quảng Ninh</h1>
           <p style="margin:0;color:var(--on-surface-muted);font-size:14px;text-align:center;">
             Nhập thông tin cá nhân để cá nhân hóa lộ trình ôn tập của bạn
           </p>
@@ -3516,7 +3518,7 @@
         <div class="card featured-info-card" style="display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <span class="pill" style="background:var(--primary);color:#FFFFFF;font-size:12px;font-weight:800;padding:5px 12px;">
-              Phiên bản website: 3.2.0.demo
+              Phiên bản website: 3.2.3.demo
             </span>
             <span style="font-size:12px;font-weight:700;color:var(--on-surface-muted);">
               Trường Đại học Hạ Long
