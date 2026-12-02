@@ -91,6 +91,36 @@
 
   const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeActoLQzEgukn8b7igfouwdX05v8G42FWU6M0zb1bL0l9Ngw/viewform';
 
+  const DAILY_QUOTES = [
+    '"Thanh niên là người chủ tương lai của nước nhà. Thật vậy, nước nhà thịnh hay suy, yếu hay mạnh một phần lớn là do các thanh niên." – Hồ Chí Minh',
+    '"Học hỏi là một việc phải tiếp tục suốt đời. Suốt đời phải gắn liền lý luận với công tác thực tế." – Hồ Chí Minh',
+    '"Không có việc gì khó, chỉ sợ lòng không bền, đào núi và lấp biển, quyết chí ắt làm nên." – Hồ Chí Minh',
+    '"Học để làm việc, làm người, làm cán bộ. Học để phụng sự đoàn thể, giai cấp và nhân dân, Tổ quốc và nhân loại." – Hồ Chí Minh',
+    '"Đường đời là một chiếc thang không có nấc chót, việc học là một quyển vở không có trang cuối cùng." – Hồ Chí Minh',
+    '"Lấy tự học làm cốt. Phải nâng cao trình độ văn hóa, lý luận để làm tốt công việc của mình." – Hồ Chí Minh',
+    '"Một dân tộc dốt là một dân tộc yếu. Vì vậy tôi đề nghị mở một chiến dịch để chống nạn mù chữ." – Hồ Chí Minh',
+    '"Lý luận phải liên hệ với thực tế. Học mà không hành thì học vô ích, hành mà không học thì hành không trôi." – Hồ Chí Minh',
+    '"Học tập không bao giờ là muộn. Có quyết tâm tự học thì việc gì cũng tiến bộ." – Hồ Chí Minh',
+    '"Tuổi trẻ là mùa xuân của xã hội. Học tập tốt, lao động tốt là thiết thực xây dựng Tổ quốc." – Hồ Chí Minh'
+  ];
+
+  function getDailyQuote() {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const dayOfYear = Math.floor((now - start) / 86400000);
+    const seed = now.getFullYear() * 366 + dayOfYear;
+    return DAILY_QUOTES[seed % DAILY_QUOTES.length];
+  }
+
+  function renderDailyQuoteBanner(ctx) {
+    return `
+      <div class="quote-card" style="margin-top:6px;">
+        <div class="quote-badge"><i class="fa-solid fa-quote-left"></i> LỜI BÁC DẠY MỖI NGÀY</div>
+        <div class="quote-text">${ctx.esc(getDailyQuote())}</div>
+      </div>
+    `;
+  }
+
   const cache = {
     lessons: null,
     lessonsLoading: false,
@@ -386,6 +416,7 @@
             </div>
           </div>
         </div>
+        ${renderDailyQuoteBanner(ctx)}
       </div>
     `;
   }
@@ -489,6 +520,16 @@
             <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">${current.group}</span>
             <div class="h-title" style="font-size:18px;color:var(--primary);">${current.title}</div>
             <div style="font-size:13px;color:var(--on-surface-muted);">${current.subtitle}</div>
+            ${ctx.route === 'dai-hoc' ? `
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+                <span class="pill" style="background:var(--surface-variant);color:var(--on-surface);font-size:12px;">
+                  <i class="fa-solid fa-landmark" style="color:var(--primary);"></i> Trường Đại học Hạ Long
+                </span>
+                <span class="pill" style="background:#FEF3C7;color:#92400E;font-size:12px;">
+                  <i class="fa-solid fa-chalkboard-user"></i> Giảng viên hướng dẫn: Vũ Thị Thanh Thanh - Khoa Khoa học cơ bản
+                </span>
+              </div>
+            ` : ''}
           </div>
           <span class="poliq-lesson-badge">${current.num}</span>
         </div>
@@ -754,6 +795,7 @@
           <button class="poliq-subtab ${pState.dhTab === 'gop-y' ? 'active' : ''}" data-poliq-dhtab="gop-y">Góc Góp ý</button>
         </div>
         ${bodyHtml}
+        ${pState.dhTab !== 'ren-luyen' && pState.dhTab !== 'on-thi' ? renderDailyQuoteBanner(ctx) : ''}
       </div>
     `;
   }
@@ -769,6 +811,7 @@
           lessons: CD_LESSONS,
           activeId: pState.selectedCdLesson
         })}
+        ${renderDailyQuoteBanner(ctx)}
       </div>
     `;
   }
@@ -784,6 +827,7 @@
           lessons: TC_LESSONS,
           activeId: pState.selectedTcLesson
         })}
+        ${renderDailyQuoteBanner(ctx)}
       </div>
     `;
   }

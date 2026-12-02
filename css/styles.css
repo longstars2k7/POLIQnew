@@ -1690,12 +1690,12 @@ body[data-theme="dark"] .question-stage-card {
   background: var(--surface);
 }
 .lesson-rich-content {
-  padding: 18px;
+  padding: 22px;
   background: #F8FAFC;
   color: #1E293B;
   font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 14.5px;
+  line-height: 1.7;
 }
 .lesson-rich-content h1,
 .lesson-rich-content h2,
@@ -1715,12 +1715,31 @@ body[data-theme="dark"] .question-stage-card {
   font-family: "Font Awesome 6 Free" !important;
   font-weight: 900;
 }
-body[data-theme="dark"] .lesson-rich-content {
-  background: var(--bg);
-}
 .lesson-rich-content ul,
 .lesson-rich-content ol {
+  list-style: none;
+  padding-left: 0;
+}
+.lesson-rich-content ul.list-disc {
+  list-style: disc;
   padding-left: 1.25rem;
+}
+.lesson-rich-content ol.list-decimal {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.lesson-rich-content > * + *,
+.lesson-rich-content .space-y-6 > * + * {
+  margin-top: 20px !important;
+}
+.lesson-rich-content .space-y-4 > * + * {
+  margin-top: 14px !important;
+}
+.lesson-rich-content .space-y-3 > * + * {
+  margin-top: 10px !important;
+}
+body[data-theme="dark"] .lesson-rich-content {
+  background: var(--bg);
 }
 .lesson-rich-content table {
   width: 100%;
@@ -1923,7 +1942,7 @@ body[data-theme="dark"] .theme-trung-cap {
   display: grid;
   grid-template-columns: 210px minmax(0, 1fr);
   gap: 18px;
-  align-items: start;
+  align-items: center;
 }
 @media (max-width: 740px) {
   .poliq-textbook-showcase { grid-template-columns: 1fr; }
