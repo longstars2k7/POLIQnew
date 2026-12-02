@@ -138,19 +138,25 @@
 
   function renderGreetingBar(ctx) {
     const { store, renderAvatarHtml, svgIcon } = ctx;
-    const name = store.profile.fullName || 'Sinh viên';
-    const meta = [store.profile.faculty, store.profile.className].filter(Boolean).join(' • ') || 'Chưa cập nhật Khoa & Lớp';
+    const p = store.profile;
+    const name = p.fullName || 'Sinh viên';
+    const meta = [p.faculty, p.className].filter(Boolean).join(' • ') || 'Chưa cập nhật Khoa & Lớp';
+    const soundOn = store.settings.soundEnabled;
     return `
-      <div class="home-greeting">
-        <div class="home-greeting-left">
-          ${renderAvatarHtml(store.profile.avatarDataUrl, name, 46)}
-          <div>
-            <div style="font-weight:700;font-size:16px;">Xin chào, ${ctx.esc(name)}</div>
-            <div style="font-size:12.5px;color:var(--on-surface-muted);">${ctx.esc(meta)}</div>
+      <div class="greeting-row" style="justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
+          ${renderAvatarHtml(p.avatarDataUrl, name, 46)}
+          <div style="min-width:0;flex:1;">
+            <div class="h-title" style="font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              Xin chào, ${ctx.esc(name)}
+            </div>
+            <div style="font-size:12.5px;color:var(--on-surface-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+              ${ctx.esc(meta)}
+            </div>
           </div>
         </div>
-        <button class="icon-btn" id="poliq-audio-toggle" title="Bật/tắt âm thanh">
-          ${svgIcon(store.settings.soundEnabled ? 'volumeOn' : 'volumeOff', 20)}
+        <button class="icon-btn ${soundOn ? 'active' : ''}" id="poliq-audio-toggle" title="${soundOn ? 'Tắt âm thanh' : 'Bật âm thanh'}">
+          ${svgIcon(soundOn ? 'volumeOn' : 'volumeOff', 22)}
         </button>
       </div>
     `;
@@ -158,9 +164,9 @@
 
   function renderHomeHubHtml(ctx) {
     const { store, stats, renderMasteryRingSvg, svgIcon } = ctx;
+    const g = store.gamification || { totalXp: 0, dailyStreak: 1 };
     const masteryRatio = stats.totalQuestions > 0 ? stats.masteredCount / stats.totalQuestions : 0;
-    const pct = Math.round(masteryRatio * 100);
-    const level = Math.floor((store.xp || 0) / 250) + 1;
+    const level = Math.floor((g.totalXp || 0) / 250) + 1;
     const rankTitle = stats.masteredCount >= 240
       ? 'Bậc thầy Triết học'
       : stats.masteredCount >= 120
@@ -168,53 +174,60 @@
         : stats.masteredCount >= 40
           ? 'Học giả Duy vật'
           : 'Tân binh Ôn thi';
+
     return `
       <div class="page-container">
         ${renderGreetingBar(ctx)}
 
-        <div class="hero-card">
-          <div class="hero-card-row">
-            <div style="flex:1;min-width:220px;">
-              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-                <span class="pill-tag" style="background:var(--lavender);color:#1D1040;">GIÁO TRÌNH</span>
-                <span class="pill-tag" style="background:var(--primary);color:var(--on-primary);">Cấp ${level} • <span class="mono">${store.xp} XP</span></span>
-                <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);">${svgIcon('flame', 13)} <span class="mono">${store.streakDays}d</span></span>
+        <div class="hero-banner">
+          <div class="hero-banner-inner">
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+                <span class="pill" style="background:var(--lavender);color:var(--indigo);">GIÁO TRÌNH</span>
+                <span class="pill" style="background:var(--primary);color:var(--on-primary);">Cấp ${level} • ${g.totalXp} XP</span>
+                <span class="pill" style="background:rgba(158,20,20,0.12);color:var(--title-red);">
+                  <span style="display:inline-flex;">${svgIcon('flame', 14)}</span>
+                  ${g.dailyStreak}d
+                </span>
               </div>
-              <h1 class="h-display" style="margin:0 0 6px;font-size:26px;color:var(--title-red);">POLIQ — Lý luận Chính trị Số</h1>
-              <p style="margin:0 0 14px;font-size:13.5px;color:var(--on-surface-muted);">
-                ${ctx.esc(rankTitle)} • Chính xác <span class="mono">${stats.overallAccuracyPercent}%</span> • Tích hợp Đại học, Cao đẳng &amp; Trung cấp
-              </p>
+              <h2 class="h-display" style="font-size:25px;color:var(--title-red);margin-bottom:4px;">POLIQ — Lý luận Chính trị Số</h2>
+              <div style="font-size:13.5px;font-weight:600;color:var(--indigo);margin-bottom:14px;">
+                ${ctx.esc(rankTitle)} • Chính xác ${stats.overallAccuracyPercent}%
+              </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button class="primary-btn" id="poliq-go-exam" style="padding:10px 18px;border-radius:999px;font-size:13.5px;">
+                <button class="btn btn-primary" id="poliq-go-exam" style="border-radius:999px;padding:10px 18px;font-size:13.5px;">
                   Hỗ trợ ôn thi cuối kì ${svgIcon('arrowRight', 16)}
                 </button>
-                <button class="outline-btn" id="poliq-go-dh" style="padding:10px 18px;border-radius:999px;font-size:13.5px;">
+                <button class="btn btn-outline" id="poliq-go-dh" style="border-radius:999px;padding:10px 18px;font-size:13.5px;background:var(--surface);">
                   Đại học • Triết học Mác - Lênin
                 </button>
               </div>
             </div>
-            <div style="flex-shrink:0;">
-              ${renderMasteryRingSvg(masteryRatio, 92, 9, 'var(--primary)', `<div style="font-family:var(--font-mono);font-weight:800;font-size:15px;">${stats.masteredCount}<span style="font-size:11px;color:var(--on-surface-muted);">/${stats.totalQuestions}</span></div><div style="font-size:10px;color:var(--on-surface-muted);">${pct}%</div>`)}
-            </div>
+            ${renderMasteryRingSvg(
+              masteryRatio,
+              86,
+              9,
+              'var(--crimson)',
+              `<span class="mono" style="font-size:18px;font-weight:800;color:var(--indigo);">${stats.masteredCount}</span>
+               <span style="font-size:11px;color:var(--on-surface-muted);">/${stats.totalQuestions}</span>`
+            )}
           </div>
         </div>
 
-        <div class="section-header" style="margin-top:4px;">
-          <div>
-            <h2 class="h-title" style="margin:0;">Các chức năng chính của POLIQ</h2>
-            <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-muted);">Chọn hệ đào tạo và học phần bạn đang theo học</p>
-          </div>
+        <div class="section-header-row">
+          <h2 class="h-title" style="font-size:20px;">Các chức năng chính của POLIQ</h2>
+          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">3 hệ đào tạo</span>
         </div>
 
         <div class="poliq-track-grid">
           <div class="card poliq-track-card" data-nav-track="dai-hoc">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);">5 phân hệ</span>
+                <span class="pill" style="background:var(--secondary-container);color:var(--on-secondary-container);">5 phân hệ</span>
                 <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">ĐẠI HỌC</span>
               </div>
-              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;">Đại học - Triết học Mác - Lênin</h3>
-              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Góc tri thức (10 bài), Góc rèn luyện (3 chương), Điểm danh, Hỗ trợ ôn thi cuối kì &amp; Góp ý.</p>
+              <h3 class="h-title" style="margin:0 0 6px;font-size:16px;">Đại học - Triết học Mác - Lênin</h3>
+              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">Góc tri thức (10 bài), Góc rèn luyện (3 chương), Điểm danh, Hỗ trợ ôn thi cuối kì &amp; Góp ý.</p>
             </div>
             <div style="font-weight:700;font-size:13px;color:var(--title-red);display:flex;align-items:center;gap:6px;">
               Khám phá ngay ${svgIcon('arrowRight', 15)}
@@ -224,11 +237,11 @@
           <div class="card poliq-track-card" data-nav-track="cao-dang">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);">10 bài học</span>
+                <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">10 bài học</span>
                 <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">CAO ĐẲNG</span>
               </div>
-              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;">Cao đẳng - Giáo dục chính trị</h3>
-              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Cao đẳng - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 9 thiết kế đồng bộ.</p>
+              <h3 class="h-title" style="margin:0 0 6px;font-size:16px;">Cao đẳng - Giáo dục chính trị</h3>
+              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">Cao đẳng - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 9 thiết kế đồng bộ.</p>
             </div>
             <div style="font-weight:700;font-size:13px;color:var(--primary);display:flex;align-items:center;gap:6px;">
               Mở Góc tri thức ${svgIcon('arrowRight', 15)}
@@ -238,11 +251,11 @@
           <div class="card poliq-track-card" data-nav-track="trung-cap">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="pill-tag" style="background:var(--quote-bg);color:var(--gold-dark);">6 bài học</span>
+                <span class="pill" style="background:var(--quote-bg);color:var(--gold-dark);">6 bài học</span>
                 <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">TRUNG CẤP</span>
               </div>
-              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;">Trung cấp - Giáo dục chính trị</h3>
-              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Trung cấp - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 5 nền tảng.</p>
+              <h3 class="h-title" style="margin:0 0 6px;font-size:16px;">Trung cấp - Giáo dục chính trị</h3>
+              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">Trung cấp - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 5 nền tảng.</p>
             </div>
             <div style="font-weight:700;font-size:13px;color:var(--gold-dark);display:flex;align-items:center;gap:6px;">
               Mở Góc tri thức ${svgIcon('arrowRight', 15)}
@@ -250,23 +263,21 @@
           </div>
         </div>
 
-        <div class="section-header" style="margin-top:6px;">
-          <div>
-            <h2 class="h-title" style="margin:0;">Cấu trúc Giáo trình Triết học Mác - Lênin</h2>
-            <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-muted);">In và nộp lưu chiểu tháng 6/2026, NXB Chính trị quốc gia Sự thật</p>
-          </div>
+        <div class="section-header-row" style="margin-top:4px;">
+          <h2 class="h-title" style="font-size:19px;">Cấu trúc Giáo trình Triết học Mác - Lênin</h2>
+          <span class="pill" style="background:var(--surface-variant);color:var(--on-surface-muted);">NXB CTQG Sự thật</span>
         </div>
 
-        <div class="mode-grid-2">
+        <div class="grid-2">
           ${TEXTBOOK_OUTLINE.map(sec => `
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);">${sec.badge}</span>
+                <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">${sec.badge}</span>
                 <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">${sec.page}</span>
               </div>
               <h4 style="margin:0 0 6px;font-size:15px;">${sec.title}</h4>
-              ${sec.desc ? `<p style="margin:0;font-size:13px;color:var(--on-surface-muted);">${sec.desc}</p>` : ''}
-              ${sec.items ? `<ul style="margin:0;padding-left:18px;font-size:13px;color:var(--on-surface-muted);display:grid;gap:4px;">${sec.items.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}
+              ${sec.desc ? `<p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">${sec.desc}</p>` : ''}
+              ${sec.items ? `<ul style="margin:0;padding-left:18px;font-size:13px;color:var(--on-surface-muted);display:grid;gap:4px;line-height:1.45;">${sec.items.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}
             </div>
           `).join('')}
         </div>
@@ -314,19 +325,19 @@
     }
 
     return `
-      <div class="section-header">
+      <div class="section-header-row">
         <div>
-          <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">${badgeText}</span>
-          <h2 class="h-title" style="margin:4px 0 2px;">${title}</h2>
+          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">${badgeText}</span>
+          <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">${title}</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">${subtitle}</p>
         </div>
-        <span class="pill-tag mono" style="background:var(--surface-variant);color:var(--on-surface);">${lessons.length} bài học</span>
+        <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface);">${lessons.length} bài học</span>
       </div>
 
       <div class="lesson-layout">
         <aside class="lesson-sidebar">
-          <div style="margin-bottom:8px;">
-            <input type="search" id="poliq-lesson-search" class="input" value="${ctx.esc(pState.lessonSearch)}" placeholder="Tìm nhanh bài học..." style="padding:8px 12px;font-size:13px;" />
+          <div style="margin-bottom:10px;">
+            <input type="search" id="poliq-lesson-search" class="input-box" value="${ctx.esc(pState.lessonSearch)}" placeholder="Tìm nhanh bài học..." style="padding:9px 12px;font-size:13px;" />
           </div>
           ${groups.map(g => `
             <div class="lesson-group-title">${g.name}</div>
@@ -344,13 +355,13 @@
 
         <section class="lesson-stage">
           <div class="lesson-stage-header">
-            <div>
-              <div style="font-weight:800;font-size:16px;">${current.title}</div>
+            <div style="min-width:0;flex:1;">
+              <div class="h-title" style="font-size:16px;">${current.title}</div>
               <div style="font-size:12.5px;color:var(--on-surface-muted);">${current.subtitle}</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;">
-              <button class="outline-btn" id="poliq-prev-lesson" ${activeIdx === 0 ? 'disabled style="opacity:0.45;"' : ''} style="padding:7px 12px;font-size:12.5px;">← Trước</button>
-              <button class="outline-btn" id="poliq-next-lesson" ${activeIdx === lessons.length - 1 ? 'disabled style="opacity:0.45;"' : ''} style="padding:7px 12px;font-size:12.5px;">Sau →</button>
+              <button class="btn btn-outline" id="poliq-prev-lesson" ${activeIdx === 0 ? 'disabled style="opacity:0.45;"' : ''} style="padding:8px 14px;min-height:38px;font-size:12.5px;">← Trước</button>
+              <button class="btn btn-outline" id="poliq-next-lesson" ${activeIdx === lessons.length - 1 ? 'disabled style="opacity:0.45;"' : ''} style="padding:8px 14px;min-height:38px;font-size:12.5px;">Sau →</button>
             </div>
           </div>
 
@@ -366,35 +377,42 @@
             ${pState.lessonTab === 'summary' ? `<div class="lesson-rich-content">${content.summaryHtml}</div>` : ''}
             ${pState.lessonTab === 'practical' ? `<div class="lesson-rich-content">${content.practicalHtml}</div>` : ''}
             ${pState.lessonTab === 'flashcards' ? `
-              <div style="padding:20px;">
+              <div style="padding:20px;display:flex;flex-direction:column;gap:14px;">
                 ${categories.length ? `
-                  <div class="poliq-subtabs" style="margin-bottom:14px;">
+                  <div class="poliq-subtabs">
                     <button class="poliq-subtab ${pState.fcCategory === 'all' ? 'active' : ''}" data-poliq-fcat="all">Tất cả (${content.flashcards.length})</button>
                     ${categories.map(c => `<button class="poliq-subtab ${String(pState.fcCategory) === String(c.id) ? 'active' : ''}" data-poliq-fcat="${ctx.esc(String(c.id))}">${ctx.esc(c.name)}</button>`).join('')}
                   </div>
                 ` : ''}
 
                 ${activeCard ? `
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                    <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(activeCard.categoryName || 'Thuật ngữ')}</span>
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(activeCard.categoryName || 'Thuật ngữ')}</span>
                     <span class="mono" style="font-size:12.5px;color:var(--on-surface-muted);">Thẻ ${safeIdx + 1}/${cards.length}</span>
                   </div>
-                  <div class="essay-flashcard ${pState.fcFlipped ? 'flipped' : ''}" id="poliq-fc-card" style="min-height:240px;margin-bottom:14px;">
-                    <div class="essay-flashcard-face">
-                      <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:10px;">${ctx.esc(activeCard.page || 'Giáo trình')}</span>
-                      <div style="font-size:19px;font-weight:700;text-align:center;">${ctx.esc(activeCard.term)}</div>
-                      <div style="font-size:12px;color:var(--on-surface-muted);margin-top:10px;">Chạm vào thẻ để lật xem giải nghĩa</div>
+
+                  <div class="essay-flashcard ${pState.fcFlipped ? 'flipped' : ''}" id="poliq-fc-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span class="pill" style="background:${pState.fcFlipped ? 'rgba(217,139,0,0.18)' : 'var(--primary-container)'};color:${pState.fcFlipped ? 'var(--gold-dark)' : 'var(--primary)'};">
+                        ${pState.fcFlipped ? 'Giải nghĩa' : ctx.esc(activeCard.page || 'Thuật ngữ')}
+                      </span>
+                      <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">${ctx.esc(activeCard.page || '')}</span>
                     </div>
-                    <div class="essay-flashcard-face essay-flashcard-back">
-                      <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:8px;">Giải nghĩa</span>
-                      <div style="font-size:14.5px;line-height:1.65;">${ctx.esc(activeCard.definition)}</div>
+                    <div class="essay-flashcard-text" style="font-size:${pState.fcFlipped ? '15.5px' : '19px'};font-weight:${pState.fcFlipped ? '600' : '700'};">
+                      ${ctx.esc(pState.fcFlipped ? activeCard.definition : activeCard.term)}
+                    </div>
+                    <div style="font-size:12px;color:var(--on-surface-muted);text-align:center;">
+                      Chạm vào thẻ để ${pState.fcFlipped ? 'quay lại thuật ngữ' : 'lật xem giải nghĩa'}
                     </div>
                   </div>
-                  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-                    <button class="outline-btn" id="poliq-fc-prev">← Thẻ trước</button>
-                    <button class="primary-btn" id="poliq-fc-flip">Lật thẻ</button>
-                    <button class="outline-btn" id="poliq-fc-next">Thẻ tiếp →</button>
-                    <button class="outline-btn" id="poliq-fc-shuffle">Xáo trộn</button>
+
+                  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+                    <button class="btn btn-outline" id="poliq-fc-prev">← Thẻ trước</button>
+                    <button class="btn btn-outline" id="poliq-fc-next">Thẻ tiếp →</button>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+                    <button class="btn btn-primary" id="poliq-fc-flip">${pState.fcFlipped ? 'Đóng về thuật ngữ' : 'Lật xem giải nghĩa'}</button>
+                    <button class="btn btn-crimson" id="poliq-fc-shuffle">Xáo trộn thẻ</button>
                   </div>
                 ` : '<p style="text-align:center;color:var(--on-surface-muted);">Chưa có thẻ ghi nhớ.</p>'}
               </div>
@@ -419,10 +437,10 @@
     const exams = cache.practice[activeChap.id] || [];
 
     return `
-      <div class="section-header">
+      <div class="section-header-row">
         <div>
-          <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
-          <h2 class="h-title" style="margin:4px 0 2px;">Góc rèn luyện Triết học</h2>
+          <span class="pill" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+          <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Góc rèn luyện Triết học</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Luyện tập 450 câu hỏi trắc nghiệm chuyên sâu theo từng chương trên Quiz Arena.</p>
         </div>
       </div>
@@ -438,13 +456,13 @@
           <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(exam.code || `Đề số ${idx + 1}`)}</span>
+                <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(exam.code || `Đề số ${idx + 1}`)}</span>
                 <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">${(exam.questions || []).length} câu</span>
               </div>
               <h4 style="margin:0 0 6px;font-size:15px;">${ctx.esc(exam.title)}</h4>
-              <p style="margin:0;font-size:12.5px;color:var(--on-surface-muted);">${ctx.esc(exam.citation || exam.pages || exam.summary || '')}</p>
+              <p style="margin:0;font-size:12.5px;color:var(--on-surface-muted);line-height:1.45;">${ctx.esc(exam.citation || exam.pages || exam.summary || '')}</p>
             </div>
-            <button class="primary-btn" data-poliq-start-exam="${idx}" style="width:100%;">▶ Bắt đầu luyện tập</button>
+            <button class="btn btn-primary" data-poliq-start-exam="${idx}" style="width:100%;">▶ Bắt đầu luyện tập</button>
           </div>
         `).join('')}
       </div>
@@ -460,31 +478,31 @@
       `${c.name} ${c.classSection} ${c.classCode} ${c.schedule}`.toLowerCase().includes(pState.attQuery.toLowerCase())
     );
     return `
-      <div class="section-header">
+      <div class="section-header-row">
         <div>
-          <span class="pill-tag" style="background:rgba(0,196,125,0.16);color:var(--emerald-dark);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
-          <h2 class="h-title" style="margin:4px 0 2px;">Góc điểm danh</h2>
+          <span class="pill" style="background:rgba(0,196,125,0.16);color:var(--emerald-dark);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+          <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Góc điểm danh</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Tra cứu lịch học và bảng chuyên cần các lớp học phần (2026 - 2027).</p>
         </div>
-        <span class="pill-tag mono" style="background:var(--surface-variant);color:var(--on-surface);">${cache.attendance.length} lớp</span>
+        <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface);">${cache.attendance.length} lớp</span>
       </div>
 
       <div class="card" style="padding:12px;">
-        <input type="search" id="poliq-att-search" class="input" value="${ctx.esc(pState.attQuery)}" placeholder="Tìm theo tên lớp, mã học phần hoặc lịch học..." />
+        <input type="search" id="poliq-att-search" class="input-box" value="${ctx.esc(pState.attQuery)}" placeholder="Tìm theo tên lớp, mã học phần hoặc lịch học..." />
       </div>
 
-      <div class="mode-grid-2">
+      <div class="grid-2">
         ${filtered.map(c => `
           <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-                <span class="pill-tag mono" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(c.classCode)}</span>
-                <span class="pill-tag" style="background:rgba(0,196,125,0.14);color:var(--emerald-dark);">${ctx.esc(c.schedule)}</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <span class="pill mono" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(c.classCode)}</span>
+                <span class="pill" style="background:rgba(0,196,125,0.14);color:var(--emerald-dark);">${ctx.esc(c.schedule)}</span>
               </div>
               <h4 style="margin:0 0 4px;font-size:15px;">${ctx.esc(c.classSection)}</h4>
               <p style="margin:0;font-size:12.5px;color:var(--on-surface-muted);">${ctx.esc(c.name)}</p>
             </div>
-            <a class="primary-btn" href="${ctx.esc(c.sheetUrl || c.embedUrl)}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;">
+            <a class="btn btn-primary" href="${ctx.esc(c.sheetUrl || c.embedUrl)}" target="_blank" rel="noopener" style="width:100%;text-decoration:none;">
               Mở bảng chuyên cần →
             </a>
           </div>
@@ -495,13 +513,13 @@
 
   function renderFeedbackHtml() {
     return `
-      <div class="section-header">
+      <div class="section-header-row">
         <div>
-          <span class="pill-tag" style="background:var(--quote-bg);color:var(--gold-dark);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
-          <h2 class="h-title" style="margin:4px 0 2px;">Góc Góp ý</h2>
+          <span class="pill" style="background:var(--quote-bg);color:var(--gold-dark);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+          <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Góc Góp ý</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Đóng góp ý kiến về bài giảng, câu hỏi và trải nghiệm sử dụng POLIQ.</p>
         </div>
-        <a class="outline-btn" href="${FEEDBACK_FORM_URL}" target="_blank" rel="noopener" style="text-decoration:none;">Biểu mẫu trực tuyến ↗</a>
+        <a class="btn btn-outline" href="${FEEDBACK_FORM_URL}" target="_blank" rel="noopener" style="text-decoration:none;">Biểu mẫu trực tuyến ↗</a>
       </div>
 
       <div class="card">
@@ -509,28 +527,28 @@
           <div style="text-align:center;padding:28px 16px;">
             <h3 style="margin:0 0 8px;color:var(--emerald-dark);">Cảm ơn bạn đã đóng góp ý kiến!</h3>
             <p style="margin:0 0 16px;font-size:13.5px;color:var(--on-surface-muted);">Phản hồi của bạn đã được ghi nhận.</p>
-            <button class="primary-btn" id="poliq-fb-again">Gửi góp ý khác</button>
+            <button class="btn btn-primary" id="poliq-fb-again">Gửi góp ý khác</button>
           </div>
         ` : `
           <form id="poliq-fb-form" style="display:grid;gap:14px;">
-            <div>
-              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Chủ đề góp ý</label>
-              <select class="input" id="poliq-fb-type">
+            <div class="field-group">
+              <label class="field-label" for="poliq-fb-type">Chủ đề góp ý</label>
+              <select class="input-box" id="poliq-fb-type">
                 <option value="content">Nội dung bài giảng / Câu hỏi</option>
                 <option value="bug">Báo lỗi giao diện / Chức năng</option>
                 <option value="feature">Đề xuất tính năng mới</option>
               </select>
             </div>
-            <div>
-              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Liên hệ (không bắt buộc)</label>
-              <input type="text" class="input" id="poliq-fb-contact" placeholder="Email hoặc SĐT..." />
+            <div class="field-group">
+              <label class="field-label" for="poliq-fb-contact">Liên hệ (không bắt buộc)</label>
+              <input type="text" class="input-box" id="poliq-fb-contact" placeholder="Email hoặc SĐT..." />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="poliq-fb-msg">Nội dung góp ý *</label>
+              <textarea class="input-box" id="poliq-fb-msg" rows="4" required placeholder="Mô tả chi tiết ý kiến của bạn..." style="min-height:110px;resize:vertical;"></textarea>
             </div>
             <div>
-              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Nội dung góp ý *</label>
-              <textarea class="input" id="poliq-fb-msg" rows="4" required placeholder="Mô tả chi tiết ý kiến của bạn..."></textarea>
-            </div>
-            <div>
-              <button type="submit" class="primary-btn">Gửi góp ý</button>
+              <button type="submit" class="btn btn-primary">Gửi góp ý</button>
             </div>
           </form>
         `}
@@ -559,10 +577,10 @@
         ? ctx.renderExamPractice()
         : (pState.examTab === 'tu-luan' ? ctx.renderExamEssay() : ctx.renderExamStats());
       bodyHtml = `
-        <div class="section-header" style="margin-bottom:0;">
+        <div class="section-header-row" style="margin-bottom:0;">
           <div>
-            <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
-            <h2 class="h-title" style="margin:4px 0 2px;">Hỗ trợ ôn thi cuối kì</h2>
+            <span class="pill" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+            <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Hỗ trợ ôn thi cuối kì</h2>
             <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Trọn bộ Ôn luyện (300 câu), Tự luận (8 vấn đề &amp; thẻ ghi nhớ) và Tiến độ ôn tập.</p>
           </div>
         </div>
@@ -653,7 +671,6 @@
       });
     });
 
-    // Lesson explorer events
     document.getElementById('poliq-lesson-search')?.addEventListener('input', (e) => {
       pState.lessonSearch = e.target.value;
       ctx.rerender();
@@ -713,11 +730,11 @@
 
     document.getElementById('poliq-fc-card')?.addEventListener('click', () => {
       pState.fcFlipped = !pState.fcFlipped;
-      document.getElementById('poliq-fc-card')?.classList.toggle('flipped', pState.fcFlipped);
+      ctx.rerender();
     });
     document.getElementById('poliq-fc-flip')?.addEventListener('click', () => {
       pState.fcFlipped = !pState.fcFlipped;
-      document.getElementById('poliq-fc-card')?.classList.toggle('flipped', pState.fcFlipped);
+      ctx.rerender();
     });
     document.getElementById('poliq-fc-prev')?.addEventListener('click', () => {
       pState.fcIndex = Math.max(0, pState.fcIndex - 1);
@@ -741,7 +758,6 @@
       }
     });
 
-    // Practice chapter & exam start
     document.querySelectorAll('[data-poliq-pchap]').forEach(btn => {
       btn.addEventListener('click', () => {
         pState.selectedDhPractice = btn.dataset.poliqPchap;
@@ -766,7 +782,6 @@
       });
     });
 
-    // Attendance search
     document.getElementById('poliq-att-search')?.addEventListener('input', (e) => {
       pState.attQuery = e.target.value;
       ctx.rerender();
@@ -774,7 +789,6 @@
       if (inp) { inp.focus(); inp.setSelectionRange(pState.attQuery.length, pState.attQuery.length); }
     });
 
-    // Feedback form
     document.getElementById('poliq-fb-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const list = JSON.parse(localStorage.getItem('poliq_feedbacks') || '[]');
@@ -793,7 +807,6 @@
       ctx.rerender();
     });
 
-    // Bind inner exam events when on Hỗ trợ ôn thi cuối kì
     if (ctx.route === 'dai-hoc' && pState.dhTab === 'on-thi') {
       if (pState.examTab === 'on-luyen') ctx.bindExamPractice();
       else if (pState.examTab === 'tu-luan') ctx.bindExamEssay();

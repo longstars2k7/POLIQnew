@@ -1788,4 +1788,40 @@ body[data-theme="dark"] .lesson-rich-content [class*="text-indigo-"] {
 }
 .lesson-rich-content th { background: var(--surface-variant); font-weight: 700; }
 
+.page-container {
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+}
 .page-container .page-container { padding: 0; max-width: 100%; }
+.page-container .page-container .greeting-row { display: none; }
+
+.lesson-rich-content button {
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--outline);
+  background: var(--surface);
+  color: var(--on-surface);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.lesson-rich-content button:hover {
+  border-color: var(--primary);
+  background: var(--surface-variant);
+}
+.lesson-rich-content .w-8.h-8,
+.lesson-rich-content .w-7.h-7 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--primary-container);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 13px;
+  flex-shrink: 0;
+}
