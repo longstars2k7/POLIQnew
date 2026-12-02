@@ -1,0 +1,803 @@
+(() => {
+  'use strict';
+
+  const DH_KNOWLEDGE_LESSONS = [
+    { id: 'dh-c1-p1', group: 'Chương 1: Khái luận về Triết học', num: '1.I', title: 'Chương 1. Phần I', subtitle: 'Triết học và vấn đề cơ bản của triết học' },
+    { id: 'dh-c1-p2', group: 'Chương 1: Khái luận về Triết học', num: '1.II', title: 'Chương 1. Phần II', subtitle: 'Triết học Mác - Lênin & vai trò trong đời sống xã hội' },
+    { id: 'dh-c2-p1', group: 'Chương 2: Chủ nghĩa duy vật biện chứng', num: '2.I', title: 'Chương 2. Phần I', subtitle: 'Vật chất và ý thức' },
+    { id: 'dh-c2-p2', group: 'Chương 2: Chủ nghĩa duy vật biện chứng', num: '2.II', title: 'Chương 2. Phần II', subtitle: 'Phép biện chứng duy vật' },
+    { id: 'dh-c2-p3', group: 'Chương 2: Chủ nghĩa duy vật biện chứng', num: '2.III', title: 'Chương 2. Phần III', subtitle: 'Lý luận nhận thức' },
+    { id: 'dh-c3-p1', group: 'Chương 3: Chủ nghĩa duy vật lịch sử', num: '3.I', title: 'Chương 3. Phần I', subtitle: 'Học thuyết hình thái kinh tế - xã hội' },
+    { id: 'dh-c3-p2', group: 'Chương 3: Chủ nghĩa duy vật lịch sử', num: '3.II', title: 'Chương 3. Phần II', subtitle: 'Giai cấp và dân tộc' },
+    { id: 'dh-c3-p3', group: 'Chương 3: Chủ nghĩa duy vật lịch sử', num: '3.III', title: 'Chương 3. Phần III', subtitle: 'Nhà nước và cách mạng xã hội' },
+    { id: 'dh-c3-p4', group: 'Chương 3: Chủ nghĩa duy vật lịch sử', num: '3.IV', title: 'Chương 3. Phần IV', subtitle: 'Ý thức xã hội' },
+    { id: 'dh-c3-p5', group: 'Chương 3: Chủ nghĩa duy vật lịch sử', num: '3.V', title: 'Chương 3. Phần V', subtitle: 'Triết học về con người' }
+  ];
+
+  const DH_PRACTICE_LESSONS = [
+    { id: 'dh-prac-1', title: 'Ôn luyện Chương 1', subtitle: 'Khái luận về Triết học & Triết học Mác - Lênin' },
+    { id: 'dh-prac-2', title: 'Ôn luyện Chương 2', subtitle: 'Chủ nghĩa duy vật biện chứng' },
+    { id: 'dh-prac-3', title: 'Ôn luyện Chương 3', subtitle: 'Chủ nghĩa duy vật lịch sử' }
+  ];
+
+  const CD_LESSONS = [
+    { id: 'cd-0', group: 'Cao đẳng • Góc tri thức', num: 'MĐ', title: 'Cao đẳng - Bài mở đầu', subtitle: 'Giới thiệu môn học Giáo dục chính trị' },
+    { id: 'cd-1', group: 'Cao đẳng • Góc tri thức', num: 'B1', title: 'Cao đẳng - Bài 1', subtitle: 'Khái quát về Chủ nghĩa Mác - Lênin' },
+    { id: 'cd-2', group: 'Cao đẳng • Góc tri thức', num: 'B2', title: 'Cao đẳng - Bài 2', subtitle: 'Khái quát về Tư tưởng Hồ Chí Minh' },
+    { id: 'cd-3', group: 'Cao đẳng • Góc tri thức', num: 'B3', title: 'Cao đẳng - Bài 3', subtitle: 'Những thành tựu của cách mạng Việt Nam dưới sự lãnh đạo của Đảng' },
+    { id: 'cd-4', group: 'Cao đẳng • Góc tri thức', num: 'B4', title: 'Cao đẳng - Bài 4', subtitle: 'Nội dung đang được cập nhật' },
+    { id: 'cd-5', group: 'Cao đẳng • Góc tri thức', num: 'B5', title: 'Cao đẳng - Bài 5', subtitle: 'Phát triển kinh tế, xã hội, văn hóa, con người ở Việt Nam' },
+    { id: 'cd-6', group: 'Cao đẳng • Góc tri thức', num: 'B6', title: 'Cao đẳng - Bài 6', subtitle: 'Tăng cường quốc phòng, an ninh, đối ngoại và hội nhập quốc tế' },
+    { id: 'cd-7', group: 'Cao đẳng • Góc tri thức', num: 'B7', title: 'Cao đẳng - Bài 7', subtitle: 'Xây dựng và hoàn thiện Nhà nước pháp quyền XHCN Việt Nam' },
+    { id: 'cd-8', group: 'Cao đẳng • Góc tri thức', num: 'B8', title: 'Cao đẳng - Bài 8', subtitle: 'Phát huy sức mạnh khối đại đoàn kết toàn dân tộc' },
+    { id: 'cd-9', group: 'Cao đẳng • Góc tri thức', num: 'B9', title: 'Cao đẳng - Bài 9', subtitle: 'Tu dưỡng, rèn luyện thành người công dân tốt, người lao động tốt' }
+  ];
+
+  const TC_LESSONS = [
+    { id: 'tc-0', group: 'Trung cấp • Góc tri thức', num: 'MĐ', title: 'Trung cấp - Bài mở đầu', subtitle: 'Giới thiệu môn học Giáo dục chính trị (Trung cấp)' },
+    { id: 'tc-1', group: 'Trung cấp • Góc tri thức', num: 'B1', title: 'Trung cấp - Bài 1', subtitle: 'Chủ nghĩa Mác – Lênin' },
+    { id: 'tc-2', group: 'Trung cấp • Góc tri thức', num: 'B2', title: 'Trung cấp - Bài 2', subtitle: 'Tư tưởng Hồ Chí Minh' },
+    { id: 'tc-3', group: 'Trung cấp • Góc tri thức', num: 'B3', title: 'Trung cấp - Bài 3', subtitle: 'Đường lối cách mạng của Đảng' },
+    { id: 'tc-4', group: 'Trung cấp • Góc tri thức', num: 'B4', title: 'Trung cấp - Bài 4', subtitle: 'Phát triển kinh tế, xã hội, văn hóa, con người' },
+    { id: 'tc-5', group: 'Trung cấp • Góc tri thức', num: 'B5', title: 'Trung cấp - Bài 5', subtitle: 'Người công dân tốt, người lao động tốt' }
+  ];
+
+  const TEXTBOOK_OUTLINE = [
+    {
+      badge: 'Lời giới thiệu',
+      page: 'tr. 7',
+      title: 'Giáo trình Triết học Mác - Lênin',
+      desc: 'In và nộp lưu chiểu tháng 6/2026, NXB Chính trị quốc gia Sự thật. Cung cấp căn cứ lý luận chuẩn xác để học tập và ôn luyện.'
+    },
+    {
+      badge: 'Chương 1',
+      page: 'tr. 11',
+      title: 'Khái luận về triết học và triết học Mác - Lênin',
+      items: [
+        'I. Triết học và vấn đề cơ bản của triết học (tr. 12)',
+        'II. Triết học Mác - Lênin và vai trò trong đời sống xã hội (tr. 44)',
+        'Câu hỏi ôn tập (tr. 105)'
+      ]
+    },
+    {
+      badge: 'Chương 2',
+      page: 'tr. 106',
+      title: 'Chủ nghĩa duy vật biện chứng',
+      items: [
+        'I. Vật chất và ý thức (tr. 107)',
+        'II. Phép biện chứng duy vật (tr. 164)',
+        'III. Lý luận nhận thức (tr. 231)'
+      ]
+    },
+    {
+      badge: 'Chương 3',
+      page: 'tr. 257',
+      title: 'Chủ nghĩa duy vật lịch sử',
+      items: [
+        'I. Học thuyết hình thái kinh tế - xã hội (tr. 260)',
+        'II. Giai cấp và dân tộc • III. Nhà nước và cách mạng xã hội',
+        'IV. Ý thức xã hội • V. Triết học về con người'
+      ]
+    }
+  ];
+
+  const FEEDBACK_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeActoLQzEgukn8b7igfouwdX05v8G42FWU6M0zb1bL0l9Ngw/viewform';
+
+  const cache = {
+    lessons: null,
+    lessonsLoading: false,
+    practice: null,
+    practiceLoading: false,
+    attendance: null,
+    attendanceLoading: false
+  };
+
+  const pState = {
+    dhTab: 'tri-thuc',
+    examTab: 'on-luyen',
+    selectedDhKnowledge: DH_KNOWLEDGE_LESSONS[0].id,
+    selectedDhPractice: DH_PRACTICE_LESSONS[0].id,
+    selectedCdLesson: CD_LESSONS[0].id,
+    selectedTcLesson: TC_LESSONS[0].id,
+    lessonTab: 'summary',
+    lessonSearch: '',
+    fcCategory: 'all',
+    fcIndex: 0,
+    fcFlipped: false,
+    fcOrder: null,
+    attQuery: '',
+    fbSubmitted: false
+  };
+
+  function ensureData(type, rerender) {
+    if (type === 'lessons' && !cache.lessons && !cache.lessonsLoading) {
+      cache.lessonsLoading = true;
+      fetch('data/lessons_data.json').then(r => r.json()).then(d => {
+        cache.lessons = d;
+        cache.lessonsLoading = false;
+        rerender();
+      }).catch(() => { cache.lessonsLoading = false; });
+    }
+    if (type === 'practice' && !cache.practice && !cache.practiceLoading) {
+      cache.practiceLoading = true;
+      fetch('data/practice_chapters.json').then(r => r.json()).then(d => {
+        cache.practice = d;
+        cache.practiceLoading = false;
+        rerender();
+      }).catch(() => { cache.practiceLoading = false; });
+    }
+    if (type === 'attendance' && !cache.attendance && !cache.attendanceLoading) {
+      cache.attendanceLoading = true;
+      fetch('data/attendance_classes.json').then(r => r.json()).then(d => {
+        cache.attendance = d;
+        cache.attendanceLoading = false;
+        rerender();
+      }).catch(() => { cache.attendanceLoading = false; });
+    }
+  }
+
+  function renderGreetingBar(ctx) {
+    const { store, renderAvatarHtml, svgIcon } = ctx;
+    const name = store.profile.fullName || 'Sinh viên';
+    const meta = [store.profile.faculty, store.profile.className].filter(Boolean).join(' • ') || 'Chưa cập nhật Khoa & Lớp';
+    return `
+      <div class="home-greeting">
+        <div class="home-greeting-left">
+          ${renderAvatarHtml(store.profile.avatarDataUrl, name, 46)}
+          <div>
+            <div style="font-weight:700;font-size:16px;">Xin chào, ${ctx.esc(name)}</div>
+            <div style="font-size:12.5px;color:var(--on-surface-muted);">${ctx.esc(meta)}</div>
+          </div>
+        </div>
+        <button class="icon-btn" id="poliq-audio-toggle" title="Bật/tắt âm thanh">
+          ${svgIcon(store.settings.soundEnabled ? 'volumeOn' : 'volumeOff', 20)}
+        </button>
+      </div>
+    `;
+  }
+
+  function renderHomeHubHtml(ctx) {
+    const { store, stats, renderMasteryRingSvg, svgIcon } = ctx;
+    const pct = Math.round(stats.masteryRatio * 100);
+    return `
+      <div class="page-container">
+        ${renderGreetingBar(ctx)}
+
+        <div class="hero-card">
+          <div class="hero-card-row">
+            <div style="flex:1;min-width:220px;">
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+                <span class="pill-tag" style="background:var(--lavender);color:#1D1040;">GIÁO TRÌNH</span>
+                <span class="pill-tag" style="background:var(--primary);color:var(--on-primary);">Cấp ${stats.level} • <span class="mono">${store.xp} XP</span></span>
+                <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);">${svgIcon('flame', 13)} <span class="mono">${store.streakDays}d</span></span>
+              </div>
+              <h1 class="h-display" style="margin:0 0 6px;font-size:26px;color:var(--title-red);">POLIQ — Lý luận Chính trị Số</h1>
+              <p style="margin:0 0 14px;font-size:13.5px;color:var(--on-surface-muted);">
+                ${ctx.esc(stats.rankTitle)} • Chính xác <span class="mono">${stats.accuracyPercent}%</span> • Tích hợp Đại học, Cao đẳng &amp; Trung cấp
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <button class="primary-btn" id="poliq-go-exam" style="padding:10px 18px;border-radius:999px;font-size:13.5px;">
+                  Hỗ trợ ôn thi cuối kì ${svgIcon('arrowRight', 16)}
+                </button>
+                <button class="outline-btn" id="poliq-go-dh" style="padding:10px 18px;border-radius:999px;font-size:13.5px;">
+                  Đại học • Triết học Mác - Lênin
+                </button>
+              </div>
+            </div>
+            <div style="flex-shrink:0;">
+              ${renderMasteryRingSvg(stats.masteryRatio, 92, 9, 'var(--primary)', `<div style="font-family:var(--font-mono);font-weight:800;font-size:15px;">${stats.masteredCount}<span style="font-size:11px;color:var(--on-surface-muted);">/${stats.totalQuestions}</span></div><div style="font-size:10px;color:var(--on-surface-muted);">${pct}%</div>`)}
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:4px;">
+          <div>
+            <h2 class="h-title" style="margin:0;">Các chức năng chính của POLIQ</h2>
+            <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-muted);">Chọn hệ đào tạo và học phần bạn đang theo học</p>
+          </div>
+        </div>
+
+        <div class="poliq-track-grid">
+          <div class="card poliq-track-card" data-nav-track="dai-hoc">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);">5 phân hệ</span>
+                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">ĐẠI HỌC</span>
+              </div>
+              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;">Đại học - Triết học Mác - Lênin</h3>
+              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Góc tri thức (10 bài), Góc rèn luyện (3 chương), Điểm danh, Hỗ trợ ôn thi cuối kì &amp; Góp ý.</p>
+            </div>
+            <div style="font-weight:700;font-size:13px;color:var(--title-red);display:flex;align-items:center;gap:6px;">
+              Khám phá ngay ${svgIcon('arrowRight', 15)}
+            </div>
+          </div>
+
+          <div class="card poliq-track-card" data-nav-track="cao-dang">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);">10 bài học</span>
+                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">CAO ĐẲNG</span>
+              </div>
+              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;">Cao đẳng - Giáo dục chính trị</h3>
+              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Cao đẳng - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 9 thiết kế đồng bộ.</p>
+            </div>
+            <div style="font-weight:700;font-size:13px;color:var(--primary);display:flex;align-items:center;gap:6px;">
+              Mở Góc tri thức ${svgIcon('arrowRight', 15)}
+            </div>
+          </div>
+
+          <div class="card poliq-track-card" data-nav-track="trung-cap">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <span class="pill-tag" style="background:var(--quote-bg);color:var(--gold-dark);">6 bài học</span>
+                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">TRUNG CẤP</span>
+              </div>
+              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;">Trung cấp - Giáo dục chính trị</h3>
+              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Trung cấp - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 5 nền tảng.</p>
+            </div>
+            <div style="font-weight:700;font-size:13px;color:var(--gold-dark);display:flex;align-items:center;gap:6px;">
+              Mở Góc tri thức ${svgIcon('arrowRight', 15)}
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:6px;">
+          <div>
+            <h2 class="h-title" style="margin:0;">Cấu trúc Giáo trình Triết học Mác - Lênin</h2>
+            <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-muted);">In và nộp lưu chiểu tháng 6/2026, NXB Chính trị quốc gia Sự thật</p>
+          </div>
+        </div>
+
+        <div class="mode-grid-2">
+          ${TEXTBOOK_OUTLINE.map(sec => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);">${sec.badge}</span>
+                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">${sec.page}</span>
+              </div>
+              <h4 style="margin:0 0 6px;font-size:15px;">${sec.title}</h4>
+              ${sec.desc ? `<p style="margin:0;font-size:13px;color:var(--on-surface-muted);">${sec.desc}</p>` : ''}
+              ${sec.items ? `<ul style="margin:0;padding-left:18px;font-size:13px;color:var(--on-surface-muted);display:grid;gap:4px;">${sec.items.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderLessonExplorerHtml(ctx, { title, subtitle, badgeText, lessons, activeId }) {
+    ensureData('lessons', ctx.rerender);
+    const activeIdx = Math.max(0, lessons.findIndex(l => l.id === activeId));
+    const current = lessons[activeIdx] || lessons[0];
+
+    if (!cache.lessons) {
+      return `<div class="card" style="text-align:center;padding:42px;">Đang tải nội dung bài học...</div>`;
+    }
+
+    const content = cache.lessons[current.id] || null;
+    if (content && (!pState.fcOrder || pState.fcOrderLessonId !== current.id)) {
+      pState.fcOrder = [...(content.flashcards || [])];
+      pState.fcOrderLessonId = current.id;
+      pState.fcCategory = 'all';
+      pState.fcIndex = 0;
+      pState.fcFlipped = false;
+    }
+
+    const groups = [];
+    lessons.forEach(l => {
+      let g = groups.find(x => x.name === l.group);
+      if (!g) { g = { name: l.group, items: [] }; groups.push(g); }
+      g.items.push(l);
+    });
+
+    const cards = (pState.fcOrder || []).filter(c =>
+      pState.fcCategory === 'all' || String(c.category) === String(pState.fcCategory) || c.categoryName === pState.fcCategory
+    );
+    const safeIdx = Math.min(pState.fcIndex, Math.max(0, cards.length - 1));
+    const activeCard = cards[safeIdx];
+    const categories = [];
+    if (content && content.flashcards) {
+      content.flashcards.forEach(c => {
+        if (c.categoryName && !categories.some(x => x.name === c.categoryName)) {
+          categories.push({ id: c.category ?? c.categoryName, name: c.categoryName });
+        }
+      });
+    }
+
+    return `
+      <div class="section-header">
+        <div>
+          <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">${badgeText}</span>
+          <h2 class="h-title" style="margin:4px 0 2px;">${title}</h2>
+          <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">${subtitle}</p>
+        </div>
+        <span class="pill-tag mono" style="background:var(--surface-variant);color:var(--on-surface);">${lessons.length} bài học</span>
+      </div>
+
+      <div class="lesson-layout">
+        <aside class="lesson-sidebar">
+          <div style="margin-bottom:8px;">
+            <input type="search" id="poliq-lesson-search" class="input" value="${ctx.esc(pState.lessonSearch)}" placeholder="Tìm nhanh bài học..." style="padding:8px 12px;font-size:13px;" />
+          </div>
+          ${groups.map(g => `
+            <div class="lesson-group-title">${g.name}</div>
+            ${g.items.filter(it => `${it.title} ${it.subtitle}`.toLowerCase().includes(pState.lessonSearch.toLowerCase())).map(item => `
+              <button class="lesson-item ${item.id === current.id ? 'active' : ''}" data-poliq-lesson="${item.id}">
+                <span class="lesson-num">${item.num}</span>
+                <span style="flex:1;min-width:0;">
+                  <span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</span>
+                  <span style="display:block;font-size:11.5px;opacity:0.78;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.subtitle}</span>
+                </span>
+              </button>
+            `).join('')}
+          `).join('')}
+        </aside>
+
+        <section class="lesson-stage">
+          <div class="lesson-stage-header">
+            <div>
+              <div style="font-weight:800;font-size:16px;">${current.title}</div>
+              <div style="font-size:12.5px;color:var(--on-surface-muted);">${current.subtitle}</div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="outline-btn" id="poliq-prev-lesson" ${activeIdx === 0 ? 'disabled style="opacity:0.45;"' : ''} style="padding:7px 12px;font-size:12.5px;">← Trước</button>
+              <button class="outline-btn" id="poliq-next-lesson" ${activeIdx === lessons.length - 1 ? 'disabled style="opacity:0.45;"' : ''} style="padding:7px 12px;font-size:12.5px;">Sau →</button>
+            </div>
+          </div>
+
+          ${content ? `
+            <div style="padding:12px 20px;border-bottom:1px solid rgba(185,166,219,0.28);background:var(--surface);">
+              <div class="poliq-subtabs">
+                <button class="poliq-subtab ${pState.lessonTab === 'summary' ? 'active' : ''}" data-poliq-ltab="summary">Tóm tắt kiến thức</button>
+                <button class="poliq-subtab ${pState.lessonTab === 'flashcards' ? 'active' : ''}" data-poliq-ltab="flashcards">Flashcards (${content.flashcards.length})</button>
+                <button class="poliq-subtab ${pState.lessonTab === 'practical' ? 'active' : ''}" data-poliq-ltab="practical">Liên hệ thực tiễn</button>
+              </div>
+            </div>
+
+            ${pState.lessonTab === 'summary' ? `<div class="lesson-rich-content">${content.summaryHtml}</div>` : ''}
+            ${pState.lessonTab === 'practical' ? `<div class="lesson-rich-content">${content.practicalHtml}</div>` : ''}
+            ${pState.lessonTab === 'flashcards' ? `
+              <div style="padding:20px;">
+                ${categories.length ? `
+                  <div class="poliq-subtabs" style="margin-bottom:14px;">
+                    <button class="poliq-subtab ${pState.fcCategory === 'all' ? 'active' : ''}" data-poliq-fcat="all">Tất cả (${content.flashcards.length})</button>
+                    ${categories.map(c => `<button class="poliq-subtab ${String(pState.fcCategory) === String(c.id) ? 'active' : ''}" data-poliq-fcat="${ctx.esc(String(c.id))}">${ctx.esc(c.name)}</button>`).join('')}
+                  </div>
+                ` : ''}
+
+                ${activeCard ? `
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                    <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(activeCard.categoryName || 'Thuật ngữ')}</span>
+                    <span class="mono" style="font-size:12.5px;color:var(--on-surface-muted);">Thẻ ${safeIdx + 1}/${cards.length}</span>
+                  </div>
+                  <div class="essay-flashcard ${pState.fcFlipped ? 'flipped' : ''}" id="poliq-fc-card" style="min-height:240px;margin-bottom:14px;">
+                    <div class="essay-flashcard-face">
+                      <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:10px;">${ctx.esc(activeCard.page || 'Giáo trình')}</span>
+                      <div style="font-size:19px;font-weight:700;text-align:center;">${ctx.esc(activeCard.term)}</div>
+                      <div style="font-size:12px;color:var(--on-surface-muted);margin-top:10px;">Chạm vào thẻ để lật xem giải nghĩa</div>
+                    </div>
+                    <div class="essay-flashcard-face essay-flashcard-back">
+                      <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:8px;">Giải nghĩa</span>
+                      <div style="font-size:14.5px;line-height:1.65;">${ctx.esc(activeCard.definition)}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button class="outline-btn" id="poliq-fc-prev">← Thẻ trước</button>
+                    <button class="primary-btn" id="poliq-fc-flip">Lật thẻ</button>
+                    <button class="outline-btn" id="poliq-fc-next">Thẻ tiếp →</button>
+                    <button class="outline-btn" id="poliq-fc-shuffle">Xáo trộn</button>
+                  </div>
+                ` : '<p style="text-align:center;color:var(--on-surface-muted);">Chưa có thẻ ghi nhớ.</p>'}
+              </div>
+            ` : ''}
+          ` : `
+            <div style="padding:52px 24px;text-align:center;">
+              <h3 style="margin:0 0 8px;">${current.title}</h3>
+              <p style="margin:0;color:var(--on-surface-muted);font-size:13.5px;">Nội dung bài học này hiện đang được biên soạn và cập nhật. Vui lòng chọn bài học khác trong danh sách.</p>
+            </div>
+          `}
+        </section>
+      </div>
+    `;
+  }
+
+  function renderPracticeHtml(ctx) {
+    ensureData('practice', ctx.rerender);
+    if (!cache.practice) {
+      return `<div class="card" style="text-align:center;padding:42px;">Đang tải bộ đề rèn luyện theo chương...</div>`;
+    }
+    const activeChap = DH_PRACTICE_LESSONS.find(c => c.id === pState.selectedDhPractice) || DH_PRACTICE_LESSONS[0];
+    const exams = cache.practice[activeChap.id] || [];
+
+    return `
+      <div class="section-header">
+        <div>
+          <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+          <h2 class="h-title" style="margin:4px 0 2px;">Góc rèn luyện Triết học</h2>
+          <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Luyện tập 450 câu hỏi trắc nghiệm chuyên sâu theo từng chương trên Quiz Arena.</p>
+        </div>
+      </div>
+
+      <div class="poliq-subtabs">
+        ${DH_PRACTICE_LESSONS.map(c => `
+          <button class="poliq-subtab ${c.id === activeChap.id ? 'active' : ''}" data-poliq-pchap="${c.id}">${c.title}</button>
+        `).join('')}
+      </div>
+
+      <div class="poliq-track-grid">
+        ${exams.map((exam, idx) => `
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="pill-tag" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(exam.code || `Đề số ${idx + 1}`)}</span>
+                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">${(exam.questions || []).length} câu</span>
+              </div>
+              <h4 style="margin:0 0 6px;font-size:15px;">${ctx.esc(exam.title)}</h4>
+              <p style="margin:0;font-size:12.5px;color:var(--on-surface-muted);">${ctx.esc(exam.citation || exam.pages || exam.summary || '')}</p>
+            </div>
+            <button class="primary-btn" data-poliq-start-exam="${idx}" style="width:100%;">▶ Bắt đầu luyện tập</button>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderAttendanceHtml(ctx) {
+    ensureData('attendance', ctx.rerender);
+    if (!cache.attendance) {
+      return `<div class="card" style="text-align:center;padding:42px;">Đang tải danh sách lớp điểm danh...</div>`;
+    }
+    const filtered = cache.attendance.filter(c =>
+      `${c.name} ${c.classSection} ${c.classCode} ${c.schedule}`.toLowerCase().includes(pState.attQuery.toLowerCase())
+    );
+    return `
+      <div class="section-header">
+        <div>
+          <span class="pill-tag" style="background:rgba(0,196,125,0.16);color:var(--emerald-dark);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+          <h2 class="h-title" style="margin:4px 0 2px;">Góc điểm danh</h2>
+          <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Tra cứu lịch học và bảng chuyên cần các lớp học phần (2026 - 2027).</p>
+        </div>
+        <span class="pill-tag mono" style="background:var(--surface-variant);color:var(--on-surface);">${cache.attendance.length} lớp</span>
+      </div>
+
+      <div class="card" style="padding:12px;">
+        <input type="search" id="poliq-att-search" class="input" value="${ctx.esc(pState.attQuery)}" placeholder="Tìm theo tên lớp, mã học phần hoặc lịch học..." />
+      </div>
+
+      <div class="mode-grid-2">
+        ${filtered.map(c => `
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <span class="pill-tag mono" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(c.classCode)}</span>
+                <span class="pill-tag" style="background:rgba(0,196,125,0.14);color:var(--emerald-dark);">${ctx.esc(c.schedule)}</span>
+              </div>
+              <h4 style="margin:0 0 4px;font-size:15px;">${ctx.esc(c.classSection)}</h4>
+              <p style="margin:0;font-size:12.5px;color:var(--on-surface-muted);">${ctx.esc(c.name)}</p>
+            </div>
+            <a class="primary-btn" href="${ctx.esc(c.sheetUrl || c.embedUrl)}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;">
+              Mở bảng chuyên cần →
+            </a>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function renderFeedbackHtml() {
+    return `
+      <div class="section-header">
+        <div>
+          <span class="pill-tag" style="background:var(--quote-bg);color:var(--gold-dark);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+          <h2 class="h-title" style="margin:4px 0 2px;">Góc Góp ý</h2>
+          <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Đóng góp ý kiến về bài giảng, câu hỏi và trải nghiệm sử dụng POLIQ.</p>
+        </div>
+        <a class="outline-btn" href="${FEEDBACK_FORM_URL}" target="_blank" rel="noopener" style="text-decoration:none;">Biểu mẫu trực tuyến ↗</a>
+      </div>
+
+      <div class="card">
+        ${pState.fbSubmitted ? `
+          <div style="text-align:center;padding:28px 16px;">
+            <h3 style="margin:0 0 8px;color:var(--emerald-dark);">Cảm ơn bạn đã đóng góp ý kiến!</h3>
+            <p style="margin:0 0 16px;font-size:13.5px;color:var(--on-surface-muted);">Phản hồi của bạn đã được ghi nhận.</p>
+            <button class="primary-btn" id="poliq-fb-again">Gửi góp ý khác</button>
+          </div>
+        ` : `
+          <form id="poliq-fb-form" style="display:grid;gap:14px;">
+            <div>
+              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Chủ đề góp ý</label>
+              <select class="input" id="poliq-fb-type">
+                <option value="content">Nội dung bài giảng / Câu hỏi</option>
+                <option value="bug">Báo lỗi giao diện / Chức năng</option>
+                <option value="feature">Đề xuất tính năng mới</option>
+              </select>
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Liên hệ (không bắt buộc)</label>
+              <input type="text" class="input" id="poliq-fb-contact" placeholder="Email hoặc SĐT..." />
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;">Nội dung góp ý *</label>
+              <textarea class="input" id="poliq-fb-msg" rows="4" required placeholder="Mô tả chi tiết ý kiến của bạn..."></textarea>
+            </div>
+            <div>
+              <button type="submit" class="primary-btn">Gửi góp ý</button>
+            </div>
+          </form>
+        `}
+      </div>
+    `;
+  }
+
+  function renderDaiHocHtml(ctx) {
+    let bodyHtml = '';
+    if (pState.dhTab === 'tri-thuc') {
+      bodyHtml = renderLessonExplorerHtml(ctx, {
+        title: 'Góc tri thức Triết học',
+        subtitle: '10 chuyên đề bài giảng tương tác theo 3 chương Giáo trình Triết học Mác - Lênin.',
+        badgeText: 'Đại học • Triết học Mác - Lênin',
+        lessons: DH_KNOWLEDGE_LESSONS,
+        activeId: pState.selectedDhKnowledge
+      });
+    } else if (pState.dhTab === 'ren-luyen') {
+      bodyHtml = renderPracticeHtml(ctx);
+    } else if (pState.dhTab === 'diem-danh') {
+      bodyHtml = renderAttendanceHtml(ctx);
+    } else if (pState.dhTab === 'gop-y') {
+      bodyHtml = renderFeedbackHtml();
+    } else if (pState.dhTab === 'on-thi') {
+      const inner = pState.examTab === 'on-luyen'
+        ? ctx.renderExamPractice()
+        : (pState.examTab === 'tu-luan' ? ctx.renderExamEssay() : ctx.renderExamStats());
+      bodyHtml = `
+        <div class="section-header" style="margin-bottom:0;">
+          <div>
+            <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+            <h2 class="h-title" style="margin:4px 0 2px;">Hỗ trợ ôn thi cuối kì</h2>
+            <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Trọn bộ Ôn luyện (300 câu), Tự luận (8 vấn đề &amp; thẻ ghi nhớ) và Tiến độ ôn tập.</p>
+          </div>
+        </div>
+        <div class="poliq-subtabs">
+          <button class="poliq-subtab ${pState.examTab === 'on-luyen' ? 'active' : ''}" data-poliq-etab="on-luyen">Ôn luyện (300 câu)</button>
+          <button class="poliq-subtab ${pState.examTab === 'tu-luan' ? 'active' : ''}" data-poliq-etab="tu-luan">Tự luận (8 vấn đề)</button>
+          <button class="poliq-subtab ${pState.examTab === 'tien-do' ? 'active' : ''}" data-poliq-etab="tien-do">Tiến độ</button>
+        </div>
+        ${inner}
+      `;
+    }
+
+    return `
+      <div class="page-container">
+        ${renderGreetingBar(ctx)}
+        <div class="poliq-subtabs">
+          <button class="poliq-subtab ${pState.dhTab === 'tri-thuc' ? 'active' : ''}" data-poliq-dhtab="tri-thuc">Góc tri thức Triết học</button>
+          <button class="poliq-subtab ${pState.dhTab === 'ren-luyen' ? 'active' : ''}" data-poliq-dhtab="ren-luyen">Góc rèn luyện Triết học</button>
+          <button class="poliq-subtab ${pState.dhTab === 'diem-danh' ? 'active' : ''}" data-poliq-dhtab="diem-danh">Góc điểm danh</button>
+          <button class="poliq-subtab ${pState.dhTab === 'on-thi' ? 'active' : ''}" data-poliq-dhtab="on-thi">Hỗ trợ ôn thi cuối kì</button>
+          <button class="poliq-subtab ${pState.dhTab === 'gop-y' ? 'active' : ''}" data-poliq-dhtab="gop-y">Góc Góp ý</button>
+        </div>
+        ${bodyHtml}
+      </div>
+    `;
+  }
+
+  function renderCaoDangHtml(ctx) {
+    return `
+      <div class="page-container">
+        ${renderGreetingBar(ctx)}
+        ${renderLessonExplorerHtml(ctx, {
+          title: 'Cao đẳng - Góc tri thức',
+          subtitle: 'Học phần Giáo dục chính trị trình độ Cao đẳng (Bài mở đầu và Bài 1 đến Bài 9).',
+          badgeText: 'Cao đẳng • Giáo dục chính trị',
+          lessons: CD_LESSONS,
+          activeId: pState.selectedCdLesson
+        })}
+      </div>
+    `;
+  }
+
+  function renderTrungCapHtml(ctx) {
+    return `
+      <div class="page-container">
+        ${renderGreetingBar(ctx)}
+        ${renderLessonExplorerHtml(ctx, {
+          title: 'Trung cấp - Góc tri thức',
+          subtitle: 'Học phần Giáo dục chính trị trình độ Trung cấp (Bài mở đầu và Bài 1 đến Bài 5).',
+          badgeText: 'Trung cấp • Giáo dục chính trị',
+          lessons: TC_LESSONS,
+          activeId: pState.selectedTcLesson
+        })}
+      </div>
+    `;
+  }
+
+  function bindEvents(ctx) {
+    document.getElementById('poliq-audio-toggle')?.addEventListener('click', () => {
+      ctx.store.settings.soundEnabled = !ctx.store.settings.soundEnabled;
+      ctx.saveStore();
+      ctx.rerender();
+    });
+
+    document.getElementById('poliq-go-exam')?.addEventListener('click', () => {
+      pState.dhTab = 'on-thi';
+      ctx.navigate('dai-hoc');
+    });
+    document.getElementById('poliq-go-dh')?.addEventListener('click', () => {
+      pState.dhTab = 'tri-thuc';
+      ctx.navigate('dai-hoc');
+    });
+    document.querySelectorAll('[data-nav-track]').forEach(el => {
+      el.addEventListener('click', () => ctx.navigate(el.dataset.navTrack));
+    });
+
+    document.querySelectorAll('[data-poliq-dhtab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pState.dhTab = btn.dataset.poliqDhtab;
+        ctx.rerender();
+      });
+    });
+
+    document.querySelectorAll('[data-poliq-etab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pState.examTab = btn.dataset.poliqEtab;
+        ctx.rerender();
+      });
+    });
+
+    // Lesson explorer events
+    document.getElementById('poliq-lesson-search')?.addEventListener('input', (e) => {
+      pState.lessonSearch = e.target.value;
+      ctx.rerender();
+      const inp = document.getElementById('poliq-lesson-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(pState.lessonSearch.length, pState.lessonSearch.length); }
+    });
+
+    document.querySelectorAll('[data-poliq-lesson]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.poliqLesson;
+        if (ctx.route === 'dai-hoc') pState.selectedDhKnowledge = id;
+        else if (ctx.route === 'cao-dang') pState.selectedCdLesson = id;
+        else if (ctx.route === 'trung-cap') pState.selectedTcLesson = id;
+        pState.lessonTab = 'summary';
+        ctx.rerender();
+      });
+    });
+
+    const activeList = ctx.route === 'cao-dang' ? CD_LESSONS : (ctx.route === 'trung-cap' ? TC_LESSONS : DH_KNOWLEDGE_LESSONS);
+    const activeId = ctx.route === 'cao-dang' ? pState.selectedCdLesson : (ctx.route === 'trung-cap' ? pState.selectedTcLesson : pState.selectedDhKnowledge);
+    const activeIdx = activeList.findIndex(l => l.id === activeId);
+
+    document.getElementById('poliq-prev-lesson')?.addEventListener('click', () => {
+      if (activeIdx > 0) {
+        const prevId = activeList[activeIdx - 1].id;
+        if (ctx.route === 'cao-dang') pState.selectedCdLesson = prevId;
+        else if (ctx.route === 'trung-cap') pState.selectedTcLesson = prevId;
+        else pState.selectedDhKnowledge = prevId;
+        ctx.rerender();
+      }
+    });
+    document.getElementById('poliq-next-lesson')?.addEventListener('click', () => {
+      if (activeIdx >= 0 && activeIdx < activeList.length - 1) {
+        const nextId = activeList[activeIdx + 1].id;
+        if (ctx.route === 'cao-dang') pState.selectedCdLesson = nextId;
+        else if (ctx.route === 'trung-cap') pState.selectedTcLesson = nextId;
+        else pState.selectedDhKnowledge = nextId;
+        ctx.rerender();
+      }
+    });
+
+    document.querySelectorAll('[data-poliq-ltab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pState.lessonTab = btn.dataset.poliqLtab;
+        ctx.rerender();
+      });
+    });
+
+    document.querySelectorAll('[data-poliq-fcat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pState.fcCategory = btn.dataset.poliqFcat;
+        pState.fcIndex = 0;
+        pState.fcFlipped = false;
+        ctx.rerender();
+      });
+    });
+
+    document.getElementById('poliq-fc-card')?.addEventListener('click', () => {
+      pState.fcFlipped = !pState.fcFlipped;
+      document.getElementById('poliq-fc-card')?.classList.toggle('flipped', pState.fcFlipped);
+    });
+    document.getElementById('poliq-fc-flip')?.addEventListener('click', () => {
+      pState.fcFlipped = !pState.fcFlipped;
+      document.getElementById('poliq-fc-card')?.classList.toggle('flipped', pState.fcFlipped);
+    });
+    document.getElementById('poliq-fc-prev')?.addEventListener('click', () => {
+      pState.fcIndex = Math.max(0, pState.fcIndex - 1);
+      pState.fcFlipped = false;
+      ctx.rerender();
+    });
+    document.getElementById('poliq-fc-next')?.addEventListener('click', () => {
+      pState.fcIndex = pState.fcIndex + 1;
+      pState.fcFlipped = false;
+      ctx.rerender();
+    });
+    document.getElementById('poliq-fc-shuffle')?.addEventListener('click', () => {
+      if (pState.fcOrder) {
+        for (let i = pState.fcOrder.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pState.fcOrder[i], pState.fcOrder[j]] = [pState.fcOrder[j], pState.fcOrder[i]];
+        }
+        pState.fcIndex = 0;
+        pState.fcFlipped = false;
+        ctx.rerender();
+      }
+    });
+
+    // Practice chapter & exam start
+    document.querySelectorAll('[data-poliq-pchap]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pState.selectedDhPractice = btn.dataset.poliqPchap;
+        ctx.rerender();
+      });
+    });
+    document.querySelectorAll('[data-poliq-start-exam]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.poliqStartExam);
+        const exams = cache.practice?.[pState.selectedDhPractice] || [];
+        const exam = exams[idx];
+        if (!exam || !exam.questions) return;
+        const mapped = exam.questions.map((q, qIdx) => ({
+          id: 90000 + idx * 1000 + qIdx,
+          topic: pState.selectedDhPractice === 'dh-prac-1' ? 1 : (pState.selectedDhPractice === 'dh-prac-2' ? 2 : 3),
+          question: q.stem || q.question,
+          options: q.options,
+          correctIndex: q.correct,
+          explanation: [q.explain || q.explanation, q.note || q.advice].filter(Boolean).join(' • ')
+        }));
+        ctx.startCustomQuiz(mapped);
+      });
+    });
+
+    // Attendance search
+    document.getElementById('poliq-att-search')?.addEventListener('input', (e) => {
+      pState.attQuery = e.target.value;
+      ctx.rerender();
+      const inp = document.getElementById('poliq-att-search');
+      if (inp) { inp.focus(); inp.setSelectionRange(pState.attQuery.length, pState.attQuery.length); }
+    });
+
+    // Feedback form
+    document.getElementById('poliq-fb-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const list = JSON.parse(localStorage.getItem('poliq_feedbacks') || '[]');
+      list.push({
+        type: document.getElementById('poliq-fb-type')?.value || 'content',
+        contact: document.getElementById('poliq-fb-contact')?.value || '',
+        message: document.getElementById('poliq-fb-msg')?.value || '',
+        date: new Date().toISOString()
+      });
+      localStorage.setItem('poliq_feedbacks', JSON.stringify(list));
+      pState.fbSubmitted = true;
+      ctx.rerender();
+    });
+    document.getElementById('poliq-fb-again')?.addEventListener('click', () => {
+      pState.fbSubmitted = false;
+      ctx.rerender();
+    });
+
+    // Bind inner exam events when on Hỗ trợ ôn thi cuối kì
+    if (ctx.route === 'dai-hoc' && pState.dhTab === 'on-thi') {
+      if (pState.examTab === 'on-luyen') ctx.bindExamPractice();
+      else if (pState.examTab === 'tu-luan') ctx.bindExamEssay();
+      else ctx.bindExamStats();
+    }
+  }
+
+  window.POLIQ_MODULES = {
+    pState,
+    renderHomeHubHtml,
+    renderDaiHocHtml,
+    renderCaoDangHtml,
+    renderTrungCapHtml,
+    bindEvents
+  };
+})();
