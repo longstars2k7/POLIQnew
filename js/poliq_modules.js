@@ -2,8 +2,8 @@
   'use strict';
 
   const DH_KNOWLEDGE_LESSONS = [
-    { id: 'dh-c1-p1', group: 'Chương 1: Khái luận về Triết học', num: '1.I', title: 'Chương 1. Phần I', subtitle: 'Triết học và vấn đề cơ bản của triết học' },
-    { id: 'dh-c1-p2', group: 'Chương 1: Khái luận về Triết học', num: '1.II', title: 'Chương 1. Phần II', subtitle: 'Triết học Mác - Lênin & vai trò trong đời sống xã hội' },
+    { id: 'dh-c1-p1', group: 'Chương 1: Khái luận về Triết học và Triết học Mác - Lênin', num: '1.I', title: 'Chương 1. Phần I', subtitle: 'Triết học và vấn đề cơ bản của triết học' },
+    { id: 'dh-c1-p2', group: 'Chương 1: Khái luận về Triết học và Triết học Mác - Lênin', num: '1.II', title: 'Chương 1. Phần II', subtitle: 'Triết học Mác - Lênin & vai trò trong đời sống xã hội' },
     { id: 'dh-c2-p1', group: 'Chương 2: Chủ nghĩa duy vật biện chứng', num: '2.I', title: 'Chương 2. Phần I', subtitle: 'Vật chất và ý thức' },
     { id: 'dh-c2-p2', group: 'Chương 2: Chủ nghĩa duy vật biện chứng', num: '2.II', title: 'Chương 2. Phần II', subtitle: 'Phép biện chứng duy vật' },
     { id: 'dh-c2-p3', group: 'Chương 2: Chủ nghĩa duy vật biện chứng', num: '2.III', title: 'Chương 2. Phần III', subtitle: 'Lý luận nhận thức' },
@@ -21,37 +21,41 @@
   ];
 
   const CD_LESSONS = [
-    { id: 'cd-0', group: 'Cao đẳng • Góc tri thức', num: 'MĐ', title: 'Cao đẳng - Bài mở đầu', subtitle: 'Giới thiệu môn học Giáo dục chính trị' },
-    { id: 'cd-1', group: 'Cao đẳng • Góc tri thức', num: 'B1', title: 'Cao đẳng - Bài 1', subtitle: 'Khái quát về Chủ nghĩa Mác - Lênin' },
-    { id: 'cd-2', group: 'Cao đẳng • Góc tri thức', num: 'B2', title: 'Cao đẳng - Bài 2', subtitle: 'Khái quát về Tư tưởng Hồ Chí Minh' },
-    { id: 'cd-3', group: 'Cao đẳng • Góc tri thức', num: 'B3', title: 'Cao đẳng - Bài 3', subtitle: 'Những thành tựu của cách mạng Việt Nam dưới sự lãnh đạo của Đảng' },
-    { id: 'cd-4', group: 'Cao đẳng • Góc tri thức', num: 'B4', title: 'Cao đẳng - Bài 4', subtitle: 'Nội dung đang được cập nhật' },
-    { id: 'cd-5', group: 'Cao đẳng • Góc tri thức', num: 'B5', title: 'Cao đẳng - Bài 5', subtitle: 'Phát triển kinh tế, xã hội, văn hóa, con người ở Việt Nam' },
-    { id: 'cd-6', group: 'Cao đẳng • Góc tri thức', num: 'B6', title: 'Cao đẳng - Bài 6', subtitle: 'Tăng cường quốc phòng, an ninh, đối ngoại và hội nhập quốc tế' },
-    { id: 'cd-7', group: 'Cao đẳng • Góc tri thức', num: 'B7', title: 'Cao đẳng - Bài 7', subtitle: 'Xây dựng và hoàn thiện Nhà nước pháp quyền XHCN Việt Nam' },
-    { id: 'cd-8', group: 'Cao đẳng • Góc tri thức', num: 'B8', title: 'Cao đẳng - Bài 8', subtitle: 'Phát huy sức mạnh khối đại đoàn kết toàn dân tộc' },
-    { id: 'cd-9', group: 'Cao đẳng • Góc tri thức', num: 'B9', title: 'Cao đẳng - Bài 9', subtitle: 'Tu dưỡng, rèn luyện thành người công dân tốt, người lao động tốt' }
+    { id: 'cd-0', group: 'Cao đẳng • Giáo dục chính trị', num: 'MĐ', title: 'Cao đẳng - Bài mở đầu', subtitle: 'Giới thiệu môn học Giáo dục chính trị' },
+    { id: 'cd-1', group: 'Cao đẳng • Giáo dục chính trị', num: 'B1', title: 'Cao đẳng - Bài 1', subtitle: 'Khái quát về Chủ nghĩa Mác - Lênin' },
+    { id: 'cd-2', group: 'Cao đẳng • Giáo dục chính trị', num: 'B2', title: 'Cao đẳng - Bài 2', subtitle: 'Khái quát về Tư tưởng Hồ Chí Minh' },
+    { id: 'cd-3', group: 'Cao đẳng • Giáo dục chính trị', num: 'B3', title: 'Cao đẳng - Bài 3', subtitle: 'Những thành tựu của cách mạng Việt Nam dưới sự lãnh đạo của Đảng' },
+    { id: 'cd-4', group: 'Cao đẳng • Giáo dục chính trị', num: 'B4', title: 'Cao đẳng - Bài 4', subtitle: 'Nội dung đang được cập nhật' },
+    { id: 'cd-5', group: 'Cao đẳng • Giáo dục chính trị', num: 'B5', title: 'Cao đẳng - Bài 5', subtitle: 'Phát triển kinh tế, xã hội, văn hóa, con người ở Việt Nam' },
+    { id: 'cd-6', group: 'Cao đẳng • Giáo dục chính trị', num: 'B6', title: 'Cao đẳng - Bài 6', subtitle: 'Tăng cường quốc phòng, an ninh, đối ngoại và hội nhập quốc tế' },
+    { id: 'cd-7', group: 'Cao đẳng • Giáo dục chính trị', num: 'B7', title: 'Cao đẳng - Bài 7', subtitle: 'Xây dựng và hoàn thiện Nhà nước pháp quyền XHCN Việt Nam' },
+    { id: 'cd-8', group: 'Cao đẳng • Giáo dục chính trị', num: 'B8', title: 'Cao đẳng - Bài 8', subtitle: 'Phát huy sức mạnh khối đại đoàn kết toàn dân tộc' },
+    { id: 'cd-9', group: 'Cao đẳng • Giáo dục chính trị', num: 'B9', title: 'Cao đẳng - Bài 9', subtitle: 'Tu dưỡng, rèn luyện thành người công dân tốt, người lao động tốt' }
   ];
 
   const TC_LESSONS = [
-    { id: 'tc-0', group: 'Trung cấp • Góc tri thức', num: 'MĐ', title: 'Trung cấp - Bài mở đầu', subtitle: 'Giới thiệu môn học Giáo dục chính trị (Trung cấp)' },
-    { id: 'tc-1', group: 'Trung cấp • Góc tri thức', num: 'B1', title: 'Trung cấp - Bài 1', subtitle: 'Chủ nghĩa Mác – Lênin' },
-    { id: 'tc-2', group: 'Trung cấp • Góc tri thức', num: 'B2', title: 'Trung cấp - Bài 2', subtitle: 'Tư tưởng Hồ Chí Minh' },
-    { id: 'tc-3', group: 'Trung cấp • Góc tri thức', num: 'B3', title: 'Trung cấp - Bài 3', subtitle: 'Đường lối cách mạng của Đảng' },
-    { id: 'tc-4', group: 'Trung cấp • Góc tri thức', num: 'B4', title: 'Trung cấp - Bài 4', subtitle: 'Phát triển kinh tế, xã hội, văn hóa, con người' },
-    { id: 'tc-5', group: 'Trung cấp • Góc tri thức', num: 'B5', title: 'Trung cấp - Bài 5', subtitle: 'Người công dân tốt, người lao động tốt' }
+    { id: 'tc-0', group: 'Trung cấp • Giáo dục chính trị', num: 'MĐ', title: 'Trung cấp - Bài mở đầu', subtitle: 'Giới thiệu môn học Giáo dục chính trị (Trung cấp)' },
+    { id: 'tc-1', group: 'Trung cấp • Giáo dục chính trị', num: 'B1', title: 'Trung cấp - Bài 1', subtitle: 'Chủ nghĩa Mác – Lênin' },
+    { id: 'tc-2', group: 'Trung cấp • Giáo dục chính trị', num: 'B2', title: 'Trung cấp - Bài 2', subtitle: 'Tư tưởng Hồ Chí Minh' },
+    { id: 'tc-3', group: 'Trung cấp • Giáo dục chính trị', num: 'B3', title: 'Trung cấp - Bài 3', subtitle: 'Đường lối cách mạng của Đảng' },
+    { id: 'tc-4', group: 'Trung cấp • Giáo dục chính trị', num: 'B4', title: 'Trung cấp - Bài 4', subtitle: 'Phát triển kinh tế, xã hội, văn hóa, con người' },
+    { id: 'tc-5', group: 'Trung cấp • Giáo dục chính trị', num: 'B5', title: 'Trung cấp - Bài 5', subtitle: 'Người công dân tốt, người lao động tốt' }
   ];
 
   const TEXTBOOK_OUTLINE = [
     {
       badge: 'Lời giới thiệu',
       page: 'tr. 7',
+      color: 'var(--primary)',
+      bg: 'var(--primary-container)',
       title: 'Giáo trình Triết học Mác - Lênin',
       desc: 'In và nộp lưu chiểu tháng 6/2026, NXB Chính trị quốc gia Sự thật. Cung cấp căn cứ lý luận chuẩn xác để học tập và ôn luyện.'
     },
     {
       badge: 'Chương 1',
       page: 'tr. 11',
+      color: '#B91C1C',
+      bg: '#FEE2E2',
       title: 'Khái luận về triết học và triết học Mác - Lênin',
       items: [
         'I. Triết học và vấn đề cơ bản của triết học (tr. 12)',
@@ -62,6 +66,8 @@
     {
       badge: 'Chương 2',
       page: 'tr. 106',
+      color: '#1D4ED8',
+      bg: '#DBEAFE',
       title: 'Chủ nghĩa duy vật biện chứng',
       items: [
         'I. Vật chất và ý thức (tr. 107)',
@@ -72,6 +78,8 @@
     {
       badge: 'Chương 3',
       page: 'tr. 257',
+      color: '#059669',
+      bg: '#D1FAE5',
       title: 'Chủ nghĩa duy vật lịch sử',
       items: [
         'I. Học thuyết hình thái kinh tế - xã hội (tr. 260)',
@@ -95,10 +103,10 @@
   const pState = {
     dhTab: 'tri-thuc',
     examTab: 'on-luyen',
-    selectedDhKnowledge: DH_KNOWLEDGE_LESSONS[0].id,
+    selectedDhKnowledge: null,
     selectedDhPractice: DH_PRACTICE_LESSONS[0].id,
-    selectedCdLesson: CD_LESSONS[0].id,
-    selectedTcLesson: TC_LESSONS[0].id,
+    selectedCdLesson: null,
+    selectedTcLesson: null,
     lessonTab: 'summary',
     lessonSearch: '',
     fcCategory: 'all',
@@ -214,66 +222,93 @@
           </div>
         </div>
 
-        <div class="section-header-row">
-          <h2 class="h-title" style="font-size:20px;">Các chức năng chính của POLIQ</h2>
+        <div class="section-header-row" style="margin-top:6px;">
+          <div>
+            <h2 class="h-title" style="font-size:21px;">Các chức năng chính của POLIQ</h2>
+            <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-muted);">Chọn hệ đào tạo bạn đang theo học để mở không gian học tập riêng</p>
+          </div>
           <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">3 hệ đào tạo</span>
         </div>
 
         <div class="poliq-track-grid">
-          <div class="card poliq-track-card" data-nav-track="dai-hoc">
+          <div class="card poliq-track-card" data-nav-track="dai-hoc" style="--track-accent:#B91C1C;">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="pill" style="background:var(--secondary-container);color:var(--on-secondary-container);">5 phân hệ</span>
-                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">ĐẠI HỌC</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div class="poliq-track-icon">${svgIcon('bank', 22)}</div>
+                <span class="pill" style="background:#FEE2E2;color:#991B1B;">5 phân hệ</span>
               </div>
-              <h3 class="h-title" style="margin:0 0 6px;font-size:16px;">Đại học - Triết học Mác - Lênin</h3>
-              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">Góc tri thức (10 bài), Góc rèn luyện (3 chương), Điểm danh, Hỗ trợ ôn thi cuối kì &amp; Góp ý.</p>
+              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;color:#991B1B;">Đại học - Triết học Mác - Lênin</h3>
+              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">
+                Hệ thống bài giảng 3 chương, 450 câu rèn luyện, điểm danh, ôn thi cuối kì (300 câu + tự luận) và góp ý.
+              </p>
+              <div class="poliq-chip-row">
+                <span class="poliq-mini-chip">Góc tri thức</span>
+                <span class="poliq-mini-chip">Rèn luyện</span>
+                <span class="poliq-mini-chip">Ôn thi cuối kì</span>
+              </div>
             </div>
-            <div style="font-weight:700;font-size:13px;color:var(--title-red);display:flex;align-items:center;gap:6px;">
-              Khám phá ngay ${svgIcon('arrowRight', 15)}
-            </div>
+            <button type="button" class="btn" style="background:#B91C1C;color:#fff;width:100%;border-radius:12px;margin-top:4px;">
+              Vào học Đại học ${svgIcon('arrowRight', 15)}
+            </button>
           </div>
 
-          <div class="card poliq-track-card" data-nav-track="cao-dang">
+          <div class="card poliq-track-card" data-nav-track="cao-dang" style="--track-accent:#1D4ED8;">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">10 bài học</span>
-                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">CAO ĐẲNG</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div class="poliq-track-icon">${svgIcon('essay', 22)}</div>
+                <span class="pill" style="background:#DBEAFE;color:#1E40AF;">10 bài học</span>
               </div>
-              <h3 class="h-title" style="margin:0 0 6px;font-size:16px;">Cao đẳng - Giáo dục chính trị</h3>
-              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">Cao đẳng - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 9 thiết kế đồng bộ.</p>
+              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;color:#1E40AF;">Cao đẳng - Giáo dục chính trị</h3>
+              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">
+                Cao đẳng - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 9 với tóm tắt, flashcards và liên hệ thực tiễn.
+              </p>
+              <div class="poliq-chip-row">
+                <span class="poliq-mini-chip">Bài mở đầu</span>
+                <span class="poliq-mini-chip">Bài 1 – 9</span>
+                <span class="poliq-mini-chip">Flashcards</span>
+              </div>
             </div>
-            <div style="font-weight:700;font-size:13px;color:var(--primary);display:flex;align-items:center;gap:6px;">
-              Mở Góc tri thức ${svgIcon('arrowRight', 15)}
-            </div>
+            <button type="button" class="btn" style="background:#1D4ED8;color:#fff;width:100%;border-radius:12px;margin-top:4px;">
+              Vào học Cao đẳng ${svgIcon('arrowRight', 15)}
+            </button>
           </div>
 
-          <div class="card poliq-track-card" data-nav-track="trung-cap">
+          <div class="card poliq-track-card" data-nav-track="trung-cap" style="--track-accent:#059669;">
             <div>
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <span class="pill" style="background:var(--quote-bg);color:var(--gold-dark);">6 bài học</span>
-                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">TRUNG CẤP</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div class="poliq-track-icon">${svgIcon('star', 22)}</div>
+                <span class="pill" style="background:#D1FAE5;color:#065F46;">6 bài học</span>
               </div>
-              <h3 class="h-title" style="margin:0 0 6px;font-size:16px;">Trung cấp - Giáo dục chính trị</h3>
-              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">Trung cấp - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 5 nền tảng.</p>
+              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;color:#065F46;">Trung cấp - Giáo dục chính trị</h3>
+              <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">
+                Trung cấp - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 5 giúp nắm chắc kiến thức chính trị nền tảng.
+              </p>
+              <div class="poliq-chip-row">
+                <span class="poliq-mini-chip">Bài mở đầu</span>
+                <span class="poliq-mini-chip">Bài 1 – 5</span>
+                <span class="poliq-mini-chip">Thực tiễn</span>
+              </div>
             </div>
-            <div style="font-weight:700;font-size:13px;color:var(--gold-dark);display:flex;align-items:center;gap:6px;">
-              Mở Góc tri thức ${svgIcon('arrowRight', 15)}
-            </div>
+            <button type="button" class="btn" style="background:#059669;color:#fff;width:100%;border-radius:12px;margin-top:4px;">
+              Vào học Trung cấp ${svgIcon('arrowRight', 15)}
+            </button>
           </div>
         </div>
 
-        <div class="section-header-row" style="margin-top:4px;">
-          <h2 class="h-title" style="font-size:19px;">Cấu trúc Giáo trình Triết học Mác - Lênin</h2>
-          <span class="pill" style="background:var(--surface-variant);color:var(--on-surface-muted);">NXB CTQG Sự thật</span>
+        <div class="section-header-row" style="margin-top:8px;">
+          <div>
+            <h2 class="h-title" style="font-size:19px;">Cấu trúc Giáo trình Triết học Mác - Lênin</h2>
+            <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-muted);">In và nộp lưu chiểu tháng 6/2026 • NXB Chính trị quốc gia Sự thật</p>
+          </div>
+          <span class="pill" style="background:var(--surface-variant);color:var(--on-surface-muted);">4 phần chuẩn</span>
         </div>
 
         <div class="grid-2">
           ${TEXTBOOK_OUTLINE.map(sec => `
-            <div class="card">
+            <div class="card" style="border-left:4px solid ${sec.color};">
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">${sec.badge}</span>
-                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">${sec.page}</span>
+                <span class="pill" style="background:${sec.bg};color:${sec.color};">${sec.badge}</span>
+                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);font-weight:700;">${sec.page}</span>
               </div>
               <h4 style="margin:0 0 6px;font-size:15px;">${sec.title}</h4>
               ${sec.desc ? `<p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">${sec.desc}</p>` : ''}
@@ -287,20 +322,8 @@
 
   function renderLessonExplorerHtml(ctx, { title, subtitle, badgeText, lessons, activeId }) {
     ensureData('lessons', ctx.rerender);
-    const activeIdx = Math.max(0, lessons.findIndex(l => l.id === activeId));
-    const current = lessons[activeIdx] || lessons[0];
-
     if (!cache.lessons) {
       return `<div class="card" style="text-align:center;padding:42px;">Đang tải nội dung bài học...</div>`;
-    }
-
-    const content = cache.lessons[current.id] || null;
-    if (content && (!pState.fcOrder || pState.fcOrderLessonId !== current.id)) {
-      pState.fcOrder = [...(content.flashcards || [])];
-      pState.fcOrderLessonId = current.id;
-      pState.fcCategory = 'all';
-      pState.fcIndex = 0;
-      pState.fcFlipped = false;
     }
 
     const groups = [];
@@ -309,6 +332,61 @@
       if (!g) { g = { name: l.group, items: [] }; groups.push(g); }
       g.items.push(l);
     });
+
+    // State 1: No lesson selected yet -> Show list of Chương... Phần... / Bài học
+    const activeIdx = activeId ? lessons.findIndex(l => l.id === activeId) : -1;
+    if (activeIdx === -1) {
+      return `
+        <div class="section-header-row">
+          <div>
+            <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">${badgeText}</span>
+            <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">${title}</h2>
+            <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">${subtitle} Nhấn vào từng mục bên dưới để xem nội dung chi tiết.</p>
+          </div>
+          <span class="pill mono" style="background:var(--primary-container);color:var(--on-primary-container);">${lessons.length} bài học</span>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <input type="search" id="poliq-lesson-search" class="input-box" value="${ctx.esc(pState.lessonSearch)}" placeholder="Tìm nhanh Chương, Phần hoặc Bài học..." />
+        </div>
+
+        ${groups.map(g => {
+          const items = g.items.filter(it => `${it.title} ${it.subtitle}`.toLowerCase().includes(pState.lessonSearch.toLowerCase()));
+          if (!items.length) return '';
+          return `
+            <div class="poliq-lesson-group">
+              <div class="poliq-lesson-group-head">
+                <h3 class="h-title" style="margin:0;font-size:15.5px;color:var(--primary);">${g.name}</h3>
+                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">${items.length} mục</span>
+              </div>
+              <div class="poliq-lesson-grid">
+                ${items.map(item => `
+                  <button type="button" class="poliq-lesson-card" data-poliq-lesson="${item.id}">
+                    <span class="poliq-lesson-badge">${item.num}</span>
+                    <span style="flex:1;min-width:0;">
+                      <span style="display:block;font-weight:700;font-size:14.5px;color:var(--on-surface);margin-bottom:2px;">${item.title}</span>
+                      <span style="display:block;font-size:12.5px;color:var(--on-surface-muted);line-height:1.4;">${item.subtitle}</span>
+                    </span>
+                    <span style="color:var(--primary);font-weight:700;font-size:16px;flex-shrink:0;">→</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    // State 2: User clicked a Chương... Phần... -> Show detail view with Back button
+    const current = lessons[activeIdx];
+    const content = cache.lessons[current.id] || null;
+    if (content && (!pState.fcOrder || pState.fcOrderLessonId !== current.id)) {
+      pState.fcOrder = [...(content.flashcards || [])];
+      pState.fcOrderLessonId = current.id;
+      pState.fcCategory = 'all';
+      pState.fcIndex = 0;
+      pState.fcFlipped = false;
+    }
 
     const cards = (pState.fcOrder || []).filter(c =>
       pState.fcCategory === 'all' || String(c.category) === String(pState.fcCategory) || c.categoryName === pState.fcCategory
@@ -325,106 +403,85 @@
     }
 
     return `
-      <div class="section-header-row">
-        <div>
-          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">${badgeText}</span>
-          <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">${title}</h2>
-          <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">${subtitle}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <button type="button" class="btn btn-outline" id="poliq-back-lessons" style="background:var(--surface);padding:8px 14px;min-height:38px;font-size:13px;">
+          ← Quay lại danh sách
+        </button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" class="btn btn-outline" id="poliq-prev-lesson" ${activeIdx === 0 ? 'disabled style="opacity:0.45;"' : ''} style="background:var(--surface);padding:8px 14px;min-height:38px;font-size:12.5px;">← Bài trước</button>
+          <button type="button" class="btn btn-outline" id="poliq-next-lesson" ${activeIdx === lessons.length - 1 ? 'disabled style="opacity:0.45;"' : ''} style="background:var(--surface);padding:8px 14px;min-height:38px;font-size:12.5px;">Bài tiếp →</button>
         </div>
-        <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface);">${lessons.length} bài học</span>
       </div>
 
-      <div class="lesson-layout">
-        <aside class="lesson-sidebar">
-          <div style="margin-bottom:10px;">
-            <input type="search" id="poliq-lesson-search" class="input-box" value="${ctx.esc(pState.lessonSearch)}" placeholder="Tìm nhanh bài học..." style="padding:9px 12px;font-size:13px;" />
+      <section class="lesson-stage">
+        <div class="lesson-stage-header">
+          <div style="min-width:0;flex:1;">
+            <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">${current.group}</span>
+            <div class="h-title" style="font-size:18px;color:var(--primary);">${current.title}</div>
+            <div style="font-size:13px;color:var(--on-surface-muted);">${current.subtitle}</div>
           </div>
-          ${groups.map(g => `
-            <div class="lesson-group-title">${g.name}</div>
-            ${g.items.filter(it => `${it.title} ${it.subtitle}`.toLowerCase().includes(pState.lessonSearch.toLowerCase())).map(item => `
-              <button class="lesson-item ${item.id === current.id ? 'active' : ''}" data-poliq-lesson="${item.id}">
-                <span class="lesson-num">${item.num}</span>
-                <span style="flex:1;min-width:0;">
-                  <span style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.title}</span>
-                  <span style="display:block;font-size:11.5px;opacity:0.78;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${item.subtitle}</span>
-                </span>
-              </button>
-            `).join('')}
-          `).join('')}
-        </aside>
+          <span class="poliq-lesson-badge">${current.num}</span>
+        </div>
 
-        <section class="lesson-stage">
-          <div class="lesson-stage-header">
-            <div style="min-width:0;flex:1;">
-              <div class="h-title" style="font-size:16px;">${current.title}</div>
-              <div style="font-size:12.5px;color:var(--on-surface-muted);">${current.subtitle}</div>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button class="btn btn-outline" id="poliq-prev-lesson" ${activeIdx === 0 ? 'disabled style="opacity:0.45;"' : ''} style="padding:8px 14px;min-height:38px;font-size:12.5px;">← Trước</button>
-              <button class="btn btn-outline" id="poliq-next-lesson" ${activeIdx === lessons.length - 1 ? 'disabled style="opacity:0.45;"' : ''} style="padding:8px 14px;min-height:38px;font-size:12.5px;">Sau →</button>
+        ${content ? `
+          <div style="padding:12px 20px;border-bottom:1px solid var(--outline);background:var(--surface);">
+            <div class="poliq-subtabs">
+              <button class="poliq-subtab ${pState.lessonTab === 'summary' ? 'active' : ''}" data-poliq-ltab="summary">Tóm tắt kiến thức</button>
+              <button class="poliq-subtab ${pState.lessonTab === 'flashcards' ? 'active' : ''}" data-poliq-ltab="flashcards">Flashcards (${content.flashcards.length})</button>
+              <button class="poliq-subtab ${pState.lessonTab === 'practical' ? 'active' : ''}" data-poliq-ltab="practical">Liên hệ thực tiễn</button>
             </div>
           </div>
 
-          ${content ? `
-            <div style="padding:12px 20px;border-bottom:1px solid rgba(185,166,219,0.28);background:var(--surface);">
-              <div class="poliq-subtabs">
-                <button class="poliq-subtab ${pState.lessonTab === 'summary' ? 'active' : ''}" data-poliq-ltab="summary">Tóm tắt kiến thức</button>
-                <button class="poliq-subtab ${pState.lessonTab === 'flashcards' ? 'active' : ''}" data-poliq-ltab="flashcards">Flashcards (${content.flashcards.length})</button>
-                <button class="poliq-subtab ${pState.lessonTab === 'practical' ? 'active' : ''}" data-poliq-ltab="practical">Liên hệ thực tiễn</button>
-              </div>
-            </div>
+          ${pState.lessonTab === 'summary' ? `<div class="lesson-rich-content">${content.summaryHtml}</div>` : ''}
+          ${pState.lessonTab === 'practical' ? `<div class="lesson-rich-content">${content.practicalHtml}</div>` : ''}
+          ${pState.lessonTab === 'flashcards' ? `
+            <div style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+              ${categories.length ? `
+                <div class="poliq-subtabs">
+                  <button class="poliq-subtab ${pState.fcCategory === 'all' ? 'active' : ''}" data-poliq-fcat="all">Tất cả (${content.flashcards.length})</button>
+                  ${categories.map(c => `<button class="poliq-subtab ${String(pState.fcCategory) === String(c.id) ? 'active' : ''}" data-poliq-fcat="${ctx.esc(String(c.id))}">${ctx.esc(c.name)}</button>`).join('')}
+                </div>
+              ` : ''}
 
-            ${pState.lessonTab === 'summary' ? `<div class="lesson-rich-content">${content.summaryHtml}</div>` : ''}
-            ${pState.lessonTab === 'practical' ? `<div class="lesson-rich-content">${content.practicalHtml}</div>` : ''}
-            ${pState.lessonTab === 'flashcards' ? `
-              <div style="padding:20px;display:flex;flex-direction:column;gap:14px;">
-                ${categories.length ? `
-                  <div class="poliq-subtabs">
-                    <button class="poliq-subtab ${pState.fcCategory === 'all' ? 'active' : ''}" data-poliq-fcat="all">Tất cả (${content.flashcards.length})</button>
-                    ${categories.map(c => `<button class="poliq-subtab ${String(pState.fcCategory) === String(c.id) ? 'active' : ''}" data-poliq-fcat="${ctx.esc(String(c.id))}">${ctx.esc(c.name)}</button>`).join('')}
-                  </div>
-                ` : ''}
+              ${activeCard ? `
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(activeCard.categoryName || 'Thuật ngữ')}</span>
+                  <span class="mono" style="font-size:12.5px;color:var(--on-surface-muted);">Thẻ ${safeIdx + 1}/${cards.length}</span>
+                </div>
 
-                ${activeCard ? `
+                <div class="essay-flashcard ${pState.fcFlipped ? 'flipped' : ''}" id="poliq-fc-card">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(activeCard.categoryName || 'Thuật ngữ')}</span>
-                    <span class="mono" style="font-size:12.5px;color:var(--on-surface-muted);">Thẻ ${safeIdx + 1}/${cards.length}</span>
+                    <span class="pill" style="background:${pState.fcFlipped ? 'rgba(217,139,0,0.18)' : 'var(--primary-container)'};color:${pState.fcFlipped ? 'var(--gold-dark)' : 'var(--primary)'};">
+                      ${pState.fcFlipped ? 'Giải nghĩa' : ctx.esc(activeCard.page || 'Thuật ngữ')}
+                    </span>
+                    <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">${ctx.esc(activeCard.page || '')}</span>
                   </div>
+                  <div class="essay-flashcard-text" style="font-size:${pState.fcFlipped ? '15.5px' : '19px'};font-weight:${pState.fcFlipped ? '600' : '700'};">
+                    ${ctx.esc(pState.fcFlipped ? activeCard.definition : activeCard.term)}
+                  </div>
+                  <div style="font-size:12px;color:var(--on-surface-muted);text-align:center;">
+                    Chạm vào thẻ để ${pState.fcFlipped ? 'quay lại thuật ngữ' : 'lật xem giải nghĩa'}
+                  </div>
+                </div>
 
-                  <div class="essay-flashcard ${pState.fcFlipped ? 'flipped' : ''}" id="poliq-fc-card">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <span class="pill" style="background:${pState.fcFlipped ? 'rgba(217,139,0,0.18)' : 'var(--primary-container)'};color:${pState.fcFlipped ? 'var(--gold-dark)' : 'var(--primary)'};">
-                        ${pState.fcFlipped ? 'Giải nghĩa' : ctx.esc(activeCard.page || 'Thuật ngữ')}
-                      </span>
-                      <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">${ctx.esc(activeCard.page || '')}</span>
-                    </div>
-                    <div class="essay-flashcard-text" style="font-size:${pState.fcFlipped ? '15.5px' : '19px'};font-weight:${pState.fcFlipped ? '600' : '700'};">
-                      ${ctx.esc(pState.fcFlipped ? activeCard.definition : activeCard.term)}
-                    </div>
-                    <div style="font-size:12px;color:var(--on-surface-muted);text-align:center;">
-                      Chạm vào thẻ để ${pState.fcFlipped ? 'quay lại thuật ngữ' : 'lật xem giải nghĩa'}
-                    </div>
-                  </div>
-
-                  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-                    <button class="btn btn-outline" id="poliq-fc-prev">← Thẻ trước</button>
-                    <button class="btn btn-outline" id="poliq-fc-next">Thẻ tiếp →</button>
-                  </div>
-                  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-                    <button class="btn btn-primary" id="poliq-fc-flip">${pState.fcFlipped ? 'Đóng về thuật ngữ' : 'Lật xem giải nghĩa'}</button>
-                    <button class="btn btn-crimson" id="poliq-fc-shuffle">Xáo trộn thẻ</button>
-                  </div>
-                ` : '<p style="text-align:center;color:var(--on-surface-muted);">Chưa có thẻ ghi nhớ.</p>'}
-              </div>
-            ` : ''}
-          ` : `
-            <div style="padding:52px 24px;text-align:center;">
-              <h3 style="margin:0 0 8px;">${current.title}</h3>
-              <p style="margin:0;color:var(--on-surface-muted);font-size:13.5px;">Nội dung bài học này hiện đang được biên soạn và cập nhật. Vui lòng chọn bài học khác trong danh sách.</p>
+                <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+                  <button class="btn btn-outline" id="poliq-fc-prev">← Thẻ trước</button>
+                  <button class="btn btn-outline" id="poliq-fc-next">Thẻ tiếp →</button>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+                  <button class="btn btn-primary" id="poliq-fc-flip">${pState.fcFlipped ? 'Đóng về thuật ngữ' : 'Lật xem giải nghĩa'}</button>
+                  <button class="btn btn-crimson" id="poliq-fc-shuffle">Xáo trộn thẻ</button>
+                </div>
+              ` : '<p style="text-align:center;color:var(--on-surface-muted);">Chưa có thẻ ghi nhớ.</p>'}
             </div>
-          `}
-        </section>
-      </div>
+          ` : ''}
+        ` : `
+          <div style="padding:52px 24px;text-align:center;">
+            <h3 style="margin:0 0 8px;">${current.title}</h3>
+            <p style="margin:0;color:var(--on-surface-muted);font-size:13.5px;">Nội dung bài học này hiện đang được biên soạn và cập nhật. Vui lòng quay lại danh sách để chọn bài học khác.</p>
+          </div>
+        `}
+      </section>
     `;
   }
 
@@ -439,7 +496,7 @@
     return `
       <div class="section-header-row">
         <div>
-          <span class="pill" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
           <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Góc rèn luyện Triết học</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Luyện tập 450 câu hỏi trắc nghiệm chuyên sâu theo từng chương trên Quiz Arena.</p>
         </div>
@@ -480,7 +537,7 @@
     return `
       <div class="section-header-row">
         <div>
-          <span class="pill" style="background:rgba(0,196,125,0.16);color:var(--emerald-dark);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
           <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Góc điểm danh</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Tra cứu lịch học và bảng chuyên cần các lớp học phần (2026 - 2027).</p>
         </div>
@@ -515,7 +572,7 @@
     return `
       <div class="section-header-row">
         <div>
-          <span class="pill" style="background:var(--quote-bg);color:var(--gold-dark);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
           <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Góc Góp ý</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Đóng góp ý kiến về bài giảng, câu hỏi và trải nghiệm sử dụng POLIQ.</p>
         </div>
@@ -579,7 +636,7 @@
       bodyHtml = `
         <div class="section-header-row" style="margin-bottom:0;">
           <div>
-            <span class="pill" style="background:var(--secondary-container);color:var(--on-secondary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
+            <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
             <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Hỗ trợ ôn thi cuối kì</h2>
             <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Trọn bộ Ôn luyện (300 câu), Tự luận (8 vấn đề &amp; thẻ ghi nhớ) và Tiến độ ôn tập.</p>
           </div>
@@ -594,7 +651,7 @@
     }
 
     return `
-      <div class="page-container">
+      <div class="page-container theme-dai-hoc">
         ${renderGreetingBar(ctx)}
         <div class="poliq-subtabs">
           <button class="poliq-subtab ${pState.dhTab === 'tri-thuc' ? 'active' : ''}" data-poliq-dhtab="tri-thuc">Góc tri thức Triết học</button>
@@ -610,7 +667,7 @@
 
   function renderCaoDangHtml(ctx) {
     return `
-      <div class="page-container">
+      <div class="page-container theme-cao-dang">
         ${renderGreetingBar(ctx)}
         ${renderLessonExplorerHtml(ctx, {
           title: 'Cao đẳng - Góc tri thức',
@@ -625,7 +682,7 @@
 
   function renderTrungCapHtml(ctx) {
     return `
-      <div class="page-container">
+      <div class="page-container theme-trung-cap">
         ${renderGreetingBar(ctx)}
         ${renderLessonExplorerHtml(ctx, {
           title: 'Trung cấp - Góc tri thức',
@@ -686,12 +743,21 @@
         else if (ctx.route === 'trung-cap') pState.selectedTcLesson = id;
         pState.lessonTab = 'summary';
         ctx.rerender();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+    });
+
+    document.getElementById('poliq-back-lessons')?.addEventListener('click', () => {
+      if (ctx.route === 'dai-hoc') pState.selectedDhKnowledge = null;
+      else if (ctx.route === 'cao-dang') pState.selectedCdLesson = null;
+      else if (ctx.route === 'trung-cap') pState.selectedTcLesson = null;
+      ctx.rerender();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     const activeList = ctx.route === 'cao-dang' ? CD_LESSONS : (ctx.route === 'trung-cap' ? TC_LESSONS : DH_KNOWLEDGE_LESSONS);
     const activeId = ctx.route === 'cao-dang' ? pState.selectedCdLesson : (ctx.route === 'trung-cap' ? pState.selectedTcLesson : pState.selectedDhKnowledge);
-    const activeIdx = activeList.findIndex(l => l.id === activeId);
+    const activeIdx = activeId ? activeList.findIndex(l => l.id === activeId) : -1;
 
     document.getElementById('poliq-prev-lesson')?.addEventListener('click', () => {
       if (activeIdx > 0) {

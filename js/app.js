@@ -1403,9 +1403,9 @@
         <div class="splash-content">
           <div class="splash-ministry">BỘ GIÁO DỤC VÀ ĐÀO TẠO</div>
           <div class="splash-emblem">${svgIcon('bank', 42)}</div>
-          <div class="ribbon-tag">GIÁO TRÌNH</div>
-          <h1 class="splash-title">Triết học Mác - Lênin</h1>
-          <p style="margin:0;color:var(--on-surface-muted);font-size:15px;max-width:460px;">Hỗ trợ ôn luyện thi cuối kì học phần Triết học Mác - Lênin cho sinh viên trường Đại học Hạ Long</p>
+          <div class="ribbon-tag">POLIQ</div>
+          <h1 class="splash-title">POLIQ — Lý luận Chính trị Số</h1>
+          <p style="margin:0;color:var(--on-surface-muted);font-size:15px;max-width:460px;">Hệ sinh thái học tập &amp; ôn luyện Lý luận Chính trị Số cho bậc Đại học, Cao đẳng và Trung cấp</p>
           <div class="splash-progress-track"><div class="splash-progress-fill"></div></div>
           <div style="font-weight:700;font-size:13px;color:var(--primary);">Đang mở website...</div>
         </div>
@@ -3494,10 +3494,10 @@
         <div class="card" style="display:flex;flex-direction:column;gap:12px;">
           <div>
             <div style="font-weight:700;font-size:15px;">
-              Hỗ trợ ôn luyện thi cuối kì học phần <span style="color:var(--title-red);font-weight:800;">Triết học Mác - Lênin</span> cho sinh viên trường Đại học Hạ Long
+              <span style="color:var(--title-red);font-weight:800;">POLIQ — Lý luận Chính trị Số</span>
             </div>
             <div style="font-size:12.5px;color:var(--on-surface-muted);margin-top:3px;">
-              Bao gồm đủ 300 câu hỏi trắc nghiệm có giải thích chi tiết và hoạt động hoàn toàn trên trình duyệt.
+              Hệ sinh thái học tập &amp; ôn luyện Lý luận Chính trị Số cho bậc Đại học, Cao đẳng và Trung cấp, hoạt động hoàn toàn trên trình duyệt.
             </div>
           </div>
           <button class="btn btn-danger-outline" id="btn-reset-progress" style="width:100%;">

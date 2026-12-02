@@ -1825,3 +1825,148 @@ body[data-theme="dark"] .lesson-rich-content [class*="text-indigo-"] {
   font-size: 13px;
   flex-shrink: 0;
 }
+
+
+/* =========================================================
+   SECTION COLOR THEMES (ĐH: Red, CĐ: Blue, TC: Green)
+   ========================================================= */
+.theme-dai-hoc {
+  --primary: #B91C1C;
+  --on-primary: #FFFFFF;
+  --primary-container: #FEE2E2;
+  --on-primary-container: #991B1B;
+  --outline: rgba(185, 28, 28, 0.28);
+}
+body[data-theme="dark"] .theme-dai-hoc {
+  --primary: #F87171;
+  --on-primary: #450A0A;
+  --primary-container: rgba(185, 28, 28, 0.28);
+  --on-primary-container: #FECACA;
+  --outline: rgba(248, 113, 113, 0.35);
+}
+
+.theme-cao-dang {
+  --primary: #1D4ED8;
+  --on-primary: #FFFFFF;
+  --primary-container: #DBEAFE;
+  --on-primary-container: #1E40AF;
+  --outline: rgba(29, 78, 216, 0.28);
+}
+body[data-theme="dark"] .theme-cao-dang {
+  --primary: #60A5FA;
+  --on-primary: #0F172A;
+  --primary-container: rgba(29, 78, 216, 0.28);
+  --on-primary-container: #BFDBFE;
+  --outline: rgba(96, 165, 250, 0.35);
+}
+
+.theme-trung-cap {
+  --primary: #059669;
+  --on-primary: #FFFFFF;
+  --primary-container: #D1FAE5;
+  --on-primary-container: #065F46;
+  --outline: rgba(5, 150, 105, 0.28);
+}
+body[data-theme="dark"] .theme-trung-cap {
+  --primary: #34D399;
+  --on-primary: #022C22;
+  --primary-container: rgba(5, 150, 105, 0.28);
+  --on-primary-container: #A7F3D0;
+  --outline: rgba(52, 211, 153, 0.35);
+}
+
+/* Lesson Catalog Grid (Click to open content) */
+.poliq-lesson-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.poliq-lesson-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 4px 2px;
+}
+.poliq-lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .poliq-lesson-grid { grid-template-columns: 1fr; }
+}
+.poliq-lesson-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1.5px solid var(--outline);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  width: 100%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.poliq-lesson-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+.poliq-lesson-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* Enhanced Home Track Cards & Outline */
+.poliq-track-card {
+  position: relative;
+  overflow: hidden;
+  padding-top: 22px;
+  border-width: 1.5px;
+}
+.poliq-track-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--track-accent, var(--primary));
+}
+.poliq-track-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--track-accent, var(--primary));
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+.poliq-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.poliq-mini-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-variant);
+  color: var(--on-surface-muted);
+}
