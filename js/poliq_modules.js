@@ -307,19 +307,10 @@
           <div class="poliq-textbook-showcase">
             <div class="poliq-book-left">
               <div class="poliq-book-frame">
-                <img src="assets/img/giao_trinh_triet_2026.jpg" alt="Giáo trình Triết học Mác - Lênin" class="poliq-book-cover" />
+                <img src="assets/img/giao_trinh_triet_2026.jpg" alt="Giáo trình Triết học Mác - Lênin (Bìa trước)" class="poliq-book-cover" />
               </div>
-
-              <div>
-                <h3 class="h-title" style="margin:0 0 8px;font-size:15px;color:var(--primary);">Giá trị đối với sinh viên</h3>
-                <div style="display:flex;flex-direction:column;gap:8px;">
-                  <div class="poliq-value-card">
-                    🎯 Cung cấp căn cứ lý luận chuẩn xác để học tập và ôn luyện.
-                  </div>
-                  <div class="poliq-value-card">
-                    🧠 Rèn luyện phương pháp luận duy vật biện chứng để tư duy khoa học, nhìn nhận đa chiều và vận dụng giải quyết các vấn đề thực tiễn.
-                  </div>
-                </div>
+              <div class="poliq-book-frame">
+                <img src="assets/img/giao_trinh_triet_2026_back.jpg" alt="Giáo trình Triết học Mác - Lênin (Bìa sau)" class="poliq-book-cover" />
               </div>
             </div>
 
@@ -329,14 +320,14 @@
                 <div class="poliq-toc-block">
                   <div class="poliq-toc-title">
                     <span>📖 Lời giới thiệu</span>
-                    <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);">tr. 7</span>
+                    <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);white-space:nowrap;flex-shrink:0;">tr. 7</span>
                   </div>
                 </div>
 
                 <div class="poliq-toc-block" style="border-left:4px solid #B91C1C;">
                   <div class="poliq-toc-title">
-                    <span>🏷️ Chương 1: Khái luận về triết học và triết học Mác - Lênin</span>
-                    <span class="pill mono" style="background:#FEE2E2;color:#991B1B;">tr. 11</span>
+                    <span>🏷️ Chương 1: Khái luận về triết học<br/>và triết học Mác - Lênin</span>
+                    <span class="pill mono" style="background:#FEE2E2;color:#991B1B;white-space:nowrap;flex-shrink:0;">tr. 11</span>
                   </div>
                   <ul class="poliq-toc-sublist">
                     <li>🔹 I. Triết học và vấn đề cơ bản của triết học <span class="mono">(tr. 12)</span></li>
@@ -348,7 +339,7 @@
                 <div class="poliq-toc-block" style="border-left:4px solid #1D4ED8;">
                   <div class="poliq-toc-title">
                     <span>⚙️ Chương 2: Chủ nghĩa duy vật biện chứng</span>
-                    <span class="pill mono" style="background:#DBEAFE;color:#1E40AF;">tr. 106</span>
+                    <span class="pill mono" style="background:#DBEAFE;color:#1E40AF;white-space:nowrap;flex-shrink:0;">tr. 106</span>
                   </div>
                   <ul class="poliq-toc-sublist">
                     <li>🔹 I. Vật chất và ý thức <span class="mono">(tr. 107)</span></li>
@@ -360,7 +351,7 @@
                 <div class="poliq-toc-block" style="border-left:4px solid #059669;">
                   <div class="poliq-toc-title">
                     <span>🏛️ Chương 3: Chủ nghĩa duy vật lịch sử</span>
-                    <span class="pill mono" style="background:#D1FAE5;color:#065F46;">tr. 257</span>
+                    <span class="pill mono" style="background:#D1FAE5;color:#065F46;white-space:nowrap;flex-shrink:0;">tr. 257</span>
                   </div>
                   <ul class="poliq-toc-sublist">
                     <li>🔹 I. Học thuyết hình thái kinh tế - xã hội <span class="mono">(tr. 260)</span></li>
@@ -375,8 +366,18 @@
                 <div class="poliq-toc-block">
                   <div class="poliq-toc-title">
                     <span>📚 Tài liệu tham khảo</span>
-                    <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);">tr. 454</span>
+                    <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);white-space:nowrap;flex-shrink:0;">tr. 454</span>
                   </div>
+                </div>
+              </div>
+
+              <h3 class="h-title" style="margin:16px 0 8px;font-size:15.5px;color:var(--primary);">Giá trị đối với sinh viên</h3>
+              <div class="poliq-value-grid">
+                <div class="poliq-value-card">
+                  🎯 Cung cấp căn cứ lý luận chuẩn xác để học tập và ôn luyện.
+                </div>
+                <div class="poliq-value-card">
+                  🧠 Rèn luyện phương pháp luận duy vật biện chứng để tư duy khoa học, nhìn nhận đa chiều và vận dụng giải quyết các vấn đề thực tiễn.
                 </div>
               </div>
             </div>

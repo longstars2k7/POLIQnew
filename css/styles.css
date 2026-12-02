@@ -2115,3 +2115,98 @@ body[data-theme="dark"] .poliq-value-card {
   background: var(--primary);
   color: var(--on-primary);
 }
+
+
+/* =========================================================
+   REFINED LESSON RICH CONTENT & VALUE GRID (v3.1.5)
+   ========================================================= */
+.poliq-value-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .poliq-value-grid { grid-template-columns: 1fr; }
+}
+
+.lesson-rich-content {
+  padding: 20px;
+  background: var(--bg);
+}
+.lesson-rich-content > div {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lesson-rich-content h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0 0 6px;
+}
+.lesson-rich-content h3 {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--on-surface);
+  margin: 0 0 6px;
+}
+.lesson-rich-content h4 {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 6px;
+}
+.lesson-rich-content p {
+  margin: 0 0 8px;
+  line-height: 1.65;
+}
+.lesson-rich-content p:last-child { margin-bottom: 0; }
+.lesson-rich-content ul,
+.lesson-rich-content ol {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.lesson-rich-content li::marker {
+  color: var(--primary);
+  font-weight: 800;
+}
+.lesson-rich-content strong,
+.lesson-rich-content b {
+  color: var(--on-surface);
+  font-weight: 700;
+}
+.lesson-rich-content .bg-white {
+  background: var(--surface) !important;
+  border: 1.5px solid rgba(185, 166, 219, 0.35) !important;
+  border-radius: 16px !important;
+  padding: 16px 18px !important;
+  box-shadow: 0 3px 12px rgba(46, 20, 112, 0.05) !important;
+}
+.lesson-rich-content .grid .bg-white,
+.lesson-rich-content .grid .bg-slate-50 {
+  border-top: 3px solid var(--primary) !important;
+  height: 100%;
+}
+.lesson-rich-content [class*="border-l-4"] {
+  border-left: 4px solid var(--primary) !important;
+}
+.lesson-rich-content .italic {
+  font-style: italic;
+  color: var(--on-surface-muted);
+}
+.lesson-rich-content .w-8.h-8,
+.lesson-rich-content .w-7.h-7 {
+  background: var(--primary) !important;
+  color: var(--on-primary) !important;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px !important;
+  font-size: 13px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+.lesson-rich-content table tbody tr:nth-child(even) {
+  background: rgba(185, 166, 219, 0.1);
+}
