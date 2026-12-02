@@ -2210,3 +2210,72 @@ body[data-theme="dark"] .poliq-value-card {
 .lesson-rich-content table tbody tr:nth-child(even) {
   background: rgba(185, 166, 219, 0.1);
 }
+
+
+/* =========================================================
+   MULTI-COLOR & ICON RICH CONTENT OVERRIDES (v3.1.6.demo)
+   ========================================================= */
+.lesson-rich-content .grid > *:nth-child(4n+1) {
+  border-top: 3.5px solid #2563EB !important;
+}
+.lesson-rich-content .grid > *:nth-child(4n+2) {
+  border-top: 3.5px solid #059669 !important;
+}
+.lesson-rich-content .grid > *:nth-child(4n+3) {
+  border-top: 3.5px solid #D97706 !important;
+}
+.lesson-rich-content .grid > *:nth-child(4n+4) {
+  border-top: 3.5px solid #7C3AED !important;
+}
+.lesson-rich-content [class*="bg-red-9"],
+.lesson-rich-content [class*="bg-red-8"],
+.lesson-rich-content [class*="bg-rose-9"] {
+  background: linear-gradient(135deg, #9E1414, #C81E22) !important;
+  color: #FFFFFF !important;
+}
+.lesson-rich-content [class*="bg-indigo-9"],
+.lesson-rich-content [class*="bg-blue-9"],
+.lesson-rich-content [class*="bg-slate-8"] {
+  background: linear-gradient(135deg, #1E3A8A, #2563EB) !important;
+  color: #FFFFFF !important;
+}
+.lesson-rich-content [class*="bg-emerald-9"],
+.lesson-rich-content [class*="bg-teal-9"] {
+  background: linear-gradient(135deg, #065F46, #059669) !important;
+  color: #FFFFFF !important;
+}
+.lesson-rich-content .w-8.h-8,
+.lesson-rich-content .w-7.h-7 {
+  background: linear-gradient(135deg, #2563EB, #7C3AED) !important;
+  color: #FFFFFF !important;
+}
+.lesson-rich-content [class*="text-red-"],
+.lesson-rich-content [class*="text-rose-"] {
+  color: #B91C1C;
+}
+.lesson-rich-content [class*="text-blue-"],
+.lesson-rich-content [class*="text-indigo-"] {
+  color: #1D4ED8;
+}
+.lesson-rich-content [class*="text-emerald-"],
+.lesson-rich-content [class*="text-green-"],
+.lesson-rich-content [class*="text-teal-"] {
+  color: #059669;
+}
+.lesson-rich-content [class*="text-amber-"],
+.lesson-rich-content [class*="text-yellow-"] {
+  color: #B45309;
+}
+.lesson-rich-content [class*="text-purple-"],
+.lesson-rich-content [class*="text-violet-"] {
+  color: #6D28D9;
+}
+.lesson-rich-content li::marker {
+  color: #2563EB;
+}
+.lesson-rich-content .bg-white:nth-of-type(even) li::marker {
+  color: #059669;
+}
+body[data-theme="dark"] .lesson-rich-content .essay-flashcard-text {
+  color: var(--on-surface) !important;
+}

@@ -3512,7 +3512,7 @@
         <div class="card featured-info-card" style="display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <span class="pill" style="background:var(--primary);color:#FFFFFF;font-size:12px;font-weight:800;padding:5px 12px;">
-              Phiên bản website: 3.0.0
+              Phiên bản website: 3.1.6.demo
             </span>
             <span style="font-size:12px;font-weight:700;color:var(--on-surface-muted);">
               Trường Đại học Hạ Long
@@ -3537,7 +3537,7 @@
           <div class="featured-inner-card" style="border-left:4px solid var(--primary);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px;">
             <div>
               <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px;color:var(--primary);">
-                Thiết kế web Ôn tập thi cuối kì
+                Thiết kế web
               </div>
               <div style="font-size:12.5px;color:var(--on-surface-muted);line-height:1.45;margin-top:2px;">
                 Sinh viên lớp DH11TT03A • Khoa Công nghệ thông tin, Trường Đại học Hạ Long

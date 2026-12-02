@@ -372,13 +372,9 @@
               </div>
 
               <h3 class="h-title" style="margin:16px 0 8px;font-size:15.5px;color:var(--primary);">Giá trị đối với sinh viên</h3>
-              <div class="poliq-value-grid">
-                <div class="poliq-value-card">
-                  🎯 Cung cấp căn cứ lý luận chuẩn xác để học tập và ôn luyện.
-                </div>
-                <div class="poliq-value-card">
-                  🧠 Rèn luyện phương pháp luận duy vật biện chứng để tư duy khoa học, nhìn nhận đa chiều và vận dụng giải quyết các vấn đề thực tiễn.
-                </div>
+              <div class="poliq-value-card" style="display:grid;gap:8px;">
+                <div>🎯 Cung cấp căn cứ lý luận chuẩn xác để học tập và ôn luyện.</div>
+                <div>🧠 Rèn luyện phương pháp luận duy vật biện chứng để tư duy khoa học, nhìn nhận đa chiều và vận dụng giải quyết các vấn đề thực tiễn.</div>
               </div>
             </div>
           </div>
@@ -493,51 +489,60 @@
         ${content ? `
           <div style="padding:14px 20px;border-bottom:1px solid var(--outline);background:var(--surface-variant);">
             <div class="poliq-subtabs">
-              <button class="poliq-subtab ${pState.lessonTab === 'summary' ? 'active' : ''}" data-poliq-ltab="summary">📖 Tóm tắt kiến thức</button>
-              <button class="poliq-subtab ${pState.lessonTab === 'flashcards' ? 'active' : ''}" data-poliq-ltab="flashcards">🃏 Flashcards (${content.flashcards.length})</button>
-              <button class="poliq-subtab ${pState.lessonTab === 'practical' ? 'active' : ''}" data-poliq-ltab="practical">💡 Liên hệ thực tiễn</button>
+              <button class="poliq-subtab ${pState.lessonTab === 'summary' ? 'active' : ''}" data-poliq-ltab="summary"><i class="fa-solid fa-book-open"></i> Tóm tắt kiến thức</button>
+              <button class="poliq-subtab ${pState.lessonTab === 'flashcards' ? 'active' : ''}" data-poliq-ltab="flashcards"><i class="fa-solid fa-clone"></i> Flashcards (${content.flashcards.length})</button>
+              <button class="poliq-subtab ${pState.lessonTab === 'practical' ? 'active' : ''}" data-poliq-ltab="practical"><i class="fa-solid fa-lightbulb"></i> Liên hệ thực tiễn</button>
             </div>
           </div>
 
           ${pState.lessonTab === 'summary' ? `<div class="lesson-rich-content">${content.summaryHtml}</div>` : ''}
           ${pState.lessonTab === 'practical' ? `<div class="lesson-rich-content">${content.practicalHtml}</div>` : ''}
           ${pState.lessonTab === 'flashcards' ? `
-            <div style="padding:20px;display:flex;flex-direction:column;gap:14px;">
+            <div style="padding:22px;display:flex;flex-direction:column;gap:16px;background:var(--bg);">
               ${categories.length ? `
                 <div class="poliq-subtabs">
-                  <button class="poliq-subtab ${pState.fcCategory === 'all' ? 'active' : ''}" data-poliq-fcat="all">Tất cả (${content.flashcards.length})</button>
-                  ${categories.map(c => `<button class="poliq-subtab ${String(pState.fcCategory) === String(c.id) ? 'active' : ''}" data-poliq-fcat="${ctx.esc(String(c.id))}">${ctx.esc(c.name)}</button>`).join('')}
+                  <button class="poliq-subtab ${pState.fcCategory === 'all' ? 'active' : ''}" data-poliq-fcat="all"><i class="fa-solid fa-layer-group"></i> Tất cả (${content.flashcards.length})</button>
+                  ${categories.map((c, idx) => {
+                    const palette = ['#2563EB', '#059669', '#D97706', '#7C3AED', '#DC2626'];
+                    const col = palette[idx % palette.length];
+                    const isAct = String(pState.fcCategory) === String(c.id);
+                    return `<button class="poliq-subtab ${isAct ? 'active' : ''}" data-poliq-fcat="${ctx.esc(String(c.id))}" style="${isAct ? `background:${col};border-color:${col};color:#fff;` : `border-color:${col}44;color:${col};`}"><i class="fa-solid fa-tag"></i> ${ctx.esc(c.name)}</button>`;
+                  }).join('')}
                 </div>
               ` : ''}
 
               ${activeCard ? `
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">${ctx.esc(activeCard.categoryName || 'Thuật ngữ')}</span>
-                  <span class="mono" style="font-size:12.5px;color:var(--on-surface-muted);">Thẻ ${safeIdx + 1}/${cards.length}</span>
+                  <span class="pill" style="background:#DBEAFE;color:#1E40AF;"><i class="fa-solid fa-bookmark"></i> ${ctx.esc(activeCard.categoryName || 'Thuật ngữ')}</span>
+                  <span class="mono" style="font-size:12.5px;color:var(--on-surface-muted);font-weight:700;">Thẻ ${safeIdx + 1} / ${cards.length}</span>
+                </div>
+                <div style="height:7px;background:var(--surface-variant);border-radius:999px;overflow:hidden;">
+                  <div style="height:100%;width:${Math.round(((safeIdx + 1) * 100) / cards.length)}%;background:linear-gradient(90deg,#2563EB,#059669,#D97706);transition:width 0.25s ease;"></div>
                 </div>
 
-                <div class="essay-flashcard ${pState.fcFlipped ? 'flipped' : ''}" id="poliq-fc-card">
+                <div class="essay-flashcard ${pState.fcFlipped ? 'flipped' : ''}" id="poliq-fc-card" style="border-top:4px solid ${pState.fcFlipped ? '#D97706' : '#2563EB'};">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <span class="pill" style="background:${pState.fcFlipped ? 'rgba(217,139,0,0.18)' : 'var(--primary-container)'};color:${pState.fcFlipped ? 'var(--gold-dark)' : 'var(--primary)'};">
-                      ${pState.fcFlipped ? 'Giải nghĩa' : ctx.esc(activeCard.page || 'Thuật ngữ')}
+                    <span class="pill" style="background:${pState.fcFlipped ? '#FEF3C7' : '#DBEAFE'};color:${pState.fcFlipped ? '#B45309' : '#1D4ED8'};">
+                      <i class="fa-solid ${pState.fcFlipped ? 'fa-lightbulb' : 'fa-circle-question'}"></i>
+                      ${pState.fcFlipped ? 'Giải nghĩa chuẩn' : 'Thuật ngữ trọng tâm'}
                     </span>
-                    <span class="mono" style="font-size:11.5px;color:var(--on-surface-muted);">${ctx.esc(activeCard.page || '')}</span>
+                    <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);font-size:11.5px;">${ctx.esc(activeCard.page || 'Giáo trình')}</span>
                   </div>
-                  <div class="essay-flashcard-text" style="font-size:${pState.fcFlipped ? '15.5px' : '19px'};font-weight:${pState.fcFlipped ? '600' : '700'};">
+                  <div class="essay-flashcard-text" style="font-size:${pState.fcFlipped ? '15.5px' : '20px'};font-weight:${pState.fcFlipped ? '600' : '800'};color:${pState.fcFlipped ? 'var(--on-surface)' : '#1E3A8A'};">
                     ${ctx.esc(pState.fcFlipped ? activeCard.definition : activeCard.term)}
                   </div>
                   <div style="font-size:12px;color:var(--on-surface-muted);text-align:center;">
-                    Chạm vào thẻ để ${pState.fcFlipped ? 'quay lại thuật ngữ' : 'lật xem giải nghĩa'}
+                    <i class="fa-solid fa-rotate"></i> Chạm vào thẻ để ${pState.fcFlipped ? 'quay lại thuật ngữ' : 'lật xem giải nghĩa'}
                   </div>
                 </div>
 
                 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-                  <button class="btn btn-outline" id="poliq-fc-prev">← Thẻ trước</button>
-                  <button class="btn btn-outline" id="poliq-fc-next">Thẻ tiếp →</button>
+                  <button class="btn btn-outline" id="poliq-fc-prev" style="background:var(--surface);"><i class="fa-solid fa-arrow-left"></i> Thẻ trước</button>
+                  <button class="btn btn-outline" id="poliq-fc-next" style="background:var(--surface);">Thẻ tiếp <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
                 <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-                  <button class="btn btn-primary" id="poliq-fc-flip">${pState.fcFlipped ? 'Đóng về thuật ngữ' : 'Lật xem giải nghĩa'}</button>
-                  <button class="btn btn-crimson" id="poliq-fc-shuffle">Xáo trộn thẻ</button>
+                  <button class="btn" id="poliq-fc-flip" style="background:#2563EB;color:#fff;"><i class="fa-solid fa-rotate"></i> ${pState.fcFlipped ? 'Đóng về thuật ngữ' : 'Lật xem giải nghĩa'}</button>
+                  <button class="btn" id="poliq-fc-shuffle" style="background:#059669;color:#fff;"><i class="fa-solid fa-shuffle"></i> Xáo trộn thẻ</button>
                 </div>
               ` : '<p style="text-align:center;color:var(--on-surface-muted);">Chưa có thẻ ghi nhớ.</p>'}
             </div>
