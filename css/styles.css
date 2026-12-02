@@ -1693,8 +1693,27 @@ body[data-theme="dark"] .question-stage-card {
   padding: 18px;
   background: #F8FAFC;
   color: #1E293B;
-  font-size: 14.5px;
+  font-family: var(--font-body);
+  font-size: 14px;
   line-height: 1.65;
+}
+.lesson-rich-content h1,
+.lesson-rich-content h2,
+.lesson-rich-content h3,
+.lesson-rich-content h4 {
+  font-family: var(--font-display);
+}
+.lesson-rich-content p,
+.lesson-rich-content li,
+.lesson-rich-content td,
+.lesson-rich-content th,
+.lesson-rich-content span,
+.lesson-rich-content button {
+  font-family: var(--font-body);
+}
+.lesson-rich-content i[class*="fa-"] {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 900;
 }
 body[data-theme="dark"] .lesson-rich-content {
   background: var(--bg);

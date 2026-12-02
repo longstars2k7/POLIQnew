@@ -114,8 +114,15 @@
     fcFlipped: false,
     fcOrder: null,
     attQuery: '',
-    fbSubmitted: false
+    fbSubmitted: false,
+    rememberedCards: (() => {
+      try { return JSON.parse(localStorage.getItem('poliq_lesson_fc_remembered') || '[]'); } catch { return []; }
+    })()
   };
+
+  function saveRememberedCards() {
+    try { localStorage.setItem('poliq_lesson_fc_remembered', JSON.stringify(pState.rememberedCards)); } catch {}
+  }
 
   function ensureData(type, rerender) {
     if (type === 'lessons' && !cache.lessons && !cache.lessonsLoading) {
@@ -511,24 +518,34 @@
                 </div>
               ` : ''}
 
-              ${activeCard ? `
-                <div style="display:flex;justify-content:space-between;align-items:center;">
+              ${activeCard ? (() => {
+                const cardKey = `${current.id}:${activeCard.id ?? safeIdx}`;
+                const isRemembered = pState.rememberedCards.includes(cardKey);
+                const remInLesson = (content.flashcards || []).filter((fc, idx) => pState.rememberedCards.includes(`${current.id}:${fc.id ?? idx}`)).length;
+                return `
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
                   <span class="pill" style="background:#DBEAFE;color:#1E40AF;"><i class="fa-solid fa-bookmark"></i> ${ctx.esc(activeCard.categoryName || 'Thuật ngữ')}</span>
-                  <span class="mono" style="font-size:12.5px;color:var(--on-surface-muted);font-weight:700;">Thẻ ${safeIdx + 1} / ${cards.length}</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span class="pill mono" style="background:rgba(0,196,125,0.14);color:var(--emerald-dark);font-size:11.5px;">Đã thuộc ${remInLesson}/${content.flashcards.length}</span>
+                    <span class="mono" style="font-size:12.5px;color:var(--on-surface-muted);font-weight:700;">Thẻ ${safeIdx + 1} / ${cards.length}</span>
+                  </div>
                 </div>
                 <div style="height:7px;background:var(--surface-variant);border-radius:999px;overflow:hidden;">
                   <div style="height:100%;width:${Math.round(((safeIdx + 1) * 100) / cards.length)}%;background:linear-gradient(90deg,#2563EB,#059669,#D97706);transition:width 0.25s ease;"></div>
                 </div>
 
                 <div class="essay-flashcard ${pState.fcFlipped ? 'flipped' : ''}" id="poliq-fc-card" style="border-top:4px solid ${pState.fcFlipped ? '#D97706' : '#2563EB'};">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                     <span class="pill" style="background:${pState.fcFlipped ? '#FEF3C7' : '#DBEAFE'};color:${pState.fcFlipped ? '#B45309' : '#1D4ED8'};">
                       <i class="fa-solid ${pState.fcFlipped ? 'fa-lightbulb' : 'fa-circle-question'}"></i>
                       ${pState.fcFlipped ? 'Giải nghĩa chuẩn' : 'Thuật ngữ trọng tâm'}
                     </span>
-                    <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);font-size:11.5px;">${ctx.esc(activeCard.page || 'Giáo trình')}</span>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      ${isRemembered ? `<span class="pill" style="background:rgba(0,196,125,0.16);color:var(--emerald-dark);"><i class="fa-solid fa-check"></i> Đã nhớ</span>` : ''}
+                      <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);font-size:11.5px;">${ctx.esc(activeCard.page || 'Giáo trình')}</span>
+                    </div>
                   </div>
-                  <div class="essay-flashcard-text" style="font-size:${pState.fcFlipped ? '15.5px' : '20px'};font-weight:${pState.fcFlipped ? '600' : '800'};color:${pState.fcFlipped ? 'var(--on-surface)' : '#1E3A8A'};">
+                  <div class="essay-flashcard-text" style="font-size:${pState.fcFlipped ? '15.5px' : '19px'};font-weight:${pState.fcFlipped ? '600' : '800'};color:${pState.fcFlipped ? 'var(--on-surface)' : '#1E3A8A'};">
                     ${ctx.esc(pState.fcFlipped ? activeCard.definition : activeCard.term)}
                   </div>
                   <div style="font-size:12px;color:var(--on-surface-muted);text-align:center;">
@@ -540,11 +557,14 @@
                   <button class="btn btn-outline" id="poliq-fc-prev" style="background:var(--surface);"><i class="fa-solid fa-arrow-left"></i> Thẻ trước</button>
                   <button class="btn btn-outline" id="poliq-fc-next" style="background:var(--surface);">Thẻ tiếp <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-                  <button class="btn" id="poliq-fc-flip" style="background:#2563EB;color:#fff;"><i class="fa-solid fa-rotate"></i> ${pState.fcFlipped ? 'Đóng về thuật ngữ' : 'Lật xem giải nghĩa'}</button>
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                  <button class="btn ${isRemembered ? 'btn-outline' : 'btn-primary'}" id="poliq-fc-remember" data-fc-key="${ctx.esc(cardKey)}" style="${isRemembered ? 'background:var(--surface);' : ''}">
+                    <i class="fa-solid ${isRemembered ? 'fa-rotate-left' : 'fa-check'}"></i> ${isRemembered ? 'Đánh dấu chưa nhớ' : 'Đã thuộc thẻ này'}
+                  </button>
+                  <button class="btn" id="poliq-fc-flip" style="background:#2563EB;color:#fff;"><i class="fa-solid fa-rotate"></i> ${pState.fcFlipped ? 'Đóng về thuật ngữ' : 'Lật thẻ'}</button>
                   <button class="btn" id="poliq-fc-shuffle" style="background:#059669;color:#fff;"><i class="fa-solid fa-shuffle"></i> Xáo trộn thẻ</button>
                 </div>
-              ` : '<p style="text-align:center;color:var(--on-surface-muted);">Chưa có thẻ ghi nhớ.</p>'}
+              `; })() : '<p style="text-align:center;color:var(--on-surface-muted);">Chưa có thẻ ghi nhớ.</p>'}
             </div>
           ` : ''}
         ` : `
@@ -883,6 +903,15 @@
     document.getElementById('poliq-fc-next')?.addEventListener('click', () => {
       pState.fcIndex = pState.fcIndex + 1;
       pState.fcFlipped = false;
+      ctx.rerender();
+    });
+    document.getElementById('poliq-fc-remember')?.addEventListener('click', (e) => {
+      const key = e.currentTarget.dataset.fcKey;
+      if (!key) return;
+      const idx = pState.rememberedCards.indexOf(key);
+      if (idx >= 0) pState.rememberedCards.splice(idx, 1);
+      else pState.rememberedCards.push(key);
+      saveRememberedCards();
       ctx.rerender();
     });
     document.getElementById('poliq-fc-shuffle')?.addEventListener('click', () => {
