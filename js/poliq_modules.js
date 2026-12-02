@@ -114,9 +114,13 @@
 
   function renderDailyQuoteBanner(ctx) {
     return `
-      <div class="quote-card" style="margin-top:6px;">
-        <div class="quote-badge"><i class="fa-solid fa-quote-left"></i> LỜI BÁC DẠY MỖI NGÀY</div>
-        <div class="quote-text">${ctx.esc(getDailyQuote())}</div>
+      <div style="background:var(--quote-bg, #FFF8ED);border:1.5px solid rgba(245, 166, 35, 0.55);border-radius:18px;padding:16px 20px;margin-top:6px;">
+        <div style="display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;background:var(--crimson, #9E1414);color:#FFFFFF;font-size:11.5px;font-weight:800;letter-spacing:0.3px;margin-bottom:10px;">
+          <i class="fa-solid fa-quote-left" style="color:var(--gold, #F5A623);"></i> LỜI BÁC DẠY MỖI NGÀY
+        </div>
+        <div style="font-style:italic;font-size:14.5px;line-height:1.6;font-weight:500;color:var(--quote-text, #2E1470);">
+          ${ctx.esc(getDailyQuote())}
+        </div>
       </div>
     `;
   }
@@ -228,16 +232,12 @@
           <div class="hero-banner-inner">
             <div style="flex:1;min-width:0;">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-                <span class="pill" style="background:var(--lavender);color:var(--indigo);">GIÁO TRÌNH</span>
-                <span class="pill" style="background:var(--primary);color:var(--on-primary);">Cấp ${level} • ${g.totalXp} XP</span>
-                <span class="pill" style="background:rgba(158,20,20,0.12);color:var(--title-red);">
-                  <span style="display:inline-flex;">${svgIcon('flame', 14)}</span>
-                  ${g.dailyStreak}d
-                </span>
+                <span class="pill" style="background:var(--lavender);color:var(--indigo);">WEBSITE</span>
               </div>
-              <h2 class="h-display" style="font-size:25px;color:var(--title-red);margin-bottom:4px;">POLIQ — Lý luận Chính trị Số</h2>
-              <div style="font-size:13.5px;font-weight:600;color:var(--indigo);margin-bottom:14px;">
-                ${ctx.esc(rankTitle)} • Chính xác ${stats.overallAccuracyPercent}%
+              <h2 class="h-display" style="font-size:25px;color:var(--title-red);margin-bottom:6px;">POLIQ: Lý luận chính trị - Quảng Ninh</h2>
+              <div style="font-size:13.5px;font-weight:600;color:var(--indigo);margin-bottom:14px;line-height:1.55;">
+                Thấm nhuần lý luận • Vững bước tương lai<br/>
+                Tri thức lý luận - Bản lĩnh Đất Mỏ
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
                 <button class="btn btn-primary" id="poliq-go-exam" style="border-radius:999px;padding:10px 18px;font-size:13.5px;">
@@ -248,14 +248,7 @@
                 </button>
               </div>
             </div>
-            ${renderMasteryRingSvg(
-              masteryRatio,
-              86,
-              9,
-              'var(--crimson)',
-              `<span class="mono" style="font-size:18px;font-weight:800;color:var(--indigo);">${stats.masteredCount}</span>
-               <span style="font-size:11px;color:var(--on-surface-muted);">/${stats.totalQuestions}</span>`
-            )}
+            <img src="assets/img/poliq_logo.png" alt="POLIQ Logo" style="width:165px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0;" />
           </div>
         </div>
 
@@ -795,7 +788,7 @@
           <button class="poliq-subtab ${pState.dhTab === 'gop-y' ? 'active' : ''}" data-poliq-dhtab="gop-y">Góc Góp ý</button>
         </div>
         ${bodyHtml}
-        ${pState.dhTab !== 'ren-luyen' && pState.dhTab !== 'on-thi' ? renderDailyQuoteBanner(ctx) : ''}
+        ${pState.dhTab !== 'on-thi' ? renderDailyQuoteBanner(ctx) : ''}
       </div>
     `;
   }

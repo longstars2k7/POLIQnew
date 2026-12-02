@@ -3494,10 +3494,11 @@
         <div class="card" style="display:flex;flex-direction:column;gap:12px;">
           <div>
             <div style="font-weight:700;font-size:15px;">
-              <span style="color:var(--title-red);font-weight:800;">POLIQ — Lý luận Chính trị Số</span>
+              <span style="color:var(--title-red);font-weight:800;">POLIQ: Lý luận chính trị - Quảng Ninh</span>
             </div>
-            <div style="font-size:12.5px;color:var(--on-surface-muted);margin-top:3px;">
-              Hệ sinh thái học tập &amp; ôn luyện Lý luận Chính trị Số cho bậc Đại học, Cao đẳng và Trung cấp, hoạt động hoàn toàn trên trình duyệt.
+            <div style="font-size:12.5px;color:var(--on-surface-muted);margin-top:3px;line-height:1.5;">
+              Thấm nhuần lý luận • Vững bước tương lai<br/>
+              Tri thức lý luận - Bản lĩnh Đất Mỏ
             </div>
           </div>
           <button class="btn btn-danger-outline" id="btn-reset-progress" style="width:100%;">
@@ -3512,7 +3513,7 @@
         <div class="card featured-info-card" style="display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <span class="pill" style="background:var(--primary);color:#FFFFFF;font-size:12px;font-weight:800;padding:5px 12px;">
-              Phiên bản website: 3.1.9.demo
+              Phiên bản website: 3.2.0.demo
             </span>
             <span style="font-size:12px;font-weight:700;color:var(--on-surface-muted);">
               Trường Đại học Hạ Long
