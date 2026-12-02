@@ -326,7 +326,7 @@
 
                 <div class="poliq-toc-block" style="border-left:4px solid #B91C1C;">
                   <div class="poliq-toc-title">
-                    <span>🏷️ Chương 1: Khái luận về triết học<br/>và triết học Mác - Lênin</span>
+                    <span>🏷️ Chương 1: Khái luận về triết học và triết học Mác - Lênin</span>
                     <span class="pill mono" style="background:#FEE2E2;color:#991B1B;white-space:nowrap;flex-shrink:0;">tr. 11</span>
                   </div>
                   <ul class="poliq-toc-sublist">
