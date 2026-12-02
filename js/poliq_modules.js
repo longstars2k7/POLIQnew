@@ -158,7 +158,16 @@
 
   function renderHomeHubHtml(ctx) {
     const { store, stats, renderMasteryRingSvg, svgIcon } = ctx;
-    const pct = Math.round(stats.masteryRatio * 100);
+    const masteryRatio = stats.totalQuestions > 0 ? stats.masteredCount / stats.totalQuestions : 0;
+    const pct = Math.round(masteryRatio * 100);
+    const level = Math.floor((store.xp || 0) / 250) + 1;
+    const rankTitle = stats.masteredCount >= 240
+      ? 'Bậc thầy Triết học'
+      : stats.masteredCount >= 120
+        ? 'Chiến binh Biện chứng'
+        : stats.masteredCount >= 40
+          ? 'Học giả Duy vật'
+          : 'Tân binh Ôn thi';
     return `
       <div class="page-container">
         ${renderGreetingBar(ctx)}
@@ -168,12 +177,12 @@
             <div style="flex:1;min-width:220px;">
               <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
                 <span class="pill-tag" style="background:var(--lavender);color:#1D1040;">GIÁO TRÌNH</span>
-                <span class="pill-tag" style="background:var(--primary);color:var(--on-primary);">Cấp ${stats.level} • <span class="mono">${store.xp} XP</span></span>
+                <span class="pill-tag" style="background:var(--primary);color:var(--on-primary);">Cấp ${level} • <span class="mono">${store.xp} XP</span></span>
                 <span class="pill-tag" style="background:var(--secondary-container);color:var(--on-secondary-container);">${svgIcon('flame', 13)} <span class="mono">${store.streakDays}d</span></span>
               </div>
               <h1 class="h-display" style="margin:0 0 6px;font-size:26px;color:var(--title-red);">POLIQ — Lý luận Chính trị Số</h1>
               <p style="margin:0 0 14px;font-size:13.5px;color:var(--on-surface-muted);">
-                ${ctx.esc(stats.rankTitle)} • Chính xác <span class="mono">${stats.accuracyPercent}%</span> • Tích hợp Đại học, Cao đẳng &amp; Trung cấp
+                ${ctx.esc(rankTitle)} • Chính xác <span class="mono">${stats.overallAccuracyPercent}%</span> • Tích hợp Đại học, Cao đẳng &amp; Trung cấp
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:10px;">
                 <button class="primary-btn" id="poliq-go-exam" style="padding:10px 18px;border-radius:999px;font-size:13.5px;">
@@ -185,7 +194,7 @@
               </div>
             </div>
             <div style="flex-shrink:0;">
-              ${renderMasteryRingSvg(stats.masteryRatio, 92, 9, 'var(--primary)', `<div style="font-family:var(--font-mono);font-weight:800;font-size:15px;">${stats.masteredCount}<span style="font-size:11px;color:var(--on-surface-muted);">/${stats.totalQuestions}</span></div><div style="font-size:10px;color:var(--on-surface-muted);">${pct}%</div>`)}
+              ${renderMasteryRingSvg(masteryRatio, 92, 9, 'var(--primary)', `<div style="font-family:var(--font-mono);font-weight:800;font-size:15px;">${stats.masteredCount}<span style="font-size:11px;color:var(--on-surface-muted);">/${stats.totalQuestions}</span></div><div style="font-size:10px;color:var(--on-surface-muted);">${pct}%</div>`)}
             </div>
           </div>
         </div>

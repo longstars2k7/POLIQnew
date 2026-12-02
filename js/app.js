@@ -3919,7 +3919,7 @@
       store,
       stats,
       saveStore,
-      esc,
+      esc: escapeHtml,
       svgIcon,
       renderAvatarHtml,
       renderMasteryRingSvg,
