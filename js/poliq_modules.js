@@ -204,12 +204,7 @@
             </div>
           </div>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
-          <button class="icon-btn ${soundOn ? 'active' : ''}" id="poliq-audio-toggle" title="${soundOn ? 'Tắt âm thanh' : 'Bật âm thanh'}">
-            ${svgIcon(soundOn ? 'volumeOn' : 'volumeOff', 22)}
-          </button>
-          <img src="assets/img/poliq_logo.png?v=3.2.4" alt="POLIQ Logo" style="height:38px;width:auto;object-fit:contain;flex-shrink:0;" />
-        </div>
+        <img src="assets/img/poliq_logo.png?v=3.2.4" alt="POLIQ Logo" style="height:38px;width:auto;object-fit:contain;flex-shrink:0;" />
       </div>
     `;
   }
