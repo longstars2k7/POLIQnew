@@ -305,10 +305,22 @@
 
         <div class="card">
           <div class="poliq-textbook-showcase">
-            <div class="poliq-book-frame">
-              <img src="assets/img/giao_trinh_triet_2026.jpg" alt="Giáo trình Triết học Mác - Lênin" class="poliq-book-cover" />
-              <div style="font-weight:700;font-size:12.5px;color:var(--primary);">BỘ GIÁO DỤC VÀ ĐÀO TẠO</div>
-              <div style="font-size:11.5px;color:var(--on-surface-muted);margin-top:2px;">NXB Chính trị quốc gia Sự thật (06/2026)</div>
+            <div class="poliq-book-left">
+              <div class="poliq-book-frame">
+                <img src="assets/img/giao_trinh_triet_2026.jpg" alt="Giáo trình Triết học Mác - Lênin" class="poliq-book-cover" />
+              </div>
+
+              <div>
+                <h3 class="h-title" style="margin:0 0 8px;font-size:15px;color:var(--primary);">Giá trị đối với sinh viên</h3>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <div class="poliq-value-card">
+                    🎯 Cung cấp căn cứ lý luận chuẩn xác để học tập và ôn luyện.
+                  </div>
+                  <div class="poliq-value-card">
+                    🧠 Rèn luyện phương pháp luận duy vật biện chứng để tư duy khoa học, nhìn nhận đa chiều và vận dụng giải quyết các vấn đề thực tiễn.
+                  </div>
+                </div>
+              </div>
             </div>
 
             <div>
@@ -317,7 +329,7 @@
                 <div class="poliq-toc-block">
                   <div class="poliq-toc-title">
                     <span>📖 Lời giới thiệu</span>
-                    <span class="pill mono" style="background:var(--surface);color:var(--on-surface-muted);">tr. 7</span>
+                    <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);">tr. 7</span>
                   </div>
                 </div>
 
@@ -363,18 +375,8 @@
                 <div class="poliq-toc-block">
                   <div class="poliq-toc-title">
                     <span>📚 Tài liệu tham khảo</span>
-                    <span class="pill mono" style="background:var(--surface);color:var(--on-surface-muted);">tr. 454</span>
+                    <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);">tr. 454</span>
                   </div>
-                </div>
-              </div>
-
-              <h3 class="h-title" style="margin:16px 0 8px;font-size:15.5px;color:var(--primary);">Giá trị đối với sinh viên</h3>
-              <div class="poliq-value-grid">
-                <div class="poliq-value-card">
-                  🎯 Cung cấp căn cứ lý luận chuẩn xác để học tập và ôn luyện.
-                </div>
-                <div class="poliq-value-card">
-                  🧠 Rèn luyện phương pháp luận duy vật biện chứng để tư duy khoa học, nhìn nhận đa chiều và vận dụng giải quyết các vấn đề thực tiễn.
                 </div>
               </div>
             </div>
@@ -944,6 +946,27 @@
       else ctx.bindExamStats();
     }
   }
+
+  // Global accordion helpers for extracted lesson HTML
+  function setAccordionState(el, open) {
+    if (!el) return;
+    el.classList.toggle('hidden', !open);
+    el.style.display = open ? '' : 'none';
+  }
+  window.toggleAccordion = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const isHidden = el.classList.contains('hidden') || el.style.display === 'none';
+    setAccordionState(el, isHidden);
+  };
+  window.toggleSection = window.toggleAccordion;
+  window.toggleSubSection = window.toggleAccordion;
+  window.toggleAllAccordions = (open) => {
+    document.querySelectorAll('.lesson-rich-content [id^="sub-"], .lesson-rich-content [id^="sec-"], .lesson-rich-content [id^="acc-"], .lesson-rich-content [id^="content-"]').forEach(el => {
+      setAccordionState(el, !!open);
+    });
+  };
+  window.toggleAllSections = window.toggleAllAccordions;
 
   window.POLIQ_MODULES = {
     pState,
