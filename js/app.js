@@ -1400,10 +1400,10 @@
     return `
       <div class="textbook-screen">
         ${textbookWavesSvg()}
-        <div class="splash-content">
-          <img src="assets/img/poliq_logo.png?v=3.2.3" alt="POLIQ Logo" style="width:185px;max-width:75vw;height:auto;object-fit:contain;margin-bottom:6px;" />
+        <div class="splash-content" style="max-width:680px;">
+          <img src="assets/img/poliq_logo.png?v=3.2.4" alt="POLIQ Logo" style="width:185px;max-width:75vw;height:auto;object-fit:contain;margin-bottom:6px;" />
           <div class="ribbon-tag">WEBSITE</div>
-          <h1 class="splash-title">POLIQ: Lý luận chính trị - Quảng Ninh</h1>
+          <h1 class="splash-title" style="white-space:nowrap;font-size:clamp(18px, 3.6vw, 28px);">POLIQ: Lý luận chính trị - Quảng Ninh</h1>
           <p style="margin:0;color:var(--on-surface-muted);font-size:15px;max-width:460px;line-height:1.55;">
             Thấm nhuần lý luận • Vững bước tương lai<br/>
             Tri thức lý luận - Bản lĩnh Đất Mỏ
@@ -3368,7 +3368,10 @@
     const s = store.settings;
     return `
       <div class="page-container">
-        <h2 class="h-title" style="font-size:24px;">Cài đặt ôn tập</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+          <h2 class="h-title" style="font-size:24px;margin:0;">Cài đặt ôn tập</h2>
+          <img src="assets/img/poliq_logo.png?v=3.2.4" alt="POLIQ Logo" style="height:40px;width:auto;object-fit:contain;flex-shrink:0;" />
+        </div>
 
         <!-- Profile Card -->
         <div class="card" style="display:flex;flex-direction:column;gap:12px;">
