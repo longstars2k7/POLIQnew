@@ -300,21 +300,85 @@
             <h2 class="h-title" style="font-size:19px;">Cấu trúc Giáo trình Triết học Mác - Lênin</h2>
             <p style="margin:2px 0 0;font-size:13px;color:var(--on-surface-muted);">In và nộp lưu chiểu tháng 6/2026 • NXB Chính trị quốc gia Sự thật</p>
           </div>
-          <span class="pill" style="background:var(--surface-variant);color:var(--on-surface-muted);">4 phần chuẩn</span>
+          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);">Giáo trình chuẩn</span>
         </div>
 
-        <div class="grid-2">
-          ${TEXTBOOK_OUTLINE.map(sec => `
-            <div class="card" style="border-left:4px solid ${sec.color};">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="pill" style="background:${sec.bg};color:${sec.color};">${sec.badge}</span>
-                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);font-weight:700;">${sec.page}</span>
-              </div>
-              <h4 style="margin:0 0 6px;font-size:15px;">${sec.title}</h4>
-              ${sec.desc ? `<p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">${sec.desc}</p>` : ''}
-              ${sec.items ? `<ul style="margin:0;padding-left:18px;font-size:13px;color:var(--on-surface-muted);display:grid;gap:4px;line-height:1.45;">${sec.items.map(i => `<li>${i}</li>`).join('')}</ul>` : ''}
+        <div class="card">
+          <div class="poliq-textbook-showcase">
+            <div class="poliq-book-frame">
+              <img src="assets/img/giao_trinh_triet_2026.jpg" alt="Giáo trình Triết học Mác - Lênin" class="poliq-book-cover" />
+              <div style="font-weight:700;font-size:12.5px;color:var(--primary);">BỘ GIÁO DỤC VÀ ĐÀO TẠO</div>
+              <div style="font-size:11.5px;color:var(--on-surface-muted);margin-top:2px;">NXB Chính trị quốc gia Sự thật (06/2026)</div>
             </div>
-          `).join('')}
+
+            <div>
+              <h3 class="h-title" style="margin:0 0 10px;font-size:16.5px;color:var(--title-red);">Cấu trúc nội dung chính</h3>
+              <div class="poliq-toc-list">
+                <div class="poliq-toc-block">
+                  <div class="poliq-toc-title">
+                    <span>📖 Lời giới thiệu</span>
+                    <span class="pill mono" style="background:var(--surface);color:var(--on-surface-muted);">tr. 7</span>
+                  </div>
+                </div>
+
+                <div class="poliq-toc-block" style="border-left:4px solid #B91C1C;">
+                  <div class="poliq-toc-title">
+                    <span>🏷️ Chương 1: Khái luận về triết học và triết học Mác - Lênin</span>
+                    <span class="pill mono" style="background:#FEE2E2;color:#991B1B;">tr. 11</span>
+                  </div>
+                  <ul class="poliq-toc-sublist">
+                    <li>🔹 I. Triết học và vấn đề cơ bản của triết học <span class="mono">(tr. 12)</span></li>
+                    <li>🔹 II. Triết học Mác - Lênin và vai trò của triết học Mác - Lênin trong đời sống xã hội <span class="mono">(tr. 44)</span></li>
+                    <li>🔹 Câu hỏi ôn tập <span class="mono">(tr. 105)</span></li>
+                  </ul>
+                </div>
+
+                <div class="poliq-toc-block" style="border-left:4px solid #1D4ED8;">
+                  <div class="poliq-toc-title">
+                    <span>⚙️ Chương 2: Chủ nghĩa duy vật biện chứng</span>
+                    <span class="pill mono" style="background:#DBEAFE;color:#1E40AF;">tr. 106</span>
+                  </div>
+                  <ul class="poliq-toc-sublist">
+                    <li>🔹 I. Vật chất và ý thức <span class="mono">(tr. 107)</span></li>
+                    <li>🔹 II. Phép biện chứng duy vật <span class="mono">(tr. 164)</span></li>
+                    <li>🔹 III. Lý luận nhận thức <span class="mono">(tr. 231)</span></li>
+                  </ul>
+                </div>
+
+                <div class="poliq-toc-block" style="border-left:4px solid #059669;">
+                  <div class="poliq-toc-title">
+                    <span>🏛️ Chương 3: Chủ nghĩa duy vật lịch sử</span>
+                    <span class="pill mono" style="background:#D1FAE5;color:#065F46;">tr. 257</span>
+                  </div>
+                  <ul class="poliq-toc-sublist">
+                    <li>🔹 I. Học thuyết hình thái kinh tế - xã hội <span class="mono">(tr. 260)</span></li>
+                    <li>🔹 II. Giai cấp và dân tộc <span class="mono">(tr. 299)</span></li>
+                    <li>🔹 III. Nhà nước và cách mạng xã hội <span class="mono">(tr. 350)</span></li>
+                    <li>🔹 IV. Ý thức xã hội <span class="mono">(tr. 385)</span></li>
+                    <li>🔹 V. Triết học về con người <span class="mono">(tr. 410)</span></li>
+                    <li>🔹 Câu hỏi ôn tập <span class="mono">(tr. 453)</span></li>
+                  </ul>
+                </div>
+
+                <div class="poliq-toc-block">
+                  <div class="poliq-toc-title">
+                    <span>📚 Tài liệu tham khảo</span>
+                    <span class="pill mono" style="background:var(--surface);color:var(--on-surface-muted);">tr. 454</span>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="h-title" style="margin:16px 0 8px;font-size:15.5px;color:var(--primary);">Giá trị đối với sinh viên</h3>
+              <div class="poliq-value-grid">
+                <div class="poliq-value-card">
+                  🎯 Cung cấp căn cứ lý luận chuẩn xác để học tập và ôn luyện.
+                </div>
+                <div class="poliq-value-card">
+                  🧠 Rèn luyện phương pháp luận duy vật biện chứng để tư duy khoa học, nhìn nhận đa chiều và vận dụng giải quyết các vấn đề thực tiễn.
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     `;
@@ -337,17 +401,17 @@
     const activeIdx = activeId ? lessons.findIndex(l => l.id === activeId) : -1;
     if (activeIdx === -1) {
       return `
-        <div class="section-header-row">
+        <div class="poliq-section-hero">
           <div>
-            <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">${badgeText}</span>
-            <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">${title}</h2>
-            <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">${subtitle} Nhấn vào từng mục bên dưới để xem nội dung chi tiết.</p>
+            <span class="pill" style="background:var(--primary);color:var(--on-primary);margin-bottom:8px;">${badgeText}</span>
+            <h2 class="h-title" style="margin:2px 0 4px;font-size:21px;color:var(--primary);">${title}</h2>
+            <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">${subtitle} Nhấn vào từng mục bên dưới để mở nội dung.</p>
           </div>
-          <span class="pill mono" style="background:var(--primary-container);color:var(--on-primary-container);">${lessons.length} bài học</span>
+          <span class="pill mono" style="background:var(--surface);color:var(--primary);border:1px solid var(--outline);">${lessons.length} bài học</span>
         </div>
 
         <div class="card" style="padding:12px;">
-          <input type="search" id="poliq-lesson-search" class="input-box" value="${ctx.esc(pState.lessonSearch)}" placeholder="Tìm nhanh Chương, Phần hoặc Bài học..." />
+          <input type="search" id="poliq-lesson-search" class="input-box" value="${ctx.esc(pState.lessonSearch)}" placeholder="🔍 Tìm nhanh Chương, Phần hoặc Bài học..." />
         </div>
 
         ${groups.map(g => {
@@ -357,7 +421,7 @@
             <div class="poliq-lesson-group">
               <div class="poliq-lesson-group-head">
                 <h3 class="h-title" style="margin:0;font-size:15.5px;color:var(--primary);">${g.name}</h3>
-                <span class="mono" style="font-size:12px;color:var(--on-surface-muted);">${items.length} mục</span>
+                <span class="pill mono" style="background:var(--primary-container);color:var(--on-primary-container);">${items.length} mục</span>
               </div>
               <div class="poliq-lesson-grid">
                 ${items.map(item => `
@@ -367,7 +431,7 @@
                       <span style="display:block;font-weight:700;font-size:14.5px;color:var(--on-surface);margin-bottom:2px;">${item.title}</span>
                       <span style="display:block;font-size:12.5px;color:var(--on-surface-muted);line-height:1.4;">${item.subtitle}</span>
                     </span>
-                    <span style="color:var(--primary);font-weight:700;font-size:16px;flex-shrink:0;">→</span>
+                    <span class="poliq-lesson-open-pill">Mở bài →</span>
                   </button>
                 `).join('')}
               </div>
@@ -424,11 +488,11 @@
         </div>
 
         ${content ? `
-          <div style="padding:12px 20px;border-bottom:1px solid var(--outline);background:var(--surface);">
+          <div style="padding:14px 20px;border-bottom:1px solid var(--outline);background:var(--surface-variant);">
             <div class="poliq-subtabs">
-              <button class="poliq-subtab ${pState.lessonTab === 'summary' ? 'active' : ''}" data-poliq-ltab="summary">Tóm tắt kiến thức</button>
-              <button class="poliq-subtab ${pState.lessonTab === 'flashcards' ? 'active' : ''}" data-poliq-ltab="flashcards">Flashcards (${content.flashcards.length})</button>
-              <button class="poliq-subtab ${pState.lessonTab === 'practical' ? 'active' : ''}" data-poliq-ltab="practical">Liên hệ thực tiễn</button>
+              <button class="poliq-subtab ${pState.lessonTab === 'summary' ? 'active' : ''}" data-poliq-ltab="summary">📖 Tóm tắt kiến thức</button>
+              <button class="poliq-subtab ${pState.lessonTab === 'flashcards' ? 'active' : ''}" data-poliq-ltab="flashcards">🃏 Flashcards (${content.flashcards.length})</button>
+              <button class="poliq-subtab ${pState.lessonTab === 'practical' ? 'active' : ''}" data-poliq-ltab="practical">💡 Liên hệ thực tiễn</button>
             </div>
           </div>
 
@@ -494,12 +558,13 @@
     const exams = cache.practice[activeChap.id] || [];
 
     return `
-      <div class="section-header-row">
+      <div class="poliq-section-hero">
         <div>
-          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
-          <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Góc rèn luyện Triết học</h2>
+          <span class="pill" style="background:var(--primary);color:var(--on-primary);margin-bottom:8px;">Đại học • Triết học Mác - Lênin</span>
+          <h2 class="h-title" style="margin:2px 0 4px;font-size:21px;color:var(--primary);">Góc rèn luyện Triết học</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Luyện tập 450 câu hỏi trắc nghiệm chuyên sâu theo từng chương trên Quiz Arena.</p>
         </div>
+        <span class="pill mono" style="background:var(--surface);color:var(--primary);border:1px solid var(--outline);">450 câu • 3 chương</span>
       </div>
 
       <div class="poliq-subtabs">
@@ -535,13 +600,13 @@
       `${c.name} ${c.classSection} ${c.classCode} ${c.schedule}`.toLowerCase().includes(pState.attQuery.toLowerCase())
     );
     return `
-      <div class="section-header-row">
+      <div class="poliq-section-hero">
         <div>
-          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
-          <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Góc điểm danh</h2>
+          <span class="pill" style="background:var(--primary);color:var(--on-primary);margin-bottom:8px;">Đại học • Triết học Mác - Lênin</span>
+          <h2 class="h-title" style="margin:2px 0 4px;font-size:21px;color:var(--primary);">Góc điểm danh</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Tra cứu lịch học và bảng chuyên cần các lớp học phần (2026 - 2027).</p>
         </div>
-        <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface);">${cache.attendance.length} lớp</span>
+        <span class="pill mono" style="background:var(--surface);color:var(--primary);border:1px solid var(--outline);">${cache.attendance.length} lớp học phần</span>
       </div>
 
       <div class="card" style="padding:12px;">
@@ -570,13 +635,13 @@
 
   function renderFeedbackHtml() {
     return `
-      <div class="section-header-row">
+      <div class="poliq-section-hero">
         <div>
-          <span class="pill" style="background:var(--primary-container);color:var(--on-primary-container);margin-bottom:6px;">Đại học • Triết học Mác - Lênin</span>
-          <h2 class="h-title" style="margin:4px 0 2px;font-size:20px;">Góc Góp ý</h2>
+          <span class="pill" style="background:var(--primary);color:var(--on-primary);margin-bottom:8px;">Đại học • Triết học Mác - Lênin</span>
+          <h2 class="h-title" style="margin:2px 0 4px;font-size:21px;color:var(--primary);">Góc Góp ý</h2>
           <p style="margin:0;font-size:13px;color:var(--on-surface-muted);">Đóng góp ý kiến về bài giảng, câu hỏi và trải nghiệm sử dụng POLIQ.</p>
         </div>
-        <a class="btn btn-outline" href="${FEEDBACK_FORM_URL}" target="_blank" rel="noopener" style="text-decoration:none;">Biểu mẫu trực tuyến ↗</a>
+        <a class="btn btn-outline" href="${FEEDBACK_FORM_URL}" target="_blank" rel="noopener" style="background:var(--surface);text-decoration:none;">Biểu mẫu trực tuyến ↗</a>
       </div>
 
       <div class="card">

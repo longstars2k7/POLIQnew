@@ -1970,3 +1970,111 @@ body[data-theme="dark"] .theme-trung-cap {
   background: var(--surface-variant);
   color: var(--on-surface-muted);
 }
+
+
+/* =========================================================
+   TEXTBOOK SHOWCASE & ENHANCED POLIQ SECTIONS
+   ========================================================= */
+.poliq-textbook-showcase {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .poliq-textbook-showcase { grid-template-columns: 1fr; }
+}
+.poliq-book-frame {
+  background: var(--surface-variant);
+  border: 1.5px solid var(--outline);
+  border-radius: 18px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.poliq-book-cover {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 10px 26px rgba(29, 16, 64, 0.18);
+  display: block;
+  margin: 0 auto 10px;
+}
+.poliq-toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.poliq-toc-block {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface-variant);
+  border: 1px solid rgba(185, 166, 219, 0.35);
+}
+.poliq-toc-title {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--on-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.poliq-toc-sublist {
+  margin: 8px 0 0;
+  padding-left: 6px;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--on-surface-muted);
+}
+.poliq-value-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+@media (max-width: 640px) {
+  .poliq-value-grid { grid-template-columns: 1fr; }
+}
+.poliq-value-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--quote-bg);
+  border: 1px solid rgba(245, 166, 35, 0.4);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--on-surface);
+}
+
+.poliq-section-hero {
+  border-radius: 20px;
+  padding: 18px 20px;
+  background: linear-gradient(135deg, var(--primary-container) 0%, var(--surface) 75%);
+  border: 1.5px solid var(--outline);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.poliq-lesson-card {
+  border-left: 4px solid var(--primary);
+}
+.poliq-lesson-open-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.poliq-lesson-card:hover .poliq-lesson-open-pill {
+  background: var(--primary);
+  color: var(--on-primary);
+}
