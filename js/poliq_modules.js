@@ -248,7 +248,7 @@
                 </button>
               </div>
             </div>
-            <img src="assets/img/poliq_logo.png" alt="POLIQ Logo" style="width:165px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0;" />
+            <img src="assets/img/poliq_logo.png?v=3.2.1" alt="POLIQ Logo" style="width:165px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0;" />
           </div>
         </div>
 
@@ -544,7 +544,9 @@
                 <div class="poliq-subtabs">
                   <button class="poliq-subtab ${pState.fcCategory === 'all' ? 'active' : ''}" data-poliq-fcat="all"><i class="fa-solid fa-layer-group"></i> Tất cả (${content.flashcards.length})</button>
                   ${categories.map((c, idx) => {
-                    const palette = ['#2563EB', '#059669', '#D97706', '#7C3AED', '#DC2626'];
+                    const palette = ctx.route === 'cao-dang'
+                      ? ['#1D4ED8', '#2563EB', '#D97706', '#7C3AED', '#DC2626']
+                      : ['#2563EB', '#059669', '#D97706', '#7C3AED', '#DC2626'];
                     const col = palette[idx % palette.length];
                     const isAct = String(pState.fcCategory) === String(c.id);
                     return `<button class="poliq-subtab ${isAct ? 'active' : ''}" data-poliq-fcat="${ctx.esc(String(c.id))}" style="${isAct ? `background:${col};border-color:${col};color:#fff;` : `border-color:${col}44;color:${col};`}"><i class="fa-solid fa-tag"></i> ${ctx.esc(c.name)}</button>`;
@@ -565,7 +567,7 @@
                   </div>
                 </div>
                 <div style="height:7px;background:var(--surface-variant);border-radius:999px;overflow:hidden;">
-                  <div style="height:100%;width:${Math.round(((safeIdx + 1) * 100) / cards.length)}%;background:linear-gradient(90deg,#2563EB,#059669,#D97706);transition:width 0.25s ease;"></div>
+                  <div style="height:100%;width:${Math.round(((safeIdx + 1) * 100) / cards.length)}%;background:${ctx.route === 'cao-dang' ? 'linear-gradient(90deg,#1E40AF,#2563EB,#60A5FA)' : 'linear-gradient(90deg,#2563EB,#059669,#D97706)'};transition:width 0.25s ease;"></div>
                 </div>
 
                 <div class="essay-flashcard ${pState.fcFlipped ? 'flipped' : ''}" id="poliq-fc-card" style="border-top:4px solid ${pState.fcFlipped ? '#D97706' : '#2563EB'};">
@@ -596,7 +598,7 @@
                     <i class="fa-solid ${isRemembered ? 'fa-rotate-left' : 'fa-check'}"></i> ${isRemembered ? 'Đánh dấu chưa nhớ' : 'Đã thuộc thẻ này'}
                   </button>
                   <button class="btn" id="poliq-fc-flip" style="background:#2563EB;color:#fff;"><i class="fa-solid fa-rotate"></i> ${pState.fcFlipped ? 'Đóng về thuật ngữ' : 'Lật thẻ'}</button>
-                  <button class="btn" id="poliq-fc-shuffle" style="background:#059669;color:#fff;"><i class="fa-solid fa-shuffle"></i> Xáo trộn thẻ</button>
+                  <button class="btn" id="poliq-fc-shuffle" style="background:${ctx.route === 'cao-dang' ? '#1D4ED8' : '#059669'};color:#fff;"><i class="fa-solid fa-shuffle"></i> Xáo trộn thẻ</button>
                 </div>
               `; })() : '<p style="text-align:center;color:var(--on-surface-muted);">Chưa có thẻ ghi nhớ.</p>'}
             </div>

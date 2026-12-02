@@ -3492,14 +3492,17 @@
 
         <!-- Data & Reset -->
         <div class="card" style="display:flex;flex-direction:column;gap:12px;">
-          <div>
-            <div style="font-weight:700;font-size:15px;">
-              <span style="color:var(--title-red);font-weight:800;">POLIQ: Lý luận chính trị - Quảng Ninh</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div style="flex:1;min-width:200px;">
+              <div style="font-weight:700;font-size:15px;">
+                <span style="color:var(--title-red);font-weight:800;">POLIQ: Lý luận chính trị - Quảng Ninh</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--on-surface-muted);margin-top:3px;line-height:1.5;">
+                Thấm nhuần lý luận • Vững bước tương lai<br/>
+                Tri thức lý luận - Bản lĩnh Đất Mỏ
+              </div>
             </div>
-            <div style="font-size:12.5px;color:var(--on-surface-muted);margin-top:3px;line-height:1.5;">
-              Thấm nhuần lý luận • Vững bước tương lai<br/>
-              Tri thức lý luận - Bản lĩnh Đất Mỏ
-            </div>
+            <img src="assets/img/poliq_logo.png?v=3.2.1" alt="POLIQ Logo" style="width:110px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0;" />
           </div>
           <button class="btn btn-danger-outline" id="btn-reset-progress" style="width:100%;">
             Đặt lại toàn bộ tiến độ ôn tập

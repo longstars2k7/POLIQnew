@@ -2055,3 +2055,53 @@ body[data-theme="dark"] .poliq-value-card {
 @media (max-width: 640px) {
   .poliq-value-grid { grid-template-columns: 1fr; }
 }
+
+
+/* =========================================================
+   CAO ĐẲNG: CONVERT GREEN/EMERALD/TEAL TO BLUE
+   ========================================================= */
+.theme-cao-dang .lesson-rich-content [class*="bg-emerald-9"],
+.theme-cao-dang .lesson-rich-content [class*="bg-emerald-8"],
+.theme-cao-dang .lesson-rich-content [class*="bg-emerald-7"],
+.theme-cao-dang .lesson-rich-content [class*="bg-emerald-6"],
+.theme-cao-dang .lesson-rich-content [class*="bg-green-9"],
+.theme-cao-dang .lesson-rich-content [class*="bg-green-8"],
+.theme-cao-dang .lesson-rich-content [class*="bg-green-7"],
+.theme-cao-dang .lesson-rich-content [class*="bg-green-6"],
+.theme-cao-dang .lesson-rich-content [class*="bg-teal-9"],
+.theme-cao-dang .lesson-rich-content [class*="bg-teal-8"],
+.theme-cao-dang .lesson-rich-content [class*="bg-teal-7"],
+.theme-cao-dang .lesson-rich-content [class*="bg-teal-6"],
+.theme-cao-dang .lesson-rich-content [class*="from-emerald-"],
+.theme-cao-dang .lesson-rich-content [class*="from-green-"],
+.theme-cao-dang .lesson-rich-content [class*="from-teal-"] {
+  background: linear-gradient(135deg, #1E3A8A, #2563EB) !important;
+  color: #FFFFFF !important;
+}
+.theme-cao-dang .lesson-rich-content [class*="bg-emerald-50"],
+.theme-cao-dang .lesson-rich-content [class*="bg-emerald-100"],
+.theme-cao-dang .lesson-rich-content [class*="bg-green-50"],
+.theme-cao-dang .lesson-rich-content [class*="bg-green-100"],
+.theme-cao-dang .lesson-rich-content [class*="bg-teal-50"],
+.theme-cao-dang .lesson-rich-content [class*="bg-teal-100"] {
+  background-color: #EFF6FF !important;
+  background-image: none !important;
+}
+.theme-cao-dang .lesson-rich-content [class*="text-emerald-"],
+.theme-cao-dang .lesson-rich-content [class*="text-green-"],
+.theme-cao-dang .lesson-rich-content [class*="text-teal-"] {
+  color: #1D4ED8 !important;
+}
+.theme-cao-dang .lesson-rich-content [class*="bg-emerald-9"] [class*="text-"],
+.theme-cao-dang .lesson-rich-content [class*="bg-emerald-8"] [class*="text-"],
+.theme-cao-dang .lesson-rich-content [class*="bg-teal-9"] [class*="text-"],
+.theme-cao-dang .lesson-rich-content [class*="bg-teal-8"] [class*="text-"],
+.theme-cao-dang .lesson-rich-content [class*="from-emerald-"] [class*="text-"],
+.theme-cao-dang .lesson-rich-content [class*="from-teal-"] [class*="text-"] {
+  color: #FFFFFF !important;
+}
+.theme-cao-dang .lesson-rich-content [class*="border-emerald-"],
+.theme-cao-dang .lesson-rich-content [class*="border-green-"],
+.theme-cao-dang .lesson-rich-content [class*="border-teal-"] {
+  border-color: #2563EB !important;
+}
