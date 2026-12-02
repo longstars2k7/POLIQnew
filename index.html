@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POLIQ — Lý luận Chính trị Số | Đại học, Cao đẳng &amp; Trung cấp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Splash Screen (Textbook Cover) -->
+  <section id="splash-screen" class="textbook-screen">
+    <svg class="wave-top" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="rgba(46, 20, 112, 0.08)" d="M0,96L80,106.7C160,117,320,139,480,128C640,117,800,75,960,64C1120,53,1280,75,1360,85.3L1440,96L1440,0L0,0Z"></path>
+      <path fill="rgba(185, 166, 219, 0.25)" d="M0,64L120,74.7C240,85,480,107,720,96C960,85,1200,43,1320,21.3L1440,0L0,0Z"></path>
+    </svg>
+
+    <div class="splash-inner">
+      <div class="splash-ministry">BỘ GIÁO DỤC VÀ ĐÀO TẠO</div>
+      <div class="splash-emblem">
+        <i class="fa-solid fa-landmark"></i>
+      </div>
+      <div class="ribbon-tag">POLIQ • GIÁO TRÌNH SỐ</div>
+      <h1 class="splash-title">Lý luận Chính trị Số</h1>
+      <p class="splash-sub">Đại học • Cao đẳng • Trung cấp — Học tập &amp; Ôn thi cuối kì</p>
+      <div class="splash-loader">
+        <div class="splash-loader-bar" id="splash-bar"></div>
+      </div>
+      <div class="splash-status" id="splash-status">Đang mở website...</div>
+    </div>
+
+    <svg class="wave-bottom" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="rgba(46, 20, 112, 0.1)" d="M0,128L80,117.3C160,107,320,85,480,96C640,107,800,149,960,160C1120,171,1280,149,1360,138.7L1440,128L1440,220L0,220Z"></path>
+    </svg>
+  </section>
+
+  <!-- Onboarding Screen (First Visit) -->
+  <section id="onboarding-screen" class="textbook-screen hidden">
+    <svg class="wave-top" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="rgba(46, 20, 112, 0.08)" d="M0,96L80,106.7C160,117,320,139,480,128C640,117,800,75,960,64C1120,53,1280,75,1360,85.3L1440,96L1440,0L0,0Z"></path>
+    </svg>
+
+    <div class="onboarding-wrap">
+      <div class="onboarding-head">
+        <span class="ribbon-tag">GIÁO TRÌNH CHUẨN • THÔNG TIN</span>
+        <h1 class="splash-title" style="font-size:clamp(1.6rem,3vw,2.15rem);margin-top:10px;">Chào mừng đến với POLIQ</h1>
+        <p class="splash-sub" style="margin-bottom:0;">Thiết lập hồ sơ học tập cục bộ để cá nhân hóa trải nghiệm của bạn</p>
+      </div>
+
+      <div class="onboarding-card">
+        <div class="onboard-avatar-wrap">
+          <div class="onboard-avatar" id="onboard-avatar-preview">SV</div>
+          <span class="onboard-avatar-badge"><i class="fa-solid fa-user-graduate"></i></span>
+        </div>
+
+        <form id="onboarding-form">
+          <div class="form-group">
+            <label class="form-label">Họ và tên <span style="color:var(--crimson);">*</span></label>
+            <input type="text" class="form-control" id="ob-name" required placeholder="Nhập họ và tên của bạn..." />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Khoa / Bộ môn <span style="color:var(--crimson);">*</span></label>
+            <select class="form-control" id="ob-faculty" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lớp</label>
+            <input type="text" class="form-control" id="ob-class" placeholder="Ví dụ: DH11TT03A..." />
+          </div>
+
+          <button type="submit" class="btn-crimson-cta">
+            Lưu thông tin &amp; Truy cập website <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="privacy-box">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Dữ liệu chỉ lưu cục bộ trên trình duyệt của bạn (<code>localStorage</code>) để tự động ghi nhớ cho các lần truy cập sau, hoàn toàn bảo mật và không cần đăng nhập.</span>
+        </div>
+      </div>
+    </div>
+
+    <svg class="wave-bottom" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="rgba(46, 20, 112, 0.1)" d="M0,128L80,117.3C160,107,320,85,480,96C640,107,800,149,960,160C1120,171,1280,149,1360,138.7L1440,128L1440,220L0,220Z"></path>
+    </svg>
+  </section>
+
+  <!-- Main App Shell (Left Rail + Viewport + Mobile Bottom Nav) -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="nav-rail" aria-label="Điều hướng chính">
+      <div class="nav-rail-brand" id="rail-brand" title="POLIQ • Lý luận Chính trị Số">
+        <div class="rail-logo"><i class="fa-solid fa-landmark"></i></div>
+        <span class="rail-brand-text">POLIQ</span>
+      </div>
+
+      <div class="nav-rail-items">
+        <button class="nav-rail-item active" data-route="home">
+          <span class="nav-pill-icon"><i class="fa-solid fa-house"></i></span>
+          <span class="nav-rail-label">Trang chủ</span>
+        </button>
+        <button class="nav-rail-item" data-route="dai-hoc">
+          <span class="nav-pill-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+          <span class="nav-rail-label">Đại học</span>
+        </button>
+        <button class="nav-rail-item" data-route="cao-dang">
+          <span class="nav-pill-icon"><i class="fa-solid fa-book-open-reader"></i></span>
+          <span class="nav-rail-label">Cao đẳng</span>
+        </button>
+        <button class="nav-rail-item" data-route="trung-cap">
+          <span class="nav-pill-icon"><i class="fa-solid fa-school"></i></span>
+          <span class="nav-rail-label">Trung cấp</span>
+        </button>
+        <button class="nav-rail-item" data-route="cai-dat">
+          <span class="nav-pill-icon"><i class="fa-solid fa-gear"></i></span>
+          <span class="nav-rail-label">Cài đặt</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-viewport">
+      <div id="app-main" class="page-container"></div>
+    </main>
+
+    <nav class="nav-bottom" aria-label="Điều hướng di động">
+      <button class="nav-bottom-item active" data-route="home">
+        <span class="nav-pill-icon"><i class="fa-solid fa-house"></i></span>
+        <span>Trang chủ</span>
+      </button>
+      <button class="nav-bottom-item" data-route="dai-hoc">
+        <span class="nav-pill-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <span>Đại học</span>
+      </button>
+      <button class="nav-bottom-item" data-route="cao-dang">
+        <span class="nav-pill-icon"><i class="fa-solid fa-book-open-reader"></i></span>
+        <span>Cao đẳng</span>
+      </button>
+      <button class="nav-bottom-item" data-route="trung-cap">
+        <span class="nav-pill-icon"><i class="fa-solid fa-school"></i></span>
+        <span>Trung cấp</span>
+      </button>
+      <button class="nav-bottom-item" data-route="cai-dat">
+        <span class="nav-pill-icon"><i class="fa-solid fa-gear"></i></span>
+        <span>Cài đặt</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="modal-backdrop hidden"></div>
+
+  <!-- Confetti / Fireworks Canvas -->
+  <canvas id="fx-canvas" class="fx-canvas"></canvas>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

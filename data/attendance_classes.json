@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "1. Chuyên cần Triết. DH11TQ11A_DH11TQ11B_DH11TQ11C. 26-27",
+    "classSection": "DH11TQ11A_DH11TQ11B_DH11TQ11C",
+    "classCode": "11_CB60100138",
+    "schedule": "Thứ 2 (Tiết 2-5, B903)",
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1KubCLMOadTYPxt6rCQ-cQ_VvRvRNA6vW/edit?gid=599495982#gid=599495982",
+    "embedUrl": "https://docs.google.com/spreadsheets/d/1KubCLMOadTYPxt6rCQ-cQ_VvRvRNA6vW/htmlembed?gid=599495982&widget=true",
+    "password": "TQ11ABC@2627"
+  },
+  {
+    "id": 2,
+    "name": "2. Chuyên cần Triết. DH11TQ11D_DH11TQ11E. 26-27",
+    "classSection": "DH11TQ11D_DH11TQ11E",
+    "classCode": "11_CB60100139",
+    "schedule": "Thứ 2 (Tiết 6-9, B603)",
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1BjH5ZTLpNzdvKHnRnBM7kc_L_zkQxEWK/edit?gid=1382337115#gid=1382337115",
+    "embedUrl": "https://docs.google.com/spreadsheets/d/1BjH5ZTLpNzdvKHnRnBM7kc_L_zkQxEWK/edit?gid=1382337115#gid=1382337115",
+    "password": "TQ11DE@2627"
+  },
+  {
+    "id": 3,
+    "name": "3. Chuyên cần Triết. DH11TT03A_DH11TT03B_DH11TT03C. 26-27",
+    "classSection": "DH11TT03A_DH11TT03B_DH11TT03C",
+    "classCode": "11_CB60100142",
+    "schedule": "Thứ 5 (Tiết 2-5, B703)",
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1_XOZnfuafeaVuq3-4hv3W7roxYnSCV_e/edit?gid=1935763673#gid=1935763673",
+    "embedUrl": "https://docs.google.com/spreadsheets/d/1_XOZnfuafeaVuq3-4hv3W7roxYnSCV_e/htmlembed?gid=1935763673&widget=true",
+    "password": "TT03ABC@2627"
+  },
+  {
+    "id": 4,
+    "name": "4. Chuyên cần Triết. DH11TT03D_DH11TT03E_DH11TT03F. 26-27",
+    "classSection": "DH11TT03D_DH11TT03E_DH11TT03F",
+    "classCode": "11_CB60100143",
+    "schedule": "Thứ 5 (Tiết 6-9, B803)",
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1YLFM7MnnBOV9Te9483oeLcvm0dWfq3b7/edit?gid=1965628414#gid=1965628414",
+    "embedUrl": "https://docs.google.com/spreadsheets/d/1YLFM7MnnBOV9Te9483oeLcvm0dWfq3b7/htmlembed?gid=1965628414&widget=true",
+    "password": "TT03DEF@2627"
+  },
+  {
+    "id": 5,
+    "name": "5. Chuyên cần Triết. DH11AN11C_DH11AN11D. 26-27",
+    "classSection": "DH11AN11C_DH11AN11D",
+    "classCode": "11_CB60100123",
+    "schedule": "Thứ 6 (Tiết 2-5, B501)",
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/10OesMwMlnO8DudrsSURaPzGAHIqCqJQb/edit?gid=1487468848#gid=1487468848",
+    "embedUrl": "https://docs.google.com/spreadsheets/d/10OesMwMlnO8DudrsSURaPzGAHIqCqJQb/htmlembed?gid=1487468848&widget=true",
+    "password": "AN11CD@2627"
+  },
+  {
+    "id": 6,
+    "name": "6. Chuyên cần Triết. DH11KD04A_DH11KD04B. 26-27",
+    "classSection": "DH11KD04A_DH11KD04B",
+    "classCode": "11_CB60100128",
+    "schedule": "Thứ 6 (Tiết 6-9, B803)",
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/19kUJ2z8IJr4IVFx50f0CROdiFQqETu5A/edit?gid=1161802315#gid=1161802315",
+    "embedUrl": "https://docs.google.com/spreadsheets/d/19kUJ2z8IJr4IVFx50f0CROdiFQqETu5A/htmlembed?gid=1161802315&widget=true",
+    "password": "KD04AB@2627"
+  }
+]

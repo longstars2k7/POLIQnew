@@ -1,0 +1,88 @@
+{
+  "chapters": [
+    {
+      "id": 1,
+      "shortTitle": "Chương I",
+      "fullTitle": "Ôn luyện Chương I",
+      "subtitle": "Khái luận về Triết học & Triết học Mác - Lênin"
+    },
+    {
+      "id": 2,
+      "shortTitle": "Chương II",
+      "fullTitle": "Ôn luyện Chương II",
+      "subtitle": "Chủ nghĩa duy vật biện chứng"
+    },
+    {
+      "id": 3,
+      "shortTitle": "Chương III",
+      "fullTitle": "Ôn luyện Chương III",
+      "subtitle": "Chủ nghĩa duy vật lịch sử"
+    }
+  ],
+  "units": [
+    {
+      "id": 1,
+      "chapterId": 1,
+      "title": "Chương I: Triết học và vấn đề cơ bản của triết học",
+      "shortSubtitle": "Khái niệm, nguồn gốc, bản thể luận, nhận thức luận & các trường phái",
+      "rule": "Mặc định cho các câu topic == 1 không thuộc Unit 2 hoặc Unit 3",
+      "questionIds": [5, 12, 20, 31, 42, 46, 54, 69, 74, 82, 87, 94, 125, 131, 135, 151, 184, 194, 233, 248, 281, 285, 289]
+    },
+    {
+      "id": 2,
+      "chapterId": 1,
+      "title": "Chương I: Sự ra đời và phát triển của triết học Mác",
+      "shortSubtitle": "Điều kiện lịch sử, nguồn gốc lý luận, tiền đề KHTN & bước ngoặt",
+      "questionIds": [35, 58, 73, 108, 109, 255]
+    },
+    {
+      "id": 3,
+      "chapterId": 1,
+      "title": "Chương I: Giai đoạn V.I.Lênin, Đối tượng, Chức năng & Vai trò",
+      "shortSubtitle": "Đối tượng nghiên cứu, thế giới quan duy vật & phương pháp luận",
+      "questionIds": [61, 127, 226]
+    },
+    {
+      "id": 4,
+      "chapterId": 2,
+      "title": "Chương II: Vật chất và Ý thức (Phần I)",
+      "shortSubtitle": "Định nghĩa vật chất của Lênin, vận động, nguồn gốc & bản chất ý thức",
+      "questionIds": [1, 24, 28, 39, 50, 70, 89, 97, 104, 106, 117, 122, 129, 136, 144, 171, 176, 178, 185, 186, 192, 206, 211, 227, 231, 238, 239, 240, 250, 260, 266, 268, 271, 275, 283, 296]
+    },
+    {
+      "id": 5,
+      "chapterId": 2,
+      "title": "Chương II: Phép biện chứng duy vật (Phần II)",
+      "shortSubtitle": "2 nguyên lý, 3 quy luật cơ bản & 6 cặp phạm trù phép biện chứng",
+      "rule": "Tất cả các câu topic == 2 không thuộc Unit 4 hoặc Unit 6"
+    },
+    {
+      "id": 6,
+      "chapterId": 2,
+      "title": "Chương II: Lý luận nhận thức (Phần III)",
+      "shortSubtitle": "Thực tiễn, các giai đoạn nhận thức & chân lý khách quan",
+      "questionIds": [4, 19, 41, 44, 62, 92, 101, 103, 114, 154, 209, 214, 270, 300]
+    },
+    {
+      "id": 7,
+      "chapterId": 3,
+      "title": "CHƯƠNG 3: CHỦ NGHĨA DUY VẬT LỊCH SỬ (PHẦN I & II)",
+      "shortSubtitle": "Hình thái KT-XH, LLSX–QHSX, CSHT–KTTT, Giai cấp & Dân tộc",
+      "rule": "Tất cả các câu topic == 3 không thuộc Unit 8 hoặc Unit 9"
+    },
+    {
+      "id": 8,
+      "chapterId": 3,
+      "title": "CHƯƠNG 3: CHỦ NGHĨA DUY VẬT LỊCH SỬ (PHẦN III & IV)",
+      "shortSubtitle": "Nhà nước, Cách mạng xã hội, Tồn tại xã hội & Ý thức xã hội",
+      "questionIds": [6, 29, 32, 33, 38, 65, 84, 88, 91, 96, 99, 105, 120, 121, 126, 128, 132, 138, 143, 149, 161, 172, 174, 187, 200, 216, 220, 222, 245, 249, 253, 267, 290]
+    },
+    {
+      "id": 9,
+      "chapterId": 3,
+      "title": "CHƯƠNG 3: CHỦ NGHĨA DUY VẬT LỊCH SỬ (TỔNG HỢP & PHẦN V)",
+      "shortSubtitle": "Triết học về con người, quần chúng nhân dân & vận dụng thực tiễn VN",
+      "questionIds": [3, 9, 16, 18, 21, 23, 43, 47, 48, 51, 67, 68, 72, 77, 81, 86, 93, 95, 112, 113, 134, 146, 152, 153, 155, 156, 163, 168, 191, 193, 196, 197, 198, 202, 204, 208, 212, 215, 225, 230, 235, 237, 258, 259, 263, 269, 287, 292, 294]
+    }
+  ]
+}
