@@ -195,12 +195,16 @@
       <div class="greeting-row" style="justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
           ${renderAvatarHtml(p.avatarDataUrl, name, 46)}
-          <div style="min-width:0;flex:1;">
-            <div class="h-title" style="font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              Xin chào, ${ctx.esc(name)}
+          <div style="min-width:0;flex:1;overflow:hidden;">
+            <div class="poliq-marquee-wrap">
+              <div class="h-title poliq-marquee-track" style="font-size:17px;">
+                Xin chào, ${ctx.esc(name)}
+              </div>
             </div>
-            <div style="font-size:12.5px;color:var(--on-surface-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              ${ctx.esc(meta)}
+            <div class="poliq-marquee-wrap">
+              <div class="poliq-marquee-track" style="font-size:12.5px;color:var(--on-surface-muted);">
+                ${ctx.esc(meta)}
+              </div>
             </div>
           </div>
         </div>
@@ -227,26 +231,23 @@
         ${renderGreetingBar(ctx)}
 
         <div class="hero-banner">
-          <div class="hero-banner-inner">
+          <div class="hero-banner-inner poliq-hero-inner">
             <div style="flex:1;min-width:0;">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
                 <span class="pill" style="background:var(--lavender);color:var(--indigo);">WEBSITE</span>
               </div>
               <h2 class="h-display" style="font-size:25px;color:var(--title-red);margin-bottom:6px;">POLIQ: Lý luận chính trị - Quảng Ninh</h2>
-              <div style="font-size:13.5px;font-weight:600;color:var(--indigo);margin-bottom:14px;line-height:1.55;">
+              <div style="font-size:13.5px;font-weight:600;color:var(--indigo);margin-bottom:16px;line-height:1.55;">
                 Thấm nhuần lý luận • Vững bước tương lai<br/>
                 Tri thức lý luận - Bản lĩnh Đất Mỏ
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:10px;">
-                <button class="btn btn-primary" id="poliq-go-exam" style="border-radius:999px;padding:10px 18px;font-size:13.5px;">
-                  Hỗ trợ ôn thi cuối kì ${svgIcon('arrowRight', 16)}
-                </button>
-                <button class="btn btn-outline" id="poliq-go-dh" style="border-radius:999px;padding:10px 18px;font-size:13.5px;background:var(--surface);">
-                  Đại học • Triết học Mác - Lênin
+              <div class="poliq-hero-cta-wrap">
+                <button class="btn poliq-cta-exam" id="poliq-go-exam">
+                  <i class="fa-solid fa-bolt"></i> Hỗ trợ ôn thi cuối kì ${svgIcon('arrowRight', 17)}
                 </button>
               </div>
             </div>
-            <img src="assets/img/poliq_logo.png?v=3.2.1" alt="POLIQ Logo" style="width:165px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0;" />
+            <img src="assets/img/poliq_logo.png?v=3.2.5" alt="POLIQ Logo" class="poliq-hero-logo" />
           </div>
         </div>
 
@@ -500,8 +501,8 @@
           ← Quay lại danh sách
         </button>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button type="button" class="btn btn-outline" id="poliq-prev-lesson" ${activeIdx === 0 ? 'disabled style="opacity:0.45;"' : ''} style="background:var(--surface);padding:8px 14px;min-height:38px;font-size:12.5px;">← Bài trước</button>
-          <button type="button" class="btn btn-outline" id="poliq-next-lesson" ${activeIdx === lessons.length - 1 ? 'disabled style="opacity:0.45;"' : ''} style="background:var(--surface);padding:8px 14px;min-height:38px;font-size:12.5px;">Bài tiếp →</button>
+          <button type="button" class="btn btn-outline" id="poliq-prev-lesson" ${activeIdx === 0 ? 'disabled' : ''} style="background:var(--surface);padding:8px 14px;min-height:38px;font-size:12.5px;${activeIdx === 0 ? 'opacity:0.45;cursor:not-allowed;' : ''}">← Bài trước</button>
+          <button type="button" class="btn btn-outline" id="poliq-next-lesson" ${activeIdx === lessons.length - 1 ? 'disabled' : ''} style="background:var(--surface);padding:8px 14px;min-height:38px;font-size:12.5px;${activeIdx === lessons.length - 1 ? 'opacity:0.45;cursor:not-allowed;' : ''}">Bài tiếp →</button>
         </div>
       </div>
 

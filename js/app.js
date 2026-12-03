@@ -3521,7 +3521,7 @@
         <div class="card featured-info-card" style="display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <span class="pill" style="background:var(--primary);color:#FFFFFF;font-size:12px;font-weight:800;padding:5px 12px;">
-              Phiên bản website: 3.2.3.demo
+              Phiên bản website: 3.2.5.demo
             </span>
             <span style="font-size:12px;font-weight:700;color:var(--on-surface-muted);">
               Trường Đại học Hạ Long
@@ -3532,7 +3532,7 @@
             <img src="assets/credits/lecturer-thanh.jpg?v=3.0.5" alt="Vũ Thị Thanh Thanh" style="width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 22%;border:2px solid var(--crimson);flex-shrink:0;box-shadow:0 2px 8px rgba(158,20,20,0.18);" />
             <div style="display:flex;flex-direction:column;gap:3px;min-width:0;">
               <div style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px;color:var(--crimson);">
-                Giảng viên hướng dẫn ôn tập
+                Giảng viên hướng dẫn
               </div>
               <div style="font-size:14.5px;font-weight:800;color:var(--on-surface);">
                 Vũ Thị Thanh Thanh
