@@ -1526,7 +1526,7 @@
                 </span>
               </div>
               <h2 class="h-display" style="font-size:25px;color:var(--title-red);margin-bottom:4px;">Triết học Mác - Lênin</h2>
-              <div style="font-size:13.5px;font-weight:600;color:var(--indigo);">
+              <div style="font-size:13.5px;font-weight:600;color:var(--primary);">
                 ${rankTitle} • Chính xác ${stats.overallAccuracyPercent}%
               </div>
             </div>
@@ -1535,7 +1535,7 @@
               86,
               9,
               'var(--crimson)',
-              `<span class="mono" style="font-size:18px;font-weight:800;color:var(--indigo);">${stats.masteredCount}</span>
+              `<span class="mono" style="font-size:18px;font-weight:800;color:var(--primary);">${stats.masteredCount}</span>
                <span style="font-size:11px;color:var(--on-surface-muted);">/${stats.totalQuestions}</span>`
             )}
           </div>
@@ -3521,7 +3521,7 @@
         <div class="card featured-info-card" style="display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <span class="pill" style="background:var(--primary);color:#FFFFFF;font-size:12px;font-weight:800;padding:5px 12px;">
-              Phiên bản website: 3.2.8.demo
+              Phiên bản website: 3.3.0.demo
             </span>
             <span style="font-size:12px;font-weight:700;color:var(--on-surface-muted);">
               Trường Đại học Hạ Long
