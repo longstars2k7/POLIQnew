@@ -3370,7 +3370,7 @@
       <div class="page-container">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
           <h2 class="h-title" style="font-size:24px;margin:0;">Cài đặt ôn tập</h2>
-          <img src="assets/img/poliq_logo.png?v=3.2.4" alt="POLIQ Logo" style="height:40px;width:auto;object-fit:contain;flex-shrink:0;" />
+          <img src="assets/img/poliq_logo.png?v=3.2.4" alt="POLIQ Logo" class="poliq-logo-adaptive" style="height:40px;width:auto;object-fit:contain;flex-shrink:0;" />
         </div>
 
         <!-- Profile Card -->
@@ -3507,7 +3507,7 @@
                 Tri thức lý luận - Bản lĩnh Đất Mỏ
               </div>
             </div>
-            <img src="assets/img/poliq_logo.png?v=3.2.1" alt="POLIQ Logo" style="width:110px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0;" />
+            <img src="assets/img/poliq_logo.png?v=3.2.1" alt="POLIQ Logo" class="poliq-logo-adaptive" style="width:110px;max-width:100%;height:auto;object-fit:contain;flex-shrink:0;" />
           </div>
           <button class="btn btn-danger-outline" id="btn-reset-progress" style="width:100%;">
             Đặt lại toàn bộ tiến độ ôn tập
@@ -3521,7 +3521,7 @@
         <div class="card featured-info-card" style="display:flex;flex-direction:column;gap:12px;">
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <span class="pill" style="background:var(--primary);color:#FFFFFF;font-size:12px;font-weight:800;padding:5px 12px;">
-              Phiên bản website: 3.2.6.demo
+              Phiên bản website: 3.2.8.demo
             </span>
             <span style="font-size:12px;font-weight:700;color:var(--on-surface-muted);">
               Trường Đại học Hạ Long

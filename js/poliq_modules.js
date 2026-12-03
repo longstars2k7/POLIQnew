@@ -186,25 +186,28 @@
   }
 
   function renderGreetingBar(ctx) {
-    const { store, renderAvatarHtml, svgIcon } = ctx;
+    const { store, renderAvatarHtml } = ctx;
     const p = store.profile;
     const name = p.fullName || 'Sinh viên';
-    const meta = [p.faculty, p.className].filter(Boolean).join(' • ') || 'Chưa cập nhật Khoa & Lớp';
-    const soundOn = store.settings.soundEnabled;
+    const hasMeta = Boolean(p.faculty || p.className);
     return `
       <div class="greeting-row" style="justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
           ${renderAvatarHtml(p.avatarDataUrl, name, 46)}
           <div style="min-width:0;flex:1;">
-            <div class="h-title poliq-greeting-name" style="font-size:16.5px;line-height:1.35;">
+            <div class="h-title poliq-greeting-name">
               Xin chào,<br class="poliq-mobile-br" /> ${ctx.esc(name)}
             </div>
-            <div class="poliq-greeting-meta" style="font-size:12.5px;color:var(--on-surface-muted);line-height:1.4;margin-top:3px;">
-              ${ctx.esc(meta)}
+            <div class="poliq-greeting-meta">
+              ${hasMeta
+                ? (p.faculty && p.className
+                    ? `<span>${ctx.esc(p.faculty)}</span><span class="poliq-meta-sep"> • </span><br class="poliq-mobile-br" /><span>${ctx.esc(p.className)}</span>`
+                    : ctx.esc(p.faculty || p.className))
+                : 'Chưa cập nhật Khoa &amp; Lớp'}
             </div>
           </div>
         </div>
-        <img src="assets/img/poliq_logo.png?v=3.2.5" alt="POLIQ Logo" class="poliq-greeting-logo" />
+        <img src="assets/img/poliq_logo.png?v=3.2.5" alt="POLIQ Logo" class="poliq-greeting-logo poliq-logo-adaptive" />
       </div>
     `;
   }
@@ -233,7 +236,7 @@
                 <span class="pill" style="background:var(--lavender);color:var(--indigo);">WEBSITE</span>
               </div>
               <h2 class="h-display" style="font-size:25px;color:var(--title-red);margin-bottom:6px;">POLIQ: Lý luận chính trị - Quảng Ninh</h2>
-              <div style="font-size:13.5px;font-weight:600;color:var(--indigo);margin-bottom:16px;line-height:1.55;">
+              <div class="poliq-hero-sub">
                 Thấm nhuần lý luận • Vững bước tương lai<br/>
                 Tri thức lý luận - Bản lĩnh Đất Mỏ
               </div>
@@ -243,7 +246,7 @@
                 </button>
               </div>
             </div>
-            <img src="assets/img/poliq_logo.png?v=3.2.5" alt="POLIQ Logo" class="poliq-hero-logo" />
+            <img src="assets/img/poliq_logo.png?v=3.2.5" alt="POLIQ Logo" class="poliq-hero-logo poliq-logo-adaptive" />
           </div>
         </div>
 
@@ -262,7 +265,7 @@
                 <div class="poliq-track-icon">${svgIcon('bank', 22)}</div>
                 <span class="pill" style="background:#FEE2E2;color:#991B1B;">5 chức năng</span>
               </div>
-              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;color:#991B1B;">Đại học - Triết học Mác - Lênin</h3>
+              <h3 class="h-title poliq-track-dh-title" style="margin:0 0 6px;font-size:16.5px;">Đại học - Triết học Mác - Lênin</h3>
               <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">
                 Hệ thống bài giảng 3 chương, 450 câu rèn luyện, điểm danh, ôn thi cuối kì (300 câu + tự luận) và góp ý.
               </p>
@@ -283,7 +286,7 @@
                 <div class="poliq-track-icon">${svgIcon('essay', 22)}</div>
                 <span class="pill" style="background:#DBEAFE;color:#1E40AF;">10 bài học</span>
               </div>
-              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;color:#1E40AF;">Cao đẳng - Giáo dục chính trị</h3>
+              <h3 class="h-title poliq-track-cd-title" style="margin:0 0 6px;font-size:16.5px;">Cao đẳng - Giáo dục chính trị</h3>
               <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">
                 Cao đẳng - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 9 với tóm tắt, flashcards và liên hệ thực tiễn.
               </p>
@@ -304,7 +307,7 @@
                 <div class="poliq-track-icon">${svgIcon('star', 22)}</div>
                 <span class="pill" style="background:#D1FAE5;color:#065F46;">6 bài học</span>
               </div>
-              <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;color:#065F46;">Trung cấp - Giáo dục chính trị</h3>
+              <h3 class="h-title poliq-track-tc-title" style="margin:0 0 6px;font-size:16.5px;">Trung cấp - Giáo dục chính trị</h3>
               <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">
                 Trung cấp - Góc tri thức gồm Bài mở đầu và Bài 1 đến Bài 5 giúp nắm chắc kiến thức chính trị nền tảng.
               </p>
@@ -576,7 +579,7 @@
                       <span class="pill mono" style="background:var(--surface-variant);color:var(--on-surface-muted);font-size:11.5px;">${ctx.esc(activeCard.page || 'Giáo trình')}</span>
                     </div>
                   </div>
-                  <div class="essay-flashcard-text" style="font-size:${pState.fcFlipped ? '15.5px' : '19px'};font-weight:${pState.fcFlipped ? '600' : '800'};color:${pState.fcFlipped ? 'var(--on-surface)' : '#1E3A8A'};">
+                  <div class="essay-flashcard-text poliq-fc-term" style="font-size:${pState.fcFlipped ? '15.5px' : '19px'};font-weight:${pState.fcFlipped ? '600' : '800'};">
                     ${ctx.esc(pState.fcFlipped ? activeCard.definition : activeCard.term)}
                   </div>
                   <div style="font-size:12px;color:var(--on-surface-muted);text-align:center;">
