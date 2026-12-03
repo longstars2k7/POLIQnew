@@ -2261,11 +2261,22 @@ body[data-theme="dark"] .poliq-value-card {
   line-height: 1.4;
   margin-top: 2px;
 }
-@media (max-width: 768px) {
-  .poliq-mobile-br { display: inline; }
-  .poliq-meta-sep { display: none; }
-  .poliq-greeting-name { font-size: clamp(14px, 3.8vw, 16.5px); }
-  .poliq-greeting-meta { font-size: 12px; }
+.poliq-marquee-box {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.poliq-marquee-inner {
+  display: inline-block;
+  white-space: nowrap;
+}
+.poliq-marquee-inner.is-overflowing {
+  animation: poliqPingPong 9s ease-in-out infinite;
+}
+@keyframes poliqPingPong {
+  0%, 14% { transform: translateX(0); }
+  48%, 62% { transform: translateX(var(--marquee-shift, 0px)); }
+  96%, 100% { transform: translateX(0); }
 }
 
 .poliq-hero-sub {

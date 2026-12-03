@@ -3512,9 +3512,9 @@
           <button class="btn btn-danger-outline" id="btn-reset-progress" style="width:100%;">
             Đặt lại toàn bộ tiến độ ôn tập
           </button>
-          <a href="https://m.me/vudatz" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="btn-feedback-bug" style="width:100%;text-decoration:none;">
+          <button type="button" class="btn btn-outline" id="btn-feedback-bug" style="width:100%;">
             Góp ý &amp; Báo lỗi
-          </a>
+          </button>
         </div>
 
         <!-- Footer -->
@@ -4698,6 +4698,40 @@
       saveStore();
       sound.updateBgm();
     });
+    document.getElementById('btn-feedback-bug')?.addEventListener('click', () => {
+      const modalRoot = document.getElementById('modal-root');
+      if (!modalRoot) return;
+      modalRoot.innerHTML = `
+        <div class="modal-backdrop" id="fb-notice-backdrop">
+          <div class="modal-card" style="max-width:460px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <h3 class="h-title" style="margin:0;font-size:18px;color:var(--title-red);">Lưu ý trước khi Góp ý &amp; Báo lỗi</h3>
+              <button type="button" class="icon-btn" id="btn-fb-close" aria-label="Đóng">${svgIcon('close', 18)}</button>
+            </div>
+            <div style="font-size:13.5px;line-height:1.6;color:var(--on-surface);display:grid;gap:8px;margin:12px 0 16px;">
+              <div>• Kênh này <strong>chỉ tiếp nhận góp ý và báo lỗi</strong> về website POLIQ.</div>
+              <div>• <strong>Không</strong> nhắn tin nhằm mục đích <strong>xin đáp án câu hỏi</strong> hoặc làm bài hộ.</div>
+              <div>• Vui lòng giao tiếp lịch sự, <strong>tôn trọng quy tắc ứng xử trên mạng xã hội</strong>.</div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline" id="btn-fb-cancel">Đóng</button>
+              <button type="button" class="btn btn-primary" id="btn-fb-agree">Tôi đã đọc và đồng ý →</button>
+            </div>
+          </div>
+        </div>
+      `;
+      const closeModal = () => { modalRoot.innerHTML = ''; };
+      document.getElementById('btn-fb-close')?.addEventListener('click', closeModal);
+      document.getElementById('btn-fb-cancel')?.addEventListener('click', closeModal);
+      document.getElementById('fb-notice-backdrop')?.addEventListener('click', (ev) => {
+        if (ev.target.id === 'fb-notice-backdrop') closeModal();
+      });
+      document.getElementById('btn-fb-agree')?.addEventListener('click', () => {
+        closeModal();
+        window.open('https://m.me/vudatz', '_blank', 'noopener,noreferrer');
+      });
+    });
+
     document.getElementById('set-haptic-switch')?.addEventListener('change', (e) => {
       store.settings.hapticFeedback = e.target.checked;
       saveStore();

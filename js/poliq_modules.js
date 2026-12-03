@@ -189,21 +189,21 @@
     const { store, renderAvatarHtml } = ctx;
     const p = store.profile;
     const name = p.fullName || 'Sinh viên';
-    const hasMeta = Boolean(p.faculty || p.className);
+    const meta = [p.faculty, p.className].filter(Boolean).join(' • ') || 'Chưa cập nhật Khoa & Lớp';
     return `
       <div class="greeting-row" style="justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
           ${renderAvatarHtml(p.avatarDataUrl, name, 46)}
-          <div style="min-width:0;flex:1;">
-            <div class="h-title poliq-greeting-name">
-              Xin chào,<br class="poliq-mobile-br" /> ${ctx.esc(name)}
+          <div style="min-width:0;flex:1;overflow:hidden;">
+            <div class="poliq-marquee-box">
+              <div class="h-title poliq-greeting-name poliq-marquee-inner">
+                Xin chào, ${ctx.esc(name)}
+              </div>
             </div>
-            <div class="poliq-greeting-meta">
-              ${hasMeta
-                ? (p.faculty && p.className
-                    ? `<span>${ctx.esc(p.faculty)}</span><span class="poliq-meta-sep"> • </span><br class="poliq-mobile-br" /><span>${ctx.esc(p.className)}</span>`
-                    : ctx.esc(p.faculty || p.className))
-                : 'Chưa cập nhật Khoa &amp; Lớp'}
+            <div class="poliq-marquee-box">
+              <div class="poliq-greeting-meta poliq-marquee-inner">
+                ${ctx.esc(meta)}
+              </div>
             </div>
           </div>
         </div>
@@ -825,7 +825,22 @@
     `;
   }
 
+  function syncGreetingMarquee() {
+    document.querySelectorAll('.poliq-marquee-box').forEach((box) => {
+      const inner = box.querySelector('.poliq-marquee-inner');
+      if (!inner) return;
+      inner.classList.remove('is-overflowing');
+      inner.style.removeProperty('--marquee-shift');
+      const overflow = inner.scrollWidth - box.clientWidth;
+      if (overflow > 4) {
+        inner.style.setProperty('--marquee-shift', `-${overflow + 10}px`);
+        inner.classList.add('is-overflowing');
+      }
+    });
+  }
+
   function bindEvents(ctx) {
+    requestAnimationFrame(syncGreetingMarquee);
     document.getElementById('poliq-audio-toggle')?.addEventListener('click', () => {
       ctx.store.settings.soundEnabled = !ctx.store.settings.soundEnabled;
       ctx.saveStore();
@@ -1040,6 +1055,7 @@
   };
   window.toggleAllSections = window.toggleAllAccordions;
 
+  window.addEventListener('resize', syncGreetingMarquee);
   window.POLIQ_MODULES = {
     pState,
     renderHomeHubHtml,
