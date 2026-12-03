@@ -1403,7 +1403,7 @@
         <div class="splash-content" style="max-width:680px;">
           <img src="assets/img/poliq_logo.png?v=3.2.4" alt="POLIQ Logo" style="width:185px;max-width:75vw;height:auto;object-fit:contain;margin-bottom:6px;" />
           <div class="ribbon-tag">WEBSITE</div>
-          <h1 class="splash-title" style="white-space:nowrap;font-size:clamp(18px, 3.6vw, 28px);">POLIQ: Lý luận chính trị - Quảng Ninh</h1>
+          <h1 class="splash-title poliq-splash-title">POLIQ: Lý luận chính trị - Quảng Ninh</h1>
           <p style="margin:0;color:var(--on-surface-muted);font-size:15px;max-width:460px;line-height:1.55;">
             Thấm nhuần lý luận • Vững bước tương lai<br/>
             Tri thức lý luận - Bản lĩnh Đất Mỏ

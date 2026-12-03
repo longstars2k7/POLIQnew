@@ -195,20 +195,16 @@
       <div class="greeting-row" style="justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
           ${renderAvatarHtml(p.avatarDataUrl, name, 46)}
-          <div style="min-width:0;flex:1;overflow:hidden;">
-            <div class="poliq-marquee-wrap">
-              <div class="h-title poliq-marquee-track" style="font-size:17px;">
-                Xin chào, ${ctx.esc(name)}
-              </div>
+          <div style="min-width:0;flex:1;">
+            <div class="h-title poliq-greeting-name" style="font-size:16.5px;line-height:1.3;">
+              Xin chào, ${ctx.esc(name)}
             </div>
-            <div class="poliq-marquee-wrap">
-              <div class="poliq-marquee-track" style="font-size:12.5px;color:var(--on-surface-muted);">
-                ${ctx.esc(meta)}
-              </div>
+            <div class="poliq-greeting-meta" style="font-size:12.5px;color:var(--on-surface-muted);line-height:1.35;margin-top:2px;">
+              ${ctx.esc(meta)}
             </div>
           </div>
         </div>
-        <img src="assets/img/poliq_logo.png?v=3.2.4" alt="POLIQ Logo" style="height:38px;width:auto;object-fit:contain;flex-shrink:0;" />
+        <img src="assets/img/poliq_logo.png?v=3.2.5" alt="POLIQ Logo" class="poliq-greeting-logo" />
       </div>
     `;
   }
@@ -592,7 +588,7 @@
                   <button class="btn btn-outline" id="poliq-fc-prev" style="background:var(--surface);"><i class="fa-solid fa-arrow-left"></i> Thẻ trước</button>
                   <button class="btn btn-outline" id="poliq-fc-next" style="background:var(--surface);">Thẻ tiếp <i class="fa-solid fa-arrow-right"></i></button>
                 </div>
-                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+                <div class="poliq-fc-actions-3">
                   <button class="btn ${isRemembered ? 'btn-outline' : 'btn-primary'}" id="poliq-fc-remember" data-fc-key="${ctx.esc(cardKey)}" style="${isRemembered ? 'background:var(--surface);' : ''}">
                     <i class="fa-solid ${isRemembered ? 'fa-rotate-left' : 'fa-check'}"></i> ${isRemembered ? 'Đánh dấu chưa nhớ' : 'Đã thuộc thẻ này'}
                   </button>
