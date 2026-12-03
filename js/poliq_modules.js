@@ -196,10 +196,10 @@
         <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
           ${renderAvatarHtml(p.avatarDataUrl, name, 46)}
           <div style="min-width:0;flex:1;">
-            <div class="h-title poliq-greeting-name" style="font-size:16.5px;line-height:1.3;">
-              Xin chào, ${ctx.esc(name)}
+            <div class="h-title poliq-greeting-name" style="font-size:16.5px;line-height:1.35;">
+              Xin chào,<br class="poliq-mobile-br" /> ${ctx.esc(name)}
             </div>
-            <div class="poliq-greeting-meta" style="font-size:12.5px;color:var(--on-surface-muted);line-height:1.35;margin-top:2px;">
+            <div class="poliq-greeting-meta" style="font-size:12.5px;color:var(--on-surface-muted);line-height:1.4;margin-top:3px;">
               ${ctx.esc(meta)}
             </div>
           </div>
@@ -260,7 +260,7 @@
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
                 <div class="poliq-track-icon">${svgIcon('bank', 22)}</div>
-                <span class="pill" style="background:#FEE2E2;color:#991B1B;">5 phân hệ</span>
+                <span class="pill" style="background:#FEE2E2;color:#991B1B;">5 chức năng</span>
               </div>
               <h3 class="h-title" style="margin:0 0 6px;font-size:16.5px;color:#991B1B;">Đại học - Triết học Mác - Lênin</h3>
               <p style="margin:0;font-size:13px;color:var(--on-surface-muted);line-height:1.5;">

@@ -1856,7 +1856,13 @@ body[data-theme="dark"] .theme-trung-cap {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
+.poliq-mobile-br {
+  display: none;
+}
 @media (max-width: 640px) {
+  .poliq-mobile-br {
+    display: inline;
+  }
   .poliq-lesson-grid { grid-template-columns: 1fr; }
 }
 .poliq-lesson-card {
@@ -2052,7 +2058,13 @@ body[data-theme="dark"] .poliq-value-card {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
+.poliq-mobile-br {
+  display: none;
+}
 @media (max-width: 640px) {
+  .poliq-mobile-br {
+    display: inline;
+  }
   .poliq-value-grid { grid-template-columns: 1fr; }
 }
 
@@ -2133,7 +2145,13 @@ body[data-theme="dark"] .poliq-value-card {
   box-shadow: 0 12px 28px rgba(185, 28, 28, 0.42);
   filter: brightness(1.05);
 }
+.poliq-mobile-br {
+  display: none;
+}
 @media (max-width: 640px) {
+  .poliq-mobile-br {
+    display: inline;
+  }
   .poliq-hero-inner {
     flex-direction: column-reverse !important;
     text-align: center;
@@ -2182,7 +2200,13 @@ body[data-theme="dark"] .poliq-value-card {
   }
 }
 
+.poliq-mobile-br {
+  display: none;
+}
 @media (max-width: 640px) {
+  .poliq-mobile-br {
+    display: inline;
+  }
   .poliq-splash-title {
     white-space: normal;
     font-size: 22px;
