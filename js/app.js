@@ -4704,10 +4704,7 @@
       modalRoot.innerHTML = `
         <div class="modal-backdrop" id="fb-notice-backdrop">
           <div class="modal-card" style="max-width:460px;">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-              <h3 class="h-title" style="margin:0;font-size:18px;color:var(--title-red);">Lưu ý trước khi Góp ý &amp; Báo lỗi</h3>
-              <button type="button" class="icon-btn" id="btn-fb-close" aria-label="Đóng">${svgIcon('close', 18)}</button>
-            </div>
+            <h3 class="h-title" style="margin:0;font-size:18px;color:var(--title-red);">Lưu ý trước khi Góp ý &amp; Báo lỗi</h3>
             <div style="font-size:13.5px;line-height:1.6;color:var(--on-surface);display:grid;gap:8px;margin:12px 0 16px;">
               <div>• Kênh này <strong>chỉ tiếp nhận góp ý và báo lỗi</strong> về website POLIQ.</div>
               <div>• <strong>Không</strong> nhắn tin nhằm mục đích <strong>xin đáp án câu hỏi</strong> hoặc làm bài hộ.</div>
